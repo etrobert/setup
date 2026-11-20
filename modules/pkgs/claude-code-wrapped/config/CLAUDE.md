@@ -61,7 +61,7 @@ to compare them.
 When presenting data, options or plans, prefer a visual, interactive artifact
 over terminal text.
 
-Before starting a long task, give me an ETA (estimated time of arrival).
+Before starting a long task, tell me how long it will take.
 
 Always spell out links, never `[the repo](https://github.com/etrobert/setup)`: I
 work over ssh, where clicking a link opens it on the wrong machine.
