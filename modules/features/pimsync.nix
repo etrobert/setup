@@ -63,8 +63,7 @@ _: {
         self'.legacyPackages.wrapPackage {
           package = pimsync;
           flags = [ "-c ${configFile}" ];
-          # The config's `password { cmd … }` is spawned via execvp, so its tools have
-          # to be on the wrapper's PATH.
+          # `password { cmd … }` runs through execvp, so its tools must be on PATH.
           runtimeInputs = with pkgs; [
             coreutils
             gnused
