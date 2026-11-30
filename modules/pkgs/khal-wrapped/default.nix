@@ -11,8 +11,8 @@ _: {
             type = discover
 
             [default]
-            # The calendar the iPhone created on Radicale; `khal new` refuses to guess.
-            default_calendar = Calendar
+            # Its display name: khal refuses to start once no calendar has it.
+            default_calendar = Personal
 
             [locale]
             timeformat = %H:%M
