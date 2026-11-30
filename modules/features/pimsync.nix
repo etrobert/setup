@@ -66,9 +66,9 @@ _: {
           flags = [ "-c ${configFile}" ];
           # The config's `password { cmd … }` is spawned via execvp, so its tools have
           # to be on the wrapper's PATH.
-          runtimeInputs = [
-            pkgs.coreutils
-            pkgs.gnused
+          runtimeInputs = with pkgs; [
+            coreutils
+            gnused
           ];
         };
     };
