@@ -180,6 +180,7 @@
             "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite
             "khncfooichmfjbepaaaebmommgaepoid" # Unhook
             "mnjggcdmjocbbbhaepdhchncahnbgone" # SponsorBlock
+            "enamippconapkdmgfgjchkhakpfinmaj" # DeArrow
             "dbepggeogbaibhgnhhndojpepiihcmeb" # Vimium
           ];
 
