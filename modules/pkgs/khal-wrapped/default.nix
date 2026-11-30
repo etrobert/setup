@@ -12,6 +12,7 @@ _: {
 
             [default]
             default_calendar = Personal
+            highlight_event_days = True
 
             [locale]
             timeformat = %H:%M
