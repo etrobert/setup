@@ -42,7 +42,6 @@ _: {
             storage calendars_local {
               type vdir/icalendar
               path ~/.local/share/calendars/
-              fileext ics
             }
 
             pair calendars {
