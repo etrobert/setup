@@ -49,14 +49,9 @@ delete it from the landing zone.
 
 ## 3. OCR + compress, then file
 
-OCR is the expensive part and **does not work natively on this Mac**:
-`nix run nixpkgs#ocrmypdf` fails on Darwin — the tesseract subprocess can't read
-ocrmypdf's intermediate PNG (`image file not found: …/000001_ocr.png`),
-reproducibly, with and without the Claude Code sandbox. Plain `tesseract` on a
-PNG works locally, but ocrmypdf's orchestration is broken. So **route OCR
-through `tower`** (Linux, reachable over Tailscale; the pipeline works there
-first try). If tower is down, fall back to compression-only locally (step 3b)
-and note that the text layer is missing until tower is back.
+Run OCR on `tower`, the fastest machine. If tower is down, fall back to
+compression-only locally (step 3b) and note that the text layer is missing until
+tower is back.
 
 ### 3a. Full pipeline (preferred — via tower)
 
