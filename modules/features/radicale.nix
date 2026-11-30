@@ -5,9 +5,9 @@ _: {
       # Fixed: CalDAV clients are configured with it.
       ports.radicale = 5232;
 
-      age.secrets.radicale-htpasswd = {
+      age.secrets.radicale-users = {
         owner = "radicale";
-        file = ../../secrets/radicale-htpasswd.age;
+        file = ../../secrets/radicale-users.age;
       };
 
       services.radicale = {
@@ -19,7 +19,9 @@ _: {
           ];
           auth = {
             type = "htpasswd";
-            htpasswd_filename = config.age.secrets.radicale-htpasswd.path;
+            htpasswd_filename = config.age.secrets.radicale-users.path;
+            # Plain, so workstations can sync with the same secret.
+            htpasswd_encryption = "plain";
           };
         };
       };
