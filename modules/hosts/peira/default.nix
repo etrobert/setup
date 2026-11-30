@@ -11,6 +11,7 @@
       self.nixosModules.peira-configuration
       self.nixosModules.nixos-base
       self.nixosModules.base
+      self.nixosModules.radicale
       inputs.agenix.nixosModules.default
     ];
   };
