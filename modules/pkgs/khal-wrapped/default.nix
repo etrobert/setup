@@ -1,6 +1,11 @@
 _: {
   perSystem =
-    { pkgs, self', ... }:
+    {
+      lib,
+      pkgs,
+      self',
+      ...
+    }:
     {
       packages.khal-wrapped =
         let
@@ -23,12 +28,17 @@ _: {
           '';
         in
         self'.legacyPackages.wrapPackage {
-          # nixpkgs' khal sets no meta.mainProgram, which wrapPackage needs.
-          package = pkgs.khal.overrideAttrs (old: {
-            meta = old.meta // {
-              mainProgram = "khal";
-            };
-          });
+          # wrapPackage needs meta.mainProgram; NixOS/nixpkgs#595616 adds it upstream.
+          package =
+            lib.throwIf (pkgs.khal.meta ? mainProgram)
+              "nixpkgs' khal now sets meta.mainProgram: drop this override"
+              (
+                pkgs.khal.overrideAttrs (old: {
+                  meta = old.meta // {
+                    mainProgram = "khal";
+                  };
+                })
+              );
           flags = [ "--config ${configFile}" ];
           # Interactive mode opens $EDITOR from the caller's PATH.
           inheritPath = true;
