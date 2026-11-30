@@ -119,6 +119,7 @@
             check-bt-profile
             ghostty-wrapped
             helium
+            khal-wrapped
             open-url
           ];
 
