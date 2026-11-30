@@ -29,6 +29,27 @@ _: {
               storage_b contacts_icloud
               collections all
             }
+
+            storage calendars_radicale {
+              type caldav
+              url https://dav.tailcab4c0.ts.net
+              username soft
+              password {
+                cmd sed --quiet s/^soft://p /run/agenix/radicale-users
+              }
+            }
+
+            storage calendars_local {
+              type vdir/icalendar
+              path ~/.local/share/calendars/
+              fileext ics
+            }
+
+            pair calendars {
+              storage_a calendars_local
+              storage_b calendars_radicale
+              collections all
+            }
           '';
 
           # iCloud lists its address book as `…/card`, which libdav fails to match against `…/card/`.
@@ -43,9 +64,12 @@ _: {
         self'.legacyPackages.wrapPackage {
           package = pimsync;
           flags = [ "-c ${configFile}" ];
-          # The config's `password { cmd cat … }` is spawned via execvp, so cat has to
-          # be on the wrapper's PATH.
-          runtimeInputs = [ pkgs.coreutils ];
+          # The config's `password { cmd … }` is spawned via execvp, so its tools have
+          # to be on the wrapper's PATH.
+          runtimeInputs = [
+            pkgs.coreutils
+            pkgs.gnused
+          ];
         };
     };
 
@@ -65,10 +89,17 @@ _: {
         file = ../../secrets/apple-pimsync-password.age;
       };
 
+      age.secrets.radicale-users = {
+        owner = "soft";
+        file = ../../secrets/radicale-users.age;
+      };
+
       environment.systemPackages = [ pimsync ];
 
+      systemd.user.tmpfiles.rules = [ "d %h/.local/share/calendars 0700 - - -" ];
+
       systemd.user.services.pimsync = {
-        description = "pimsync contacts synchronization";
+        description = "pimsync calendar and contacts synchronization";
         after = [ "run-agenix.d.mount" ];
         wantedBy = [ "default.target" ];
         unitConfig.ConditionUser = "!@system";
