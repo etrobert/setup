@@ -33,8 +33,6 @@ _: {
                 })
               );
           flags = [ "--config ${configFile}" ];
-          # Interactive mode opens $EDITOR from the caller's PATH.
-          inheritPath = true;
         };
     };
 }
