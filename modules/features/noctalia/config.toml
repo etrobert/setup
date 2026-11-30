@@ -193,6 +193,13 @@ enable_ddcutil = true
 [nightlight]
 enabled = true
 
+[calendar]
+enabled = true
+
+[calendar.account.radicale]
+type = "vdir"
+path = "~/.local/share/calendars"
+
 # Browsers request timeout=0 for Google Calendar reminders, which would never expire.
 [notification.filter.chromium]
 match = "chromium"
