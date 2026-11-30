@@ -75,6 +75,9 @@ _: {
         serviceConfig = {
           Type = "simple";
           ExecStart = "${lib.getExe pimsync} -v info daemon";
+          # Initialisation errors, such as DNS not up yet at boot, exit the daemon.
+          Restart = "on-failure";
+          RestartSec = 30;
         };
       };
     };
