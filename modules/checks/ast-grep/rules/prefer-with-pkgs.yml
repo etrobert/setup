@@ -28,7 +28,10 @@ rule:
         any:
           - kind: select_expression
             regex: '^pkgs\.[A-Za-z0-9_.-]+$'
+          # The fix also strips `pkgs.` inside comments: skip those lists.
           - kind: comment
+            not:
+              regex: 'pkgs\.'
           - regex: '^[\[\]]$'
 transform:
   BARE:
