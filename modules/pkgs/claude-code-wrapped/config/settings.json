@@ -113,6 +113,7 @@
   "editorMode": "vim",
   "verbose": false,
   "agentPushNotifEnabled": true,
+  "preferredNotifChannel": "notifications_disabled",
   "voiceEnabled": true,
   "outputStyle": "Concise"
 }
