@@ -26,6 +26,11 @@ _: {
         };
       };
 
-      services.tsnsrv.services.dav.toURL = "http://${address}";
+      # TLS: iOS sent no CalDAV credentials to the plaintext name.
+      services.tsnsrv.services.dav = {
+        toURL = "http://${address}";
+        plaintext = false;
+        listenAddr = ":443";
+      };
     };
 }
