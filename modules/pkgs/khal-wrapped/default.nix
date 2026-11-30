@@ -10,6 +10,10 @@ _: {
             path = ~/.local/share/calendars/*
             type = discover
 
+            [default]
+            # The calendar the iPhone created on Radicale; `khal new` refuses to guess.
+            default_calendar = Calendar
+
             [locale]
             timeformat = %H:%M
             dateformat = %d.%m.
