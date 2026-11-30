@@ -56,6 +56,7 @@ in
   "secrets/ssh-soft-leod.age".publicKeys = [ leod ];
   "secrets/leod-disk-passphrase.age".publicKeys = [ leod ];
   "secrets/leod-tpm-pin.age".publicKeys = [ leod ];
+  "secrets/radicale-users.age".publicKeys = allLinuxWorkstations ++ [ peira ];
   "secrets/smb-credentials.age".publicKeys = [
     tower
     leod
