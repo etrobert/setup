@@ -11,7 +11,6 @@ _: {
             type = discover
 
             [default]
-            # Its display name: khal refuses to start once no calendar has it.
             default_calendar = Personal
 
             [locale]
