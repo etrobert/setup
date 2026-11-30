@@ -1,9 +1,11 @@
 _: {
   flake.nixosModules.radicale =
     { config, ... }:
+    let
+      address = "127.0.0.1:${toString config.ports.radicale}";
+    in
     {
-      # Fixed: CalDAV clients are configured with it.
-      ports.radicale = 5232;
+      ports.radicale = "auto";
 
       age.secrets.radicale-users = {
         owner = "radicale";
@@ -13,10 +15,8 @@ _: {
       services.radicale = {
         enable = true;
         settings = {
-          server.hosts = [
-            "0.0.0.0:${toString config.ports.radicale}"
-            "[::]:${toString config.ports.radicale}"
-          ];
+          # Loopback only, for tsnsrv.
+          server.hosts = [ address ];
           auth = {
             type = "htpasswd";
             htpasswd_filename = config.age.secrets.radicale-users.path;
@@ -26,6 +26,6 @@ _: {
         };
       };
 
-      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ config.ports.radicale ];
+      services.tsnsrv.services.dav.toURL = "http://${address}";
     };
 }

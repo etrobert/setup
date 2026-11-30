@@ -12,6 +12,7 @@
       self.nixosModules.nixos-base
       self.nixosModules.base
       self.nixosModules.radicale
+      self.nixosModules.tailnet-services
       inputs.agenix.nixosModules.default
     ];
   };
