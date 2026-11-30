@@ -18,13 +18,6 @@ _: {
             [default]
             default_calendar = Personal
             highlight_event_days = True
-
-            [locale]
-            timeformat = %H:%M
-            dateformat = %d.%m.
-            longdateformat = %d.%m.%Y
-            datetimeformat = %d.%m. %H:%M
-            longdatetimeformat = %d.%m.%Y %H:%M
           '';
         in
         self'.legacyPackages.wrapPackage {
