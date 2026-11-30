@@ -68,8 +68,7 @@ _: {
       environment.systemPackages = [ pimsync ];
 
       systemd.user.services.pimsync = {
-        description = "pimsync calendar and contacts synchronization";
-        partOf = [ "network-online.target" ];
+        description = "pimsync contacts synchronization";
         after = [ "run-agenix.d.mount" ];
         wantedBy = [ "default.target" ];
         unitConfig.ConditionUser = "!@system";
