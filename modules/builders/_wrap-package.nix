@@ -7,11 +7,6 @@
 #
 #   wrapPackage {
 #     package        = pkgs.foo;           # required – base package
-#     binName        ? package.meta.mainProgram; # optional rename: when this
-#                                         #   differs from package.meta.mainProgram the
-#                                         #   binary is mv'd to it before wrapping; the
-#                                         #   wrap target and meta.mainProgram both use it.
-#                                         #   Defaults to the upstream name (a no-op).
 #     extraPaths     ? [];                 # additional derivations merged into the
 #                                         #   symlinkJoin paths alongside package
 #                                         #   (e.g. helper scripts to co-install)
@@ -76,7 +71,6 @@
 
 {
   package,
-  binName ? package.meta.mainProgram,
   extraPaths ? [ ],
   inheritPath ? false,
   binaryWrapper ? false,
@@ -95,12 +89,6 @@
 }:
 let
   mainProgram = package.meta.mainProgram;
-
-  # Rename the binary in $out/bin before wrapping when the caller requested a
-  # different name (e.g. claude → claude-copilot for alongside-install variants).
-  # binName defaults to mainProgram, so this is a no-op unless overridden.
-  renameScript =
-    if binName != mainProgram then "mv $out/bin/${mainProgram} $out/bin/${binName}" else "";
 
   # To have [ "--set" k v ] on its own line
   /*nixfmt:disable*/
@@ -143,7 +131,7 @@ let
 
   /*nixfmt:enable*/
 
-  wrapCall = ''wrapProgram $out/bin/${binName} "''${wrapArgs[@]}"'';
+  wrapCall = ''wrapProgram $out/bin/${mainProgram} "''${wrapArgs[@]}"'';
 
   # filesToPatch: rewrite each listed file's reference to the original package
   # store path so it points at $out instead.  The files are symlinks (from
@@ -181,20 +169,17 @@ symlinkJoin {
   # space-joined string, which is what lets the arguments skip shell quoting.
   __structuredAttrs = true;
   inherit wrapArgs;
-  name = "${binName}-wrapped${lib.optionalString (version != "") "-${version}"}";
+  name = "${mainProgram}-wrapped${lib.optionalString (version != "") "-${version}"}";
   nativeBuildInputs = [ (if binaryWrapper then makeBinaryWrapper else makeWrapper) ];
   paths = [ package ] ++ extraPaths;
   # A wrapper runs wherever what it wraps runs, and the flake filters its
   # package list on this.
   meta = {
-    mainProgram = binName;
-    inherit platforms;
+    inherit mainProgram platforms;
   };
   inherit passthru;
   postBuild = ''
     ${checkScript}
-
-    ${renameScript}
 
     ${wrapCall}
 

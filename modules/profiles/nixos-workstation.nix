@@ -25,7 +25,6 @@ _: {
         self.nixosModules.auto-brightness
         self.nixosModules.clipboard-sync
         self.nixosModules.float-on-title
-        self.nixosModules.copilot-api
         self.nixosModules.ntfy-desktop
         self.nixosModules.file-manager
         self.nixosModules.kanata
