@@ -9,6 +9,13 @@ _: {
     # The store is the host's, read-only here; nixpkgs sets NIX_REMOTE for shells only.
     nix.settings.store = "daemon";
 
+    # The container's host runs the shared music services.
+    services.tsnsrv.services = {
+      lidarr.toURL = "http://10.233.1.1:8686";
+      soulseek.toURL = "http://10.233.1.1:5030";
+      torrents.toURL = "http://10.233.1.1:9091";
+    };
+
     system.stateVersion = "26.11";
   };
 }
