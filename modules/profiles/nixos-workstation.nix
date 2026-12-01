@@ -174,6 +174,9 @@
           defaultSearchProviderSearchURL = "https://duckduckgo.com/?q={searchTerms}";
           defaultSearchProviderSuggestURL = "https://duckduckgo.com/ac/?q={searchTerms}&type=list";
 
+          # No policy covers it, so only profiles created after this get it.
+          initialPrefs.browser.ctrl_tab_mru = true;
+
           extensions = [
             "fcoeoabgfenejglbffodgkkbkcdhcgfn" # Claude in Chrome
             "nngceckbapebfimnlniiiahkandclblb" # Bitwarden
