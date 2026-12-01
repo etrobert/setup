@@ -89,11 +89,8 @@
             ".cache" # On disk rather than in the RAM-backed root.
             # History stays available offline, before the first sync with tower.
             ".atuin"
-            {
-              # The gh token, supersonic's password and Chromium's cookie key.
-              directory = ".local/share/keyrings";
-              mode = "0700";
-            }
+            # The gh token, supersonic's password and Chromium's cookie key.
+            ".local/share/keyrings"
             ".local/share/zoxide" # Directory history for z.
             ".local/state/nvim" # Undo history, marks and registers.
             ".local/state/wireplumber" # Volumes and default audio devices.
