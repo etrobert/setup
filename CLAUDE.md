@@ -83,6 +83,8 @@ Tower serves its store as a signed binary cache via harmonia
 
 Hosts auto-upgrade to `deploy`; `touch /var/lib/nixos-upgrade/paused` pauses it.
 
+Pause a host before activating a branch on it; unpause once the branch merges.
+
 ### Development Environment
 
 - Window Manager (NixOS): Niri with the Noctalia shell
