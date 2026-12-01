@@ -83,7 +83,11 @@
         flake = "github:etrobert/setup/deploy#${config.networking.hostName}";
         # --upgrade only updates channels; nixos-rebuild warns on every run.
         upgrade = false;
-        flags = [ "--print-build-logs" ];
+        flags = [
+          "--print-build-logs"
+          # The cache host's GC can delete a path between listing and serving it.
+          "--fallback"
+        ];
         dates = "*:0/1"; # every minute
         # A container runs the host's kernel, so its system has none to compare.
         allowReboot = lib.mkDefault (!config.boot.isContainer);
