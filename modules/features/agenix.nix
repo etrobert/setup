@@ -10,8 +10,7 @@
           environment.systemPackages = [
             (pkgs.writeShellApplication {
               name = "agenix";
-              # agenix -e runs $EDITOR, which lives on the caller's PATH.
-              inheritPath = true;
+              inheritPath = false;
               runtimeInputs = [
                 inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
                 pkgs.coreutils
