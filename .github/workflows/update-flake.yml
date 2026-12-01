@@ -41,7 +41,7 @@ jobs:
         run: |
           toplevels() {
             for kind in nixos darwin; do
-              nix eval ".#${kind}Configurations" --accept-flake-config --json \
+              nix eval ".#${kind}Configurations" --json \
                 --apply 'hosts: builtins.mapAttrs
                   (_: host: host.config.system.build.toplevel.drvPath) hosts'
             done
@@ -52,7 +52,7 @@ jobs:
           # create-pull-request does not commit it.
           old_lock="$RUNNER_TEMP/flake.lock.old"
           git show HEAD:flake.lock > "$old_lock"
-          nix flake update --accept-flake-config
+          nix flake update
 
           # The direct inputs whose locked rev moved, read off the lock files.
           inputs=$(jq --raw-output --slurpfile old "$old_lock" '
@@ -65,7 +65,7 @@ jobs:
             echo "Every input is up to date."
             exit 0
           fi
-          table=$(nix run --accept-flake-config .#flake-input-table -- \
+          table=$(nix run .#flake-input-table -- \
             "$old_lock" flake.lock)
 
           after=$(toplevels)

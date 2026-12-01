@@ -60,7 +60,6 @@ jobs:
         run: |
           attr="nixosConfigurations.${{ matrix.host }}"
           nix build ".#$attr.config.system.build.toplevel" \
-            --accept-flake-config \
             --print-build-logs \
             --option stalled-download-timeout 10 \
             --out-link "$OUT_LINK"
@@ -98,10 +97,8 @@ jobs:
       - name: Diff tower closures
         run: |
           attr="nixosConfigurations.tower.config.system.build.toplevel"
-          nix build ".#$attr" --accept-flake-config \
-            --out-link "$RUNNER_TEMP/tower-pr"
-          nix build "./main-baseline#$attr" --accept-flake-config \
-            --out-link "$RUNNER_TEMP/tower-main"
+          nix build ".#$attr" --out-link "$RUNNER_TEMP/tower-pr"
+          nix build "./main-baseline#$attr" --out-link "$RUNNER_TEMP/tower-main"
           nix run nixpkgs#dix -- diff "$RUNNER_TEMP/tower-main" \
             "$RUNNER_TEMP/tower-pr" > "$RUNNER_TEMP/diff.txt"
           nix run nixpkgs#dix -- --color always diff \
