@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Flake Check (all systems, eval only)
-        run: nix flake check --all-systems --no-build --accept-flake-config
+        run: nix flake check --all-systems --no-build
 
   dead-packages:
     name: dead-packages
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Packages in no system derivation
-        run: nix run --accept-flake-config .#nix-dead-packages
+        run: nix run .#nix-dead-packages
 
   lint:
     name: lint

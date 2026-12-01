@@ -19,15 +19,14 @@ scratch=$(mktemp --directory)
 trap 'rm --recursive --force "$scratch"' EXIT
 
 names() {
-  nix eval --json --accept-flake-config "$1" --apply builtins.attrNames |
+  nix eval --json "$1" --apply builtins.attrNames |
     jq --raw-output '.[]'
 }
 
 echo "collecting host system closures..." >&2
 for output in nixosConfigurations darwinConfigurations; do
   for host in $(names ".#$output"); do
-    drv=$(nix eval --raw --accept-flake-config \
-      ".#$output.$host.config.system.build.toplevel.drvPath")
+    drv=$(nix eval --raw ".#$output.$host.config.system.build.toplevel.drvPath")
     nix-store --query --requisites "$drv"
   done
 done | sort --unique >"$scratch/closure"
@@ -36,7 +35,7 @@ done | sort --unique >"$scratch/closure"
 # run; a package that evaluates for no system has no drv line and is reported.
 echo "collecting package derivations..." >&2
 for system in $(names .#packages); do
-  nix eval --json --accept-flake-config ".#packages.$system" --apply \
+  nix eval --json ".#packages.$system" --apply \
     'ps: builtins.mapAttrs (
        _: p: let r = builtins.tryEval (p.drvPath or null); in if r.success then r.value else null
      ) ps' |
