@@ -43,16 +43,12 @@ _: {
               add-asset
               ils
               jqp-wrapped
+              btop-wrapped
             ];
 
             externalPackages = with pkgs; [
               act
               ast-grep
-
-              # the rocm variant can dlopen ROCm SMI at runtime, which btop
-              # needs to monitor AMD GPUs
-              (if stdenv.hostPlatform.isLinux then btop-rocm else btop)
-
               bun
               discord
               ffmpeg
