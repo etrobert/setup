@@ -13,7 +13,7 @@ _: {
       preservation.preserveAt."/persist".users.soft.directories = [
         # Re-downloading it each boot would lose edits not yet synced.
         "sync"
-        # Without its index syncthing rescans and may re-pull everything.
+        # Index database; without it every boot re-hashes all of sync.
         ".config/syncthing"
       ];
     };
