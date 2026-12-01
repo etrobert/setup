@@ -68,7 +68,6 @@
               inInitrd = true;
             }
             "/var/lib/tailscale"
-            "/var/lib/bluetooth"
             "/var/lib/fprint"
             "/var/lib/systemd/timers"
             "/var/lib/systemd/backlight"

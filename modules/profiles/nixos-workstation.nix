@@ -13,6 +13,7 @@
     {
       imports = [
         inputs.nix-flatpak.nixosModules.nix-flatpak
+        self.nixosModules.bluetooth
         self.nixosModules.chromium
         self.nixosModules.firefox
         self.nixosModules.zen-browser
@@ -95,15 +96,9 @@
         };
       };
 
-      hardware = {
-        # Enable bluetooth
-        bluetooth.enable = true;
-        bluetooth.powerOnBoot = true;
-
-        # Grants the seat user an ACL on /dev/i2c-*, which noctalia's ddcutil
-        # brightness backend needs to reach external monitors over DDC/CI.
-        i2c.enable = true;
-      };
+      # Grants the seat user an ACL on /dev/i2c-*, which noctalia's ddcutil
+      # brightness backend needs to reach external monitors over DDC/CI.
+      hardware.i2c.enable = true;
 
       security.rtkit.enable = true;
 
@@ -117,7 +112,6 @@
             birthdays
             lock-suspend
             linear
-            check-bt-profile
             ghostty-wrapped
             helium
             khal-wrapped
