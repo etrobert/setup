@@ -121,6 +121,8 @@ _: {
           extraUpFlags = tailscaleFlags;
         };
 
+        # Pinned rather than left to stateVersion; a major bump needs a manual pg_upgrade on hosts with data.
+        postgresql.package = pkgs.postgresql_18;
       };
 
       services.openssh = {
