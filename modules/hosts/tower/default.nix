@@ -54,7 +54,6 @@ in
       self.nixosModules.postgresql-read-access
       self.nixosModules.downloads-mount
       self.nixosModules.transmission-tunnel
-      self.nixosModules.lidarr
       self.nixosModules.radarr
       self.nixosModules.jellyfin
       self.nixosModules.reboot-on-hang
