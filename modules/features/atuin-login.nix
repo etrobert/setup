@@ -32,6 +32,11 @@ _: {
         };
       };
 
+      preservation.preserveAt."/persist".users.soft.directories = [
+        # History stays available offline, before the first sync.
+        ".atuin"
+      ];
+
       systemd.services.atuin-login = {
         description = "Authenticate against the atuin sync server";
 

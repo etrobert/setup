@@ -41,5 +41,9 @@
       environment.systemPackages = [
         (if config.gpu.hasAv1Decode then firefox-wrapped else firefox-wrapped-no-av1)
       ];
+
+      preservation.preserveAt."/persist".users.soft.directories = [
+        ".config/mozilla" # Browser logins, tabs and extensions.
+      ];
     };
 }

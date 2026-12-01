@@ -125,5 +125,10 @@ in
 
         recommendedServices.enable = true;
       };
+
+      # bitwarden-cli ships for the bitwarden plugin.
+      config.preservation.preserveAt."/persist".users.soft.directories = [
+        ".config/Bitwarden CLI" # Login.
+      ];
     };
 }

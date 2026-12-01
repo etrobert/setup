@@ -1,4 +1,5 @@
-_: {
+{ inputs, ... }:
+{
   flake.nixosModules.nixos-base =
     {
       self,
@@ -25,6 +26,8 @@ _: {
     in
     {
       imports = with self.nixosModules; [
+        # Lets any module declare what it keeps; inert until a host enables it.
+        inputs.preservation.nixosModules.default
         auto-upgrade
         git
         gpu
@@ -176,5 +179,37 @@ _: {
       };
 
       programs.nh.enable = true;
+
+      preservation.preserveAt."/persist" = {
+        files = [
+          {
+            # journald and DHCP identify the machine by it.
+            file = "/etc/machine-id";
+            inInitrd = true;
+          }
+          {
+            file = "/etc/ssh/ssh_host_ed25519_key";
+            # A bind mount would reset the key to mode 0644, which sshd rejects.
+            how = "symlink";
+          }
+        ];
+        directories = [
+          {
+            # Keeps uid and gid assignments stable.
+            directory = "/var/lib/nixos";
+            inInitrd = true;
+          }
+          "/var/lib/tailscale" # Otherwise it rejoins the tailnet as a new node.
+          "/var/lib/systemd/timers" # Persistent timers remember their last run.
+          "/var/lib/systemd/backlight" # Restores screen brightness at boot.
+          "/var/log" # Logs from previous boots.
+        ];
+        users.soft.directories = [
+          "work" # Unpushed work, and Claude Code's config.
+          ".cache" # On disk rather than in the RAM-backed root.
+          ".local/share/zoxide" # Directory history for z.
+          ".local/state/nvim" # Undo history, marks and registers.
+        ];
+      };
     };
 }

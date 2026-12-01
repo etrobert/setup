@@ -38,5 +38,12 @@
           categories = [ "Game" ];
         })
       ];
+
+      preservation.preserveAt."/persist".users.soft.directories = [
+        ".config/Ankama" # The 12G Dofus install.
+        ".config/zaap" # Ankama login and the launcher's game list.
+        # The launcher copies its 358M AppImage here; on a tmpfs it'd take RAM.
+        ".local/share/ankama-launcher"
+      ];
     };
 }
