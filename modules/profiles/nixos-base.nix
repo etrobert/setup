@@ -155,6 +155,9 @@
       # ssh binds its ControlPath sockets here but won't create the directory.
       systemd.user.tmpfiles.rules = [ "d %h/.ssh 0700 - - -" ];
 
+      # npm never prunes its cache; a big install fills a RAM-backed home.
+      environment.sessionVariables.npm_config_cache = "$HOME/.cache/npm";
+
       users = {
         mutableUsers = false;
 
