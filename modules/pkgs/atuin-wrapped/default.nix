@@ -1,6 +1,6 @@
 { inputs, self, ... }:
 let
-  inherit (self.nixosConfigurations.tower.config.services.atuin) port;
+  inherit (self.nixosConfigurations.peira.config.services.atuin) port;
 in
 {
   perSystem =
@@ -24,7 +24,7 @@ in
           configFile = (pkgs.formats.toml { }).generate "atuin-config.toml" {
             # Self-hosted (modules/features/atuin-server.nix), so sync_protocol = Auto
             # picks the legacy protocol rather than Hub. Plaintext inside WireGuard.
-            sync_address = "http://tower:${toString port}";
+            sync_address = "http://peira:${toString port}";
             sync_frequency = "0";
 
             # Unset counts as on: it binds `?` on an empty prompt, which swallows our `??` alias.
