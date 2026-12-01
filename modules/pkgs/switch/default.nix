@@ -24,6 +24,7 @@ _: {
           ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux (
             with pkgs;
             [
+              power-profiles-daemon
               systemd
               util-linux
             ]
@@ -32,15 +33,21 @@ _: {
           text =
             if pkgs.stdenv.hostPlatform.isLinux then
               /* bash */ ''
+                # Evaluation is CPU-bound and runs about twice as fast under the performance profile
+                boost=()
+                if systemctl is-active --quiet power-profiles-daemon; then
+                  boost=(powerprofilesctl launch --profile performance --reason switch --)
+                fi
+
                 # A stale /mnt/tank CIFS mount freezes PID 1 when the switch re-execs
                 # systemd (NixOS/nixpkgs#375376); block only that combination.
                 if findmnt --noheadings --types cifs /mnt/tank > /dev/null; then
                   config="/home/soft/work/setup/main#nixosConfigurations.$(uname --nodename).config"
 
                   current_systemd=$(realpath /run/current-system/systemd)
-                  new_systemd=$(nix eval --raw "$config.systemd.package.outPath")
+                  new_systemd=$("''${boost[@]}" nix eval --raw "$config.systemd.package.outPath")
                   current_conf=$(realpath /etc/systemd/system.conf)
-                  new_conf=$(nix eval --raw "$config.environment.etc.\"systemd/system.conf\".source")
+                  new_conf=$("''${boost[@]}" nix eval --raw "$config.environment.etc.\"systemd/system.conf\".source")
 
                   if [ "$new_systemd" != "$current_systemd" ] || [ "$new_conf" != "$current_conf" ]; then
                     echo "switch: re-execs systemd while /mnt/tank is mounted; unmount first: sudo umount /mnt/tank" >&2
@@ -48,7 +55,7 @@ _: {
                   fi
                 fi
 
-                nh os switch --show-activation-logs --print-build-logs /home/soft/work/setup/main
+                "''${boost[@]}" nh os switch --show-activation-logs --print-build-logs /home/soft/work/setup/main
               ''
             else
               "nh darwin switch --show-activation-logs --print-build-logs /Users/soft/work/setup/main";
