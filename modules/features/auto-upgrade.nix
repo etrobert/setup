@@ -110,5 +110,9 @@
           ExecStartPost = lib.mkIf notifyKernel "${lib.getExe kernelNotice} after";
         };
       };
+
+      preservation.preserveAt."/persist".directories = [
+        "/var/lib/nixos-upgrade" # A pause survives reboots.
+      ];
     };
 }
