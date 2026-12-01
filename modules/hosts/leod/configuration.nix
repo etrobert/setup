@@ -109,6 +109,8 @@
             ".config/Bitwarden CLI" # Login.
             ".config/Ankama" # The 12G Dofus install.
             ".config/zaap" # Ankama login and the launcher's game list.
+            # The wrapper copies the 358M AppImage here; on the tmpfs it'd take RAM.
+            ".local/share/ankama-launcher"
           ];
         };
       };
