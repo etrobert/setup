@@ -167,7 +167,7 @@
 
       programs.niri = {
         enable = true;
-        package = self.packages.${system}.niri-wrapped-dev; # TODO: Move out of dev
+        package = self.packages.${system}.niri-wrapped;
       };
     };
 }
