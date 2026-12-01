@@ -82,9 +82,8 @@ Tower serves its store as a signed binary cache via harmonia
 ### Auto upgrade
 
 Hosts auto-upgrade to `deploy`; `touch /var/lib/nixos-upgrade/paused` pauses it.
-Before activating a branch on a host (`nixos-rebuild test`/`switch`), pause its
-upgrades first, or the next run reverts to `deploy` within minutes. Remove the
-file once the change has merged.
+
+Pause a host before activating a branch on it; unpause once the branch merges.
 
 ### Development Environment
 
