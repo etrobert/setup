@@ -38,7 +38,7 @@
       age.secrets.wifi.file = ../../secrets/wifi.age;
 
       preservation.preserveAt."/persist".directories = [
-        # DHCP leases: some routers only answer clients renewing a known address.
+        # DHCP leases: some routers only answer renewals of a known address.
         "/var/lib/NetworkManager"
         {
           # Networks joined by hand.

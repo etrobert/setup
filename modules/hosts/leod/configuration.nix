@@ -50,9 +50,50 @@
 
       preservation = {
         enable = true;
-        preserveAt."/persist".directories = [
-          "/var/lib/fprint" # Enrolled fingerprints.
-        ];
+        preserveAt."/persist" = {
+          files = [
+            {
+              # journald and DHCP identify the machine by it.
+              file = "/etc/machine-id";
+              inInitrd = true;
+            }
+            {
+              file = "/etc/ssh/ssh_host_ed25519_key";
+              # A bind mount would reset it to mode 0644, which sshd rejects.
+              how = "symlink";
+            }
+          ];
+          directories = [
+            {
+              # Keeps uid and gid assignments stable.
+              directory = "/var/lib/nixos";
+              inInitrd = true;
+            }
+            "/var/lib/tailscale" # Else it rejoins the tailnet as a new node.
+            "/var/lib/systemd/timers" # Persistent timers keep their last run.
+            "/var/lib/systemd/backlight" # Restores screen brightness at boot.
+            "/var/log" # Logs from previous boots.
+            "/var/lib/fprint" # Enrolled fingerprints.
+            "/var/lib/bluetooth" # Paired devices.
+            "/var/lib/flatpak" # Installed flatpaks.
+          ];
+          users.soft.directories = [
+            "work" # Unpushed work, and Claude Code's config.
+            ".cache" # On disk rather than in the RAM-backed root.
+            ".local/share/zoxide" # Directory history for z.
+            ".local/state/nvim" # Undo history, marks and registers.
+            # The gh token, supersonic's password and Chromium's cookie key.
+            ".local/share/keyrings"
+            ".local/state/wireplumber" # Volumes and default audio devices.
+            ".config/net.imput.helium" # Browser logins, tabs and extensions.
+            ".config/Signal" # Re-linking drops this device's message history.
+            ".config/whatsapp-electron" # Re-linking needs a phone QR scan.
+            ".config/discord" # Login.
+            ".config/spotify" # Login.
+            ".config/supersonic" # Server address; password is in the keyring.
+            ".config/gh" # Account settings; the token itself is in the keyring.
+          ];
+        };
       };
 
       # Not linked into ~/.ssh: agenix would create the directory as root.

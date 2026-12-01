@@ -107,25 +107,6 @@
 
       security.rtkit.enable = true;
 
-      preservation.preserveAt."/persist" = {
-        directories = [
-          "/var/lib/bluetooth" # Paired devices.
-          "/var/lib/flatpak" # Installed flatpaks.
-        ];
-        users.soft.directories = [
-          # The gh token, supersonic's password and Chromium's cookie key.
-          ".local/share/keyrings"
-          ".local/state/wireplumber" # Volumes and default audio devices.
-          ".config/net.imput.helium" # Browser logins, tabs and extensions.
-          ".config/Signal" # Re-linking drops this device's message history.
-          ".config/whatsapp-electron" # Re-linking needs a phone QR scan.
-          ".config/discord" # Login.
-          ".config/spotify" # Login.
-          ".config/supersonic" # Server address; password is in the keyring.
-          ".config/gh" # Account settings; the token itself is in the keyring.
-        ];
-      };
-
       systemd.user.tmpfiles.rules = [ "d %h/.local/share/contacts 0700 - - -" ];
 
       # NixOS workstation packages
