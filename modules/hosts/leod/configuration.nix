@@ -6,7 +6,12 @@
 
 {
   flake.nixosModules.leod-configuration =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       imports = [ self.nixosModules.leod-hardware ];
 
@@ -78,6 +83,41 @@
               mode = "0700";
             }
           ];
+          users.soft.directories = [
+            "work"
+            "sync"
+            "Pictures"
+            {
+              directory = ".ssh";
+              mode = "0700";
+            }
+            ".cache"
+            ".atuin"
+            {
+              directory = ".local/share/keyrings";
+              mode = "0700";
+            }
+            ".local/share/zoxide"
+            ".local/share/copilot-api"
+            ".local/state/nvim"
+            ".local/state/noctalia"
+            ".local/state/wireplumber"
+            ".config/syncthing"
+            ".config/zen"
+            ".config/net.imput.helium"
+            ".config/chromium"
+            ".config/mozilla"
+            ".config/Signal"
+            ".config/whatsapp-electron"
+            ".config/discord"
+            ".config/spotify"
+            ".config/supersonic"
+            ".config/gh"
+            ".config/github-copilot"
+            ".config/Bitwarden CLI"
+            ".config/Ankama"
+            ".config/zaap"
+          ];
         };
       };
 
@@ -108,12 +148,22 @@
         # Fails on a bind-mounted /etc/machine-id (preservation docs/src/examples.md).
         suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
 
-        # Syncthing installs cert/key as root, which would create a missing ~/.config root-owned.
-        tmpfiles.settings.home-config."/home/soft/.config".d = {
-          user = "soft";
-          group = "users";
-          mode = "0755";
-        };
+        # Preservation creates missing parents of preserved directories root-owned.
+        tmpfiles.settings.home-parents =
+          lib.genAttrs
+            [
+              "/home/soft/.config"
+              "/home/soft/.local"
+              "/home/soft/.local/share"
+              "/home/soft/.local/state"
+            ]
+            (_: {
+              d = {
+                user = "soft";
+                group = "users";
+                mode = "0755";
+              };
+            });
 
         # If the TPM stops unlocking after a firmware change: systemd-cryptenroll --wipe-slot=tpm2, reboot.
         services.tpm2-enroll = {

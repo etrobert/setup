@@ -63,7 +63,6 @@
                   subvolumes = {
                     "/nix".mountpoint = "/nix";
                     "/persist".mountpoint = "/persist";
-                    "/home".mountpoint = "/home";
                     "/swap".mountpoint = "/swap";
                   };
                 };
