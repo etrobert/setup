@@ -47,7 +47,12 @@
             size=$(stat --format=%s "$recording")
             # The server rejects a recording with no audio.
             ((size > start)) || return 0
-            text=$(transcribe "$start")
+            # The next pass retries with more audio, so a failure only needs to be seen once per recording.
+            if ! text=$(transcribe "$start"); then
+              "$warned" || notify-send Dictation "Transcription failed: journalctl --user --unit dictation"
+              warned=true
+              return 0
+            fi
             echo "$committed $text"
             if [ "$text" = "$previous" ]; then ((++same)); else same=1; fi
             previous=$text
@@ -64,7 +69,7 @@
           preview() {
             stopping=false
             trap stopping=true TERM
-            committed="" start=0 previous="" same=0
+            committed="" start=0 previous="" same=0 warned=false
             until "$stopping"; do
               sleep 0.2
               pass
