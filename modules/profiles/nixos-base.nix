@@ -33,10 +33,6 @@ _: {
         tmux
       ];
 
-      system.activationScripts.nixos-symlink.text = /* bash */ ''
-        ln --symbolic --force --no-dereference /home/soft/work/setup/main /etc/nixos
-      '';
-
       i18n.defaultLocale = "en_US.UTF-8";
 
       console.useXkbConfig = true; # Apply XKB options to the TTY too
@@ -179,9 +175,6 @@ _: {
         file = ../../secrets/soft-password.age;
       };
 
-      programs.nh = {
-        enable = true;
-        flake = "/home/soft/work/setup/main";
-      };
+      programs.nh.enable = true;
     };
 }
