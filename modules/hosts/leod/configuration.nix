@@ -74,43 +74,22 @@
             "/var/lib/systemd/backlight"
             "/var/log"
             "/var/lib/flatpak"
-            # DHCP leases: some routers only answer clients renewing a known address.
-            "/var/lib/NetworkManager"
-            {
-              directory = "/etc/NetworkManager/system-connections";
-              # Hides SSIDs from other users, as NixOS's NetworkManager does.
-              mode = "0700";
-            }
           ];
           users.soft.directories = [
             "work" # Unpushed work, and Claude Code's config.
-            # Re-downloading it each boot would lose edits not yet synced.
-            "sync"
             ".cache" # On disk rather than in the RAM-backed root.
-            # History stays available offline, before the first sync with tower.
-            ".atuin"
             # The gh token, supersonic's password and Chromium's cookie key.
             ".local/share/keyrings"
             ".local/share/zoxide" # Directory history for z.
             ".local/state/nvim" # Undo history, marks and registers.
             ".local/state/wireplumber" # Volumes and default audio devices.
-            # Without its index syncthing rescans and may re-pull everything.
-            ".config/syncthing"
-            ".config/zen" # Browser logins, tabs and extensions.
             ".config/net.imput.helium" # Browser logins, tabs and extensions.
-            ".config/chromium" # Browser logins, tabs and extensions.
-            ".config/mozilla" # Browser logins, tabs and extensions.
             ".config/Signal" # Re-linking drops this device's message history.
             ".config/whatsapp-electron" # Re-linking needs a phone QR scan.
             ".config/discord" # Login.
             ".config/spotify" # Login.
             ".config/supersonic" # Server address; password is in the keyring.
             ".config/gh" # Account settings; the token itself is in the keyring.
-            ".config/Bitwarden CLI" # Login.
-            ".config/Ankama" # The 12G Dofus install.
-            ".config/zaap" # Ankama login and the launcher's game list.
-            # The wrapper copies the 358M AppImage here; on the tmpfs it'd take RAM.
-            ".local/share/ankama-launcher"
           ];
         };
       };

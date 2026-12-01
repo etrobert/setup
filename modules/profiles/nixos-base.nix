@@ -1,4 +1,5 @@
-_: {
+{ inputs, ... }:
+{
   flake.nixosModules.nixos-base =
     {
       self,
@@ -25,6 +26,8 @@ _: {
     in
     {
       imports = with self.nixosModules; [
+        # Lets any module declare what it keeps; inert until a host enables it.
+        inputs.preservation.nixosModules.default
         auto-upgrade
         git
         gpu

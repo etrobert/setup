@@ -30,5 +30,9 @@
           BlockThirdPartyCookies = true;
         };
       };
+
+      preservation.preserveAt."/persist".users.soft.directories = [
+        ".config/chromium" # Browser logins, tabs and extensions.
+      ];
     };
 }

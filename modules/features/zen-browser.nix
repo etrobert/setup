@@ -89,5 +89,9 @@
       environment.systemPackages = [
         (if config.gpu.hasAv1Decode then zen-browser-wrapped else zen-browser-wrapped-no-av1)
       ];
+
+      preservation.preserveAt."/persist".users.soft.directories = [
+        ".config/zen" # Browser logins, tabs and extensions.
+      ];
     };
 }
