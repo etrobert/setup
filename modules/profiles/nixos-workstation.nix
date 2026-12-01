@@ -13,6 +13,7 @@
     {
       imports = [
         inputs.nix-flatpak.nixosModules.nix-flatpak
+        self.nixosModules.chromium
         self.nixosModules.firefox
         self.nixosModules.zen-browser
         self.nixosModules.noctalia
@@ -126,7 +127,6 @@
           externalPackages = with pkgs; [
             linuxPackages.cpupower
             bazaar
-            chromium
             ddcutil
             dmidecode
             freerdp # provides wlfreerdp
@@ -165,39 +165,9 @@
 
       xdg.portal.xdgOpenUsePortal = true;
 
-      programs = {
-        chromium = {
-          enable = true;
-
-          # Chromium ignores the search-provider URLs unless Enabled is set.
-          defaultSearchProviderEnabled = true;
-          defaultSearchProviderSearchURL = "https://duckduckgo.com/?q={searchTerms}";
-          defaultSearchProviderSuggestURL = "https://duckduckgo.com/ac/?q={searchTerms}&type=list";
-
-          # No policy covers it, so only profiles created after this get it.
-          initialPrefs.browser.ctrl_tab_mru = true;
-
-          extensions = [
-            "fcoeoabgfenejglbffodgkkbkcdhcgfn" # Claude in Chrome
-            "nngceckbapebfimnlniiiahkandclblb" # Bitwarden
-            "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite
-            "khncfooichmfjbepaaaebmommgaepoid" # Unhook
-            "mnjggcdmjocbbbhaepdhchncahnbgone" # SponsorBlock
-            "enamippconapkdmgfgjchkhakpfinmaj" # DeArrow
-            "dbepggeogbaibhgnhhndojpepiihcmeb" # Vimium
-          ];
-
-          extraOpts = {
-            PasswordManagerEnabled = false;
-            BlockThirdPartyCookies = true;
-          };
-        };
-
-        niri = {
-          enable = true;
-          package = self.packages.${system}.niri-wrapped-dev; # TODO: Move out of dev
-        };
-
+      programs.niri = {
+        enable = true;
+        package = self.packages.${system}.niri-wrapped-dev; # TODO: Move out of dev
       };
     };
 }
