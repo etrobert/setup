@@ -39,9 +39,6 @@
       time.timeZone = "Europe/Berlin";
 
       services = {
-        # A major bump needs a manual pg_upgrade of the data directory first.
-        postgresql.package = pkgs.postgresql_18;
-
         claude-warmup.enable = true;
 
         sunshine = {
