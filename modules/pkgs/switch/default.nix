@@ -59,11 +59,11 @@ _: {
                     fi
                   fi
 
-                  "''${boost[@]}" nh os switch --refresh --show-activation-logs --print-build-logs "$flake"
+                  "''${boost[@]}" nh os switch --refresh --print-build-logs "$flake"
                 ''
               else
                 /* bash */ ''
-                  nh darwin switch --refresh --show-activation-logs --print-build-logs "$flake"
+                  nh darwin switch --refresh --print-build-logs "$flake"
                 ''
             );
         };
