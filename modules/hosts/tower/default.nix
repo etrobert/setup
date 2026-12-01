@@ -36,7 +36,6 @@ in
       self.nixosModules.screen-watch
       self.nixosModules.github-runner
       self.nixosModules.harmonia
-      self.nixosModules.navidrome
       self.nixosModules.home-assistant
       self.nixosModules.tower-storage
       self.nixosModules.samba
