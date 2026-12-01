@@ -36,6 +36,9 @@
 
       networking.hostName = "tower";
 
+      # A major bump needs a manual pg_upgrade of the data directory first.
+      services.postgresql.package = pkgs.postgresql_18;
+
       time.timeZone = "Europe/Berlin";
 
       services.claude-warmup.enable = true;
