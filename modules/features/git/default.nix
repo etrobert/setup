@@ -52,8 +52,7 @@
                   GIT_CONFIG_GLOBAL = "${userConfig}";
                 };
                 runtimeInputs = deps;
-                # Must stay: git resolves core.editor (nvim) and the `sci`/`find` aliases'
-                # helpers off the ambient PATH; deps deliberately omits them.
+                # Hooks, ssh, the pager and git-* subcommands run off the caller's PATH.
                 inheritPath = true;
               };
 
