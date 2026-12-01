@@ -101,11 +101,6 @@ config file (e.g. a Neovim plugin's `config.lua`) does not affect the installed
 binary until a system rebuild. To test a change in isolation, run just that
 package from the flake — e.g. `nix run ".#neovim-wrapped" -- <file-or-dir>`.
 
-To try niri config edits in the running session, point it at the worktree's file
-with
-`niri msg action load-config-file --path <worktree>/modules/pkgs/niri-wrapped/config.kdl`;
-niri then hot-reloads that file until the next login.
-
 ### Per-host wrapper configuration
 
 `perSystem.packages.<name>` is keyed by system, so tower and leod — both
