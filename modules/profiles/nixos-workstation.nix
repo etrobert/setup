@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.nixosModules.nixos-workstation =
     {
       self,
@@ -12,9 +11,9 @@
     in
     {
       imports = [
-        inputs.nix-flatpak.nixosModules.nix-flatpak
         self.nixosModules.bluetooth
         self.nixosModules.chromium
+        self.nixosModules.flatpak
         self.nixosModules.firefox
         self.nixosModules.zen-browser
         self.nixosModules.noctalia
@@ -65,15 +64,6 @@
         # peripheral updates still apply.
         fwupd.enable = true;
 
-        # Bazaar's catalog comes from the system's flatpak remotes.
-        flatpak = {
-          enable = true;
-
-          # Unfree in nixpkgs, so uncached and impractical to build locally;
-          # Flathub ships prebuilt binaries.
-          packages = [ "com.bambulab.BambuStudio" ];
-        };
-
         # Media keys run bare `playerctl`, which otherwise picks the first player
         # alphabetically even when stopped; playerctld orders by activity.
         playerctld.enable = true;
@@ -120,7 +110,6 @@
 
           externalPackages = with pkgs; [
             linuxPackages.cpupower
-            bazaar
             ddcutil
             dmidecode
             freerdp # provides wlfreerdp

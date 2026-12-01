@@ -72,7 +72,6 @@
             "/var/lib/systemd/timers"
             "/var/lib/systemd/backlight"
             "/var/log"
-            "/var/lib/flatpak"
           ];
           users.soft.directories = [
             "work" # Unpushed work, and Claude Code's config.
