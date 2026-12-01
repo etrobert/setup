@@ -8,7 +8,6 @@
   flake.nixosModules.leod-configuration =
     {
       config,
-      lib,
       pkgs,
       ...
     }:
@@ -84,38 +83,52 @@
             }
           ];
           users.soft.directories = [
+            # Unpushed work, and Claude Code's config.
             "work"
+            # Re-downloading it each boot would lose edits not yet synced.
             "sync"
-            "Pictures"
-            {
-              directory = ".ssh";
-              mode = "0700";
-            }
+            # On disk rather than in the RAM-backed root.
             ".cache"
+            # History stays available offline, before the first sync with tower.
             ".atuin"
             {
+              # Holds the gh token, supersonic's password and Chromium's cookie key.
               directory = ".local/share/keyrings";
               mode = "0700";
             }
+            # Directory history for z.
             ".local/share/zoxide"
-            ".local/share/copilot-api"
+            # Undo history, marks and registers.
             ".local/state/nvim"
-            ".local/state/noctalia"
+            # Volumes and default audio devices.
             ".local/state/wireplumber"
+            # Without its index syncthing rescans and may re-pull everything.
             ".config/syncthing"
+            # Browser profile: logins, tabs and extensions.
             ".config/zen"
+            # Browser profile: logins, tabs and extensions.
             ".config/net.imput.helium"
+            # Browser profile: logins, tabs and extensions.
             ".config/chromium"
+            # Browser profile: logins, tabs and extensions.
             ".config/mozilla"
+            # Re-linking would drop the message history on this device.
             ".config/Signal"
+            # Re-linking takes a QR scan from the phone.
             ".config/whatsapp-electron"
+            # Login.
             ".config/discord"
+            # Login.
             ".config/spotify"
+            # Navidrome server address; its password is in the keyring.
             ".config/supersonic"
+            # Account settings; the token itself is in the keyring.
             ".config/gh"
-            ".config/github-copilot"
+            # Login.
             ".config/Bitwarden CLI"
+            # The 12G Dofus install.
             ".config/Ankama"
+            # Ankama login and the launcher's list of installed games.
             ".config/zaap"
           ];
         };
@@ -147,23 +160,6 @@
       systemd = {
         # Fails on a bind-mounted /etc/machine-id (preservation docs/src/examples.md).
         suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
-
-        # Preservation creates missing parents of preserved directories root-owned.
-        tmpfiles.settings.home-parents =
-          lib.genAttrs
-            [
-              "/home/soft/.config"
-              "/home/soft/.local"
-              "/home/soft/.local/share"
-              "/home/soft/.local/state"
-            ]
-            (_: {
-              d = {
-                user = "soft";
-                group = "users";
-                mode = "0755";
-              };
-            });
 
         # If the TPM stops unlocking after a firmware change: systemd-cryptenroll --wipe-slot=tpm2, reboot.
         services.tpm2-enroll = {
