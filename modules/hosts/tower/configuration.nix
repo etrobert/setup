@@ -36,25 +36,27 @@
 
       networking.hostName = "tower";
 
-      # A major bump needs a manual pg_upgrade of the data directory first.
-      services.postgresql.package = pkgs.postgresql_18;
-
       time.timeZone = "Europe/Berlin";
 
-      services.claude-warmup.enable = true;
+      services = {
+        # A major bump needs a manual pg_upgrade of the data directory first.
+        postgresql.package = pkgs.postgresql_18;
+
+        claude-warmup.enable = true;
+
+        sunshine = {
+          enable = true;
+          openFirewall = true;
+          # Default portal capture waits on a share dialog on tower's own screen
+          settings.capture = "wlr";
+        };
+      };
 
       wrappers.noctalia.idleLock = false;
 
       autoBrightness = {
         day = 90;
         night = 0;
-      };
-
-      services.sunshine = {
-        enable = true;
-        openFirewall = true;
-        # Default portal capture waits on a share dialog on tower's own screen
-        settings.capture = "wlr";
       };
 
       # Keep the Dell driven while it is off, so Sunshine has an output to stream
