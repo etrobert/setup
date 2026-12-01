@@ -48,6 +48,8 @@ _: {
           settings = {
             backup.database.enabled = true;
             ffmpeg.accel = "vaapi";
+            # "auto" picks the highest renderD*, ignoring DeviceAllow, so name the 9070 XT's node.
+            ffmpeg.preferredHwDevice = "renderD128";
             newVersionCheck.enabled = false;
             storageTemplate.enabled = true;
           };
