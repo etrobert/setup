@@ -152,6 +152,9 @@
       # Otherwise a failed mount enters emergency mode, which stops sshd and the network.
       systemd.enableEmergencyMode = false;
 
+      # ssh binds its ControlPath sockets here but won't create the directory.
+      systemd.user.tmpfiles.rules = [ "d %h/.ssh 0700 - - -" ];
+
       users = {
         mutableUsers = false;
 
