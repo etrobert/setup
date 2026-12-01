@@ -52,8 +52,8 @@
                   GIT_CONFIG_GLOBAL = "${userConfig}";
                 };
                 runtimeInputs = deps;
-                # Must stay: git resolves core.editor (nvim) and the `sci`/`find` aliases'
-                # helpers off the ambient PATH; deps deliberately omits them.
+                # Must stay: the merge/diff tools (nvim) and the `sci`/`find` aliases'
+                # helpers resolve off the ambient PATH; deps deliberately omits them.
                 inheritPath = true;
               };
 
