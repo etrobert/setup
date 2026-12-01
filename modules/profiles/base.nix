@@ -10,6 +10,9 @@ _: {
       let
         homeDir = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/soft" else "/home/soft";
 
+        # Sockets are runtime state; macOS has no /run/user.
+        controlDir = if pkgs.stdenv.hostPlatform.isDarwin then "~/.ssh" else "/run/user/%i";
+
         prettierrc = pkgs.writeText "prettierrc.json" (builtins.toJSON { proseWrap = "always"; });
       in
       {
@@ -79,12 +82,15 @@ _: {
             Host *
               ServerAliveInterval 10
               ServerAliveCountMax 3
-              ControlMaster auto
-              ControlPersist 3600
-              ControlPath ~/.ssh/ctrl-%r@%h:%p
               AddKeysToAgent yes
               # NixOS clients don't send it by default, so macOS sshd falls back to the C locale
               SendEnv LANG LC_*
+
+            # root has no /run/user/0 outside a login session.
+            Match localuser soft
+              ControlMaster auto
+              ControlPersist 3600
+              ControlPath ${controlDir}/ctrl-%r@%h:%p
           '';
 
           ssh.knownHosts = lib.mkMerge [
