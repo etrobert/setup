@@ -13,6 +13,8 @@ _: {
         "ro"
         "reconnect"
         "ServerAliveInterval=15"
+        # The shared connection would outlive the unmount and hold up shutdown.
+        "ControlPath=none"
         # soft: the key the download host accepts.
         "IdentityFile=/home/soft/.ssh/id_ed25519"
       ];
