@@ -141,23 +141,20 @@ whenever the "still needed?" condition can be expressed in Nix.
 ## LAN Networking
 
 **Home router:** Vodafone Station Arris CGA6444VF (`192.168.0.1`). WAN IP:
-`91.64.99.245`. No NAT hairpin. DHCP is disabled (pi handles it). Ports 80/443
-are port-forwarded to tower (`.10`).
+`91.64.99.245`. No NAT hairpin. Ports 80/443 are port-forwarded to tower
+(`.10`).
 
-**LAN DHCP + DNS:** served by `pi` via `dnsmasq`
-(`modules/features/lan-dns.nix`, listening on `end0`, static `.18`).
+**IPv6:** LAN clients reach tower's sites over IPv6, sidestepping the hairpin.
+Router rules (Internet → IPv6 Host Exposure, by MAC) only apply after toggling
+the router firewall off and on. The AAAA records at Namecheap are manual (its
+dynamic DNS can't update them), so they go stale if the IPv6 prefix changes.
 
 **Static LAN addresses:** `pi end0` `.18` (MAC `DC:A6:32:13:51:14`), `tower`
 `.10` (motherboard NIC, MAC `34:5a:60:e1:da:11`, static via NetworkManager in
-`modules/hosts/tower/configuration.nix` — not a pi DHCP reservation). Tower's NM
-profile uses pi (`.18`) for DNS so split-horizon resolution works on tower too.
+`modules/hosts/tower/configuration.nix`).
 
-**Testing the public/external path:** LAN clients resolve these names to tower
-directly (split-horizon) and bypass the port-forward, so they can't exercise the
-real external path. To test as an outside visitor would (public DNS →
-`91.64.99.245` → port-forward → tower), move `aaron` onto the iPhone's cellular
-hotspot — then `ssh aaron` and requests from it resolve to the public IP and
-traverse the real path. Useful for end-to-end latency/throughput measurements.
+**Testing the public/external path:** run requests from daddy
+(`ssh 51.91.29.38`), which reaches tower from outside over IPv4 and IPv6.
 
 **Vodafone Station API** (for future automation): model CGA6444VF, PHP-based
 REST at `/api/v1/`. All calls require `X-Requested-With: XMLHttpRequest`. Login
