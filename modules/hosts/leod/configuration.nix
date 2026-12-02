@@ -34,9 +34,6 @@
         night = 30;
       };
 
-      # agenix decrypts before preservation links /etc/ssh (https://github.com/ryantm/agenix/issues/219).
-      age.identityPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
-
       age.secrets = {
         syncthing-cert.file = ../../../secrets/syncthing-leod-cert.age;
         syncthing-key.file = ../../../secrets/syncthing-leod-key.age;
@@ -48,48 +45,27 @@
         tpm-pin.file = ../../../secrets/leod-tpm-pin.age;
       };
 
-      preservation = {
-        enable = true;
-        preserveAt."/persist" = {
-          files = [
-            {
-              file = "/etc/machine-id";
-              inInitrd = true;
-            }
-            {
-              file = "/etc/ssh/ssh_host_ed25519_key";
-              # A bind mount would reset the key to mode 0644, which sshd rejects.
-              how = "symlink";
-            }
-          ];
-          directories = [
-            {
-              directory = "/var/lib/nixos";
-              inInitrd = true;
-            }
-            "/var/lib/tailscale"
-            "/var/lib/fprint"
-            "/var/lib/systemd/timers"
-            "/var/lib/systemd/backlight"
-            "/var/log"
-          ];
-          users.soft.directories = [
-            "work" # Unpushed work, and Claude Code's config.
-            ".cache" # On disk rather than in the RAM-backed root.
-            # The gh token, supersonic's password and Chromium's cookie key.
-            ".local/share/keyrings"
-            ".local/share/zoxide" # Directory history for z.
-            ".local/state/nvim" # Undo history, marks and registers.
-            ".local/state/wireplumber" # Volumes and default audio devices.
-            ".config/net.imput.helium" # Browser logins, tabs and extensions.
-            ".config/Signal" # Re-linking drops this device's message history.
-            ".config/whatsapp-electron" # Re-linking needs a phone QR scan.
-            ".config/discord" # Login.
-            ".config/spotify" # Login.
-            ".config/supersonic" # Server address; password is in the keyring.
-            ".config/gh" # Account settings; the token itself is in the keyring.
-          ];
-        };
+      preservation.preserveAt."/persist" = {
+        directories = [
+          "/var/lib/fprint"
+          "/var/lib/systemd/backlight"
+        ];
+        users.soft.directories = [
+          "work" # Unpushed work, and Claude Code's config.
+          ".cache" # On disk rather than in the RAM-backed root.
+          # The gh token, supersonic's password and Chromium's cookie key.
+          ".local/share/keyrings"
+          ".local/share/zoxide" # Directory history for z.
+          ".local/state/nvim" # Undo history, marks and registers.
+          ".local/state/wireplumber" # Volumes and default audio devices.
+          ".config/net.imput.helium" # Browser logins, tabs and extensions.
+          ".config/Signal" # Re-linking drops this device's message history.
+          ".config/whatsapp-electron" # Re-linking needs a phone QR scan.
+          ".config/discord" # Login.
+          ".config/spotify" # Login.
+          ".config/supersonic" # Server address; password is in the keyring.
+          ".config/gh" # Account settings; the token itself is in the keyring.
+        ];
       };
 
       # Not linked into ~/.ssh: agenix would create the directory as root.
@@ -116,9 +92,6 @@
       };
 
       systemd = {
-        # Fails on a bind-mounted /etc/machine-id (preservation docs/src/examples.md).
-        suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
-
         # If the TPM stops unlocking after a firmware change: systemd-cryptenroll --wipe-slot=tpm2, reboot.
         services.tpm2-enroll = {
           wantedBy = [ "multi-user.target" ];

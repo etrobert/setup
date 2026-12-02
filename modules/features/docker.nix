@@ -4,5 +4,8 @@ _: {
     # interactive Nix environment on machines without Nix).
     virtualisation.docker.enable = true;
     users.users.soft.extraGroups = [ "docker" ];
+
+    # Images, build cache and volumes: far too big for a RAM-backed root.
+    preservation.preserveAt."/persist".directories = [ "/var/lib/docker" ];
   };
 }

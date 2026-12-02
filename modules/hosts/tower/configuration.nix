@@ -34,6 +34,9 @@
         kernelParams = [ "amdgpu.runpm=0" ];
       };
 
+      # Kept whole until its own keep list replaces this (#1896).
+      preservation.preserveAt."/persist".directories = [ "/home" ];
+
       networking.hostName = "tower";
 
       time.timeZone = "Europe/Berlin";

@@ -84,6 +84,15 @@ _: {
       # Jellyfin tone-maps HDR on AMD through OpenCL, which needs ROCm's runtime.
       hardware.amdgpu.opencl.enable = true;
 
+      preservation.preserveAt."/persist".directories = [
+        {
+          # Users and watched status.
+          directory = config.services.jellyfin.dataDir;
+          inherit (config.services.jellyfin) user group;
+          mode = "0700";
+        }
+      ];
+
       systemd.services.jellyfin = {
         # Libraries live under /tank/media; a scan before the mount marks them missing.
         unitConfig.RequiresMountsFor = [ "/tank/media" ];

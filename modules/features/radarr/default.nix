@@ -37,6 +37,14 @@
         tsnsrv.services.radarr.toURL = "http://127.0.0.1:${toString port}";
       };
 
+      preservation.preserveAt."/persist".directories = [
+        {
+          directory = config.services.radarr.dataDir; # The monitored movies.
+          inherit (config.services.radarr) user group;
+          mode = "0700";
+        }
+      ];
+
       systemd.services = {
         radarr = {
           # The library watcher is created once at start and never retried; before the mount it dies.

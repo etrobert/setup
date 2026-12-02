@@ -21,6 +21,11 @@
     {
       ports.grafana = "auto";
 
+      # Years of history, per the retention below.
+      preservation.preserveAt."/persist".directories = [
+        "/var/lib/${config.services.prometheus.stateDir}"
+      ];
+
       services = {
         prometheus = {
           enable = true;

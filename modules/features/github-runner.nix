@@ -68,6 +68,13 @@ _: {
         # main's CI out-links its closures here, keeping them from the nightly GC
         users.groups.ci-roots = { };
         systemd.tmpfiles.rules = [ "d /var/lib/ci-roots 0775 root ci-roots -" ];
+        preservation.preserveAt."/persist".directories = [
+          {
+            directory = "/var/lib/ci-roots";
+            group = "ci-roots";
+            mode = "0775";
+          }
+        ];
 
         # Run aarch64 builds (pi's CI job) via QEMU user emulation.
         boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
