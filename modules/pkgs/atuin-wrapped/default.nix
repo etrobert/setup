@@ -1,4 +1,4 @@
-{ inputs, self, ... }:
+{ self, ... }:
 let
   inherit (self.nixosConfigurations.peira.config.services.atuin) port;
 in
@@ -7,17 +7,8 @@ in
     {
       pkgs,
       self',
-      system,
       ...
     }:
-    let
-      # atuin 18.24.x fails to build on aarch64 (NixOS/nixpkgs#578686), so the cache lacks it
-      atuin =
-        if system == "aarch64-linux" then
-          inputs.nixpkgs-atuin.legacyPackages.${system}.atuin
-        else
-          pkgs.atuin;
-    in
     {
       packages.atuin-wrapped =
         let
@@ -51,7 +42,7 @@ in
           ];
         in
         self'.legacyPackages.wrapPackage {
-          package = atuin;
+          package = pkgs.atuin;
           setDefaults.ATUIN_CONFIG_DIR = configDir;
         };
     };
