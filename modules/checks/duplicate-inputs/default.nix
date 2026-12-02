@@ -25,8 +25,11 @@
           "touch $out"
         else
           ''
-            echo "locked apart from our input of the same name; add to flake.nix:"
-            ${lib.concatMapStrings (line: "echo ${lib.escapeShellArg "  ${line}"}\n") missing}
+            cat <<'EOF'
+            Some dependencies lock their own copy of an input this flake already has,
+            so it gets fetched twice. Make them reuse ours by adding to the inputs in flake.nix:
+
+            ${lib.concatMapStrings (line: "  ${line}\n") missing}EOF
             exit 1
           ''
       );
