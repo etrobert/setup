@@ -35,8 +35,6 @@
       };
 
       age.secrets = {
-        syncthing-cert.file = ../../../secrets/syncthing-leod-cert.age;
-        syncthing-key.file = ../../../secrets/syncthing-leod-key.age;
         disk-passphrase.file = ../../../secrets/leod-disk-passphrase.age;
         tpm-pin.file = ../../../secrets/leod-tpm-pin.age;
       };
@@ -75,12 +73,6 @@
         greetd.settings.initial_session = {
           user = "soft";
           command = "niri-session";
-        };
-
-        # Keeps the device ID pinned in syncthing-settings.nix across reinstalls.
-        syncthing = {
-          cert = config.age.secrets.syncthing-cert.path;
-          key = config.age.secrets.syncthing-key.path;
         };
       };
 

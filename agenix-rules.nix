@@ -50,6 +50,10 @@ in
   "secrets/dispatch-github-token.age".publicKeys = [ tower ];
   "secrets/syncthing-leod-cert.age".publicKeys = [ leod ];
   "secrets/syncthing-leod-key.age".publicKeys = [ leod ];
+  "secrets/syncthing-tower-cert.age".publicKeys = [ tower ];
+  "secrets/syncthing-tower-key.age".publicKeys = [ tower ];
+  "secrets/syncthing-pi-cert.age".publicKeys = [ pi ];
+  "secrets/syncthing-pi-key.age".publicKeys = [ pi ];
   "secrets/ssh-soft-leod.age".publicKeys = [ leod ];
   "secrets/ssh-soft-tower.age".publicKeys = [ tower ];
   "secrets/leod-disk-passphrase.age".publicKeys = [ leod ];
