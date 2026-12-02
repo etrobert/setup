@@ -51,27 +51,9 @@
       preservation = {
         enable = true;
         preserveAt."/persist" = {
-          files = [
-            {
-              file = "/etc/machine-id";
-              inInitrd = true;
-            }
-            {
-              file = "/etc/ssh/ssh_host_ed25519_key";
-              # A bind mount would reset the key to mode 0644, which sshd rejects.
-              how = "symlink";
-            }
-          ];
           directories = [
-            {
-              directory = "/var/lib/nixos";
-              inInitrd = true;
-            }
-            "/var/lib/tailscale"
             "/var/lib/fprint"
-            "/var/lib/systemd/timers"
             "/var/lib/systemd/backlight"
-            "/var/log"
           ];
           users.soft.directories = [
             "work" # Unpushed work, and Claude Code's config.
@@ -116,9 +98,6 @@
       };
 
       systemd = {
-        # Fails on a bind-mounted /etc/machine-id (preservation docs/src/examples.md).
-        suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
-
         # If the TPM stops unlocking after a firmware change: systemd-cryptenroll --wipe-slot=tpm2, reboot.
         services.tpm2-enroll = {
           wantedBy = [ "multi-user.target" ];

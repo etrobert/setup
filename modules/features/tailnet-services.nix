@@ -39,5 +39,16 @@
           listenAddr = ":80";
         };
       };
+
+      # Each name's tailnet identity; without it a boot registers photos-1.
+      config.preservation.preserveAt."/persist".directories = map (name: {
+        directory = "/var/lib/private/tsnsrv-${name}";
+        user = "nobody";
+        group = "nogroup";
+        mode = "0700";
+        # 0700 hides DynamicUser state from whoever later gets a recycled uid.
+        configureParent = true;
+        parent.mode = "0700";
+      }) (lib.attrNames config.services.tsnsrv.services);
     };
 }

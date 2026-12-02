@@ -21,6 +21,15 @@
         githubTokenFile = config.age.secrets.dispatch-github-token.path;
       };
 
+      # Agents' Claude sessions and their repository clones.
+      preservation.preserveAt."/persist".directories = [
+        {
+          directory = "/var/lib/dispatch";
+          user = "dispatch";
+          group = "dispatch";
+        }
+      ];
+
       # `CLAUDE_CODE_OAUTH_TOKEN=...` from `claude setup-token`; expires yearly.
       age.secrets.dispatch-claude-token.file = ../../secrets/dispatch-claude-token.age;
 

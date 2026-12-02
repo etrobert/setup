@@ -26,6 +26,15 @@ _: {
     {
       networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ config.services.immich.port ];
 
+      # Machine-learning models; otherwise fetched into RAM at every boot.
+      preservation.preserveAt."/persist".directories = [
+        {
+          directory = "/var/cache/immich";
+          user = "immich";
+          group = "immich";
+        }
+      ];
+
       services = {
         # Immich reaches Postgres over /run/postgresql, so the TCP listener earns
         # nothing and only collides with the lafraise dev database on 5432.

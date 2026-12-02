@@ -12,6 +12,16 @@ _: {
 
       networking.firewall.allowedTCPPorts = [ port ];
 
+      # Logins, tokens, device pairings and areas, all set up in its UI.
+      preservation.preserveAt."/persist".directories = [
+        {
+          directory = config.services.home-assistant.configDir;
+          user = "hass";
+          group = "hass";
+          mode = "0700";
+        }
+      ];
+
       services.home-assistant = {
         enable = true;
         extraComponents = [
