@@ -69,7 +69,12 @@
         grafana = {
           enable = true;
 
+          # Grafana 13 otherwise downloads 19 plugins (612M) at every start, Prometheus among them.
+          declarativePlugins = [ pkgs.grafanaPlugins.prometheus ];
+
           settings = {
+            plugins.preinstall_disabled = true;
+
             # Encrypts credentials in Grafana's DB, of which we store none. Move
             # this to agenix *before* adding any datasource that needs one:
             # rotating the key once the DB holds secrets has no supported path.
