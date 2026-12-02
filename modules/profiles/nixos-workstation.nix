@@ -82,7 +82,7 @@ _: {
           # VT at greeter start, and wires greetd's stdio to tty1 so systemd
           # counts the console as owned and stops printing status to it.
           useTextGreeter = true;
-          settings.default_session.command = "${lib.getExe pkgs.tuigreet} --time --remember --asterisks --cmd niri-session";
+          settings.default_session.command = "${lib.getExe pkgs.tuigreet} --time --user soft --asterisks --cmd niri-session";
         };
       };
 
