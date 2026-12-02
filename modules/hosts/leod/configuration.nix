@@ -34,9 +34,6 @@
         night = 30;
       };
 
-      # agenix decrypts before preservation links /etc/ssh (https://github.com/ryantm/agenix/issues/219).
-      age.identityPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
-
       age.secrets = {
         syncthing-cert.file = ../../../secrets/syncthing-leod-cert.age;
         syncthing-key.file = ../../../secrets/syncthing-leod-key.age;
