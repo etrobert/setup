@@ -13,9 +13,7 @@ _: {
         ghostty-wrapped = self'.legacyPackages.wrapPackage {
           # Without the patch the provisional text of an input method vanishes
           # for a frame whenever text is committed next to it.
-          package = pkgs.ghostty.overrideAttrs (old: {
-            patches = (old.patches or [ ]) ++ [ ./keep-preedit-on-commit.patch ];
-          });
+          package = self'.legacyPackages.patchUntilUpstream pkgs.ghostty [ ./keep-preedit-on-commit.patch ];
           # Ghostty is a terminal emulator that launches shells and user programs, so
           # it must inherit the caller's PATH rather than having it cleared or replaced.
           inheritPath = true;

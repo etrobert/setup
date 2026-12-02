@@ -133,10 +133,10 @@ diff: only `system-path`, `etc`, `activate` and unit derivations should differ.
 ## Self-Cleaning Guards
 
 When adding a temporary workaround that should be dropped once an upstream
-condition changes (e.g. a `permittedInsecurePackages` entry, a version pin, a
-patch), pair it with a guard that fails the build once the workaround stops
-being load-bearing — don't rely on remembering to revisit it. Prefer this
-whenever the "still needed?" condition can be expressed in Nix.
+condition changes (e.g. a `permittedInsecurePackages` entry, a version pin),
+pair it with a guard that fails the build once the workaround stops being
+load-bearing — don't rely on remembering to revisit it. A patch gets one from
+`patchUntilUpstream`. Prefer this whenever "still needed?" can be put in Nix.
 
 ## LAN Networking
 
