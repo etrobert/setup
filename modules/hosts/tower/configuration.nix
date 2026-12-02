@@ -4,7 +4,7 @@
 { self, ... }:
 {
   flake.nixosModules.tower-configuration =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       imports = [
         self.nixosModules.tower-hardware
@@ -15,9 +15,26 @@
         c411
       ];
 
-      age.secrets.c411-api-key = {
-        file = ../../../secrets/c411-api-key.age;
-        owner = "soft";
+      age.secrets = {
+        c411-api-key = {
+          file = ../../../secrets/c411-api-key.age;
+          owner = "soft";
+        };
+        syncthing-cert.file = ../../../secrets/syncthing-tower-cert.age;
+        syncthing-key.file = ../../../secrets/syncthing-tower-key.age;
+        ssh-key = {
+          file = ../../../secrets/ssh-soft-tower.age;
+          owner = "soft";
+        };
+      };
+
+      # Not linked into ~/.ssh: agenix would create the directory as root.
+      programs.ssh.extraConfig = "IdentityFile ${config.age.secrets.ssh-key.path}";
+
+      # Keeps the device ID pinned in syncthing-settings.nix across reinstalls.
+      services.syncthing = {
+        cert = config.age.secrets.syncthing-cert.path;
+        key = config.age.secrets.syncthing-key.path;
       };
 
       boot = {
