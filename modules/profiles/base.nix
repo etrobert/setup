@@ -76,12 +76,15 @@ _: {
             Host tower leod
               ForwardAgent yes
 
-            Host *
-              ServerAliveInterval 10
-              ServerAliveCountMax 3
+            # Only interactive use gains from shared connections; a service's would outlive its job.
+            Match localuser soft
               ControlMaster auto
               ControlPersist 3600
               ControlPath ~/.ssh/ctrl-%r@%h:%p
+
+            Host *
+              ServerAliveInterval 10
+              ServerAliveCountMax 3
               AddKeysToAgent yes
               # NixOS clients don't send it by default, so macOS sshd falls back to the C locale
               SendEnv LANG LC_*
