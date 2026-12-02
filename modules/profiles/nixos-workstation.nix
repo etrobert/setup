@@ -148,6 +148,26 @@ _: {
 
       xdg.portal.xdgOpenUsePortal = true;
 
+      preservation.preserveAt."/persist".users.soft.directories = [
+        "work" # Unpushed work, and Claude Code's config.
+        ".cache" # On disk rather than in the RAM-backed root.
+        # The gh token, supersonic's password and Chromium's cookie key.
+        ".local/share/keyrings"
+        ".local/share/zoxide" # Directory history for z.
+        ".local/share/direnv" # Allowed .envrc files.
+        ".local/state/nvim" # Undo history, marks and registers.
+        ".local/state/wireplumber" # Volumes and default audio devices.
+        ".config/net.imput.helium" # Browser logins, tabs and extensions.
+        ".config/Signal" # Re-linking drops this device's message history.
+        ".config/whatsapp-electron" # Re-linking needs a phone QR scan.
+        ".config/discord" # Login.
+        ".config/spotify" # Login.
+        ".config/notion-electron" # Login.
+        ".local/share/TelegramDesktop" # Login.
+        ".config/supersonic" # Server address; password is in the keyring.
+        ".config/gh" # Account settings; the token itself is in the keyring.
+      ];
+
       programs.niri = {
         enable = true;
         package = self.packages.${system}.niri-wrapped;
