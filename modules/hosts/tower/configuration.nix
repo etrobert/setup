@@ -40,9 +40,6 @@
         kernelParams = [ "amdgpu.runpm=0" ];
       };
 
-      # Kept whole until its own keep list replaces this (#1896).
-      preservation.preserveAt."/persist".directories = [ "/home" ];
-
       networking.hostName = "tower";
 
       time.timeZone = "Europe/Berlin";
@@ -62,6 +59,8 @@
         # Default portal capture waits on a share dialog on tower's own screen
         settings.capture = "wlr";
       };
+      # Paired clients and the web UI login.
+      preservation.preserveAt."/persist".users.soft.directories = [ ".config/sunshine" ];
 
       # Keep the Dell driven while it is off, so Sunshine has an output to stream
       hardware.display = {

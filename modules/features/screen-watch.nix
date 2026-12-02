@@ -15,5 +15,8 @@
           RestartSec = 10;
         };
       };
+
+      # Templates to watch for; kept out of this public repo.
+      preservation.preserveAt."/persist".users.soft.directories = [ ".config/screen-watch" ];
     };
 }
