@@ -44,7 +44,6 @@ in
   "secrets/c411-api-key.age".publicKeys = [ tower ];
   "secrets/atuin-key.age".publicKeys = allMachines;
   "secrets/atuin-password.age".publicKeys = allMachines;
-  "secrets/google-health-oauth-client.age".publicKeys = allWorkstations;
   "secrets/riot-api-key.age".publicKeys = [ daddy ];
   "secrets/harmonia-signing-key.age".publicKeys = [ tower ];
   "secrets/dispatch-claude-token.age".publicKeys = [ tower ];
