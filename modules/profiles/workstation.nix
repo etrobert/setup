@@ -16,7 +16,6 @@ _: {
           "discord-unwrapped"
           "github-copilot-cli"
           "notion-app"
-          "slack"
           "spotify"
         ];
 
@@ -71,7 +70,6 @@ _: {
               python3
               shellcheck
               signal-desktop
-              slack
               sox # Voice for claude
               spotify
               telegram-desktop
