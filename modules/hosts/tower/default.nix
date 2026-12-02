@@ -19,6 +19,7 @@ in
     };
     modules = [
       self.nixosModules.tower-configuration
+      self.nixosModules.impermanence
       self.nixosModules.nix-index
       agenix.nixosModules.default
       self.nixosModules.nixos-workstation

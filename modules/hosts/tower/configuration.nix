@@ -34,11 +34,8 @@
         kernelParams = [ "amdgpu.runpm=0" ];
       };
 
-      preservation = {
-        enable = true;
-        # Kept whole until its own keep list replaces this (#1896).
-        preserveAt."/persist".directories = [ "/home" ];
-      };
+      # Kept whole until its own keep list replaces this (#1896).
+      preservation.preserveAt."/persist".directories = [ "/home" ];
 
       networking.hostName = "tower";
 
