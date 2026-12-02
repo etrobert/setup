@@ -10,11 +10,6 @@ _: {
     users.users.soft.extraGroups = [ "docker" ];
 
     # Images, build cache and volumes: far too big for a RAM-backed root.
-    preservation.preserveAt."/persist".directories = [
-      {
-        directory = "/var/lib/docker";
-        mode = "0710";
-      }
-    ];
+    preservation.preserveAt."/persist".directories = [ "/var/lib/docker" ];
   };
 }

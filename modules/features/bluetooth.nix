@@ -13,10 +13,7 @@
       ];
 
       preservation.preserveAt."/persist".directories = [
-        {
-          directory = "/var/lib/bluetooth"; # Paired devices.
-          mode = "0700";
-        }
+        "/var/lib/bluetooth" # Paired devices.
       ];
     };
 }

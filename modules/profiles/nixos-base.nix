@@ -169,10 +169,7 @@
             directory = "/var/lib/nixos"; # Users keep their uid and gid.
             inInitrd = true;
           }
-          {
-            directory = "/var/lib/tailscale"; # The machine's tailnet identity.
-            mode = "0700";
-          }
+          "/var/lib/tailscale" # The machine's tailnet identity.
           "/var/lib/systemd/timers" # Daily jobs don't rerun after every boot.
           "/var/log" # Logs from before a crash.
         ];

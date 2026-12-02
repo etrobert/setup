@@ -6,12 +6,6 @@ _: {
     };
 
     # Certificates; reissuing at every boot hits Let's Encrypt's rate limits.
-    preservation.preserveAt."/persist".directories = [
-      {
-        directory = "/var/lib/caddy";
-        user = "caddy";
-        group = "caddy";
-      }
-    ];
+    preservation.preserveAt."/persist".directories = [ "/var/lib/caddy" ];
   };
 }

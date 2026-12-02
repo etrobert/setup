@@ -21,14 +21,9 @@
     {
       ports.grafana = "auto";
 
+      # Years of history, per the retention below.
       preservation.preserveAt."/persist".directories = [
-        {
-          # Years of history, per the retention below.
-          directory = "/var/lib/${config.services.prometheus.stateDir}";
-          user = "prometheus";
-          group = "prometheus";
-          mode = "0700";
-        }
+        "/var/lib/${config.services.prometheus.stateDir}"
       ];
 
       services = {
