@@ -16,8 +16,13 @@
       # Bazaar's catalog comes from the system's flatpak remotes.
       environment.systemPackages = [ pkgs.bazaar ];
 
-      preservation.preserveAt."/persist".directories = [
-        "/var/lib/flatpak" # Installed flatpaks.
-      ];
+      preservation.preserveAt."/persist" = {
+        directories = [
+          "/var/lib/flatpak" # Installed flatpaks.
+        ];
+        users.soft.directories = [
+          ".var/app/com.bambulab.BambuStudio" # Printer access codes, profiles and the 116M network plugin.
+        ];
+      };
     };
 }
