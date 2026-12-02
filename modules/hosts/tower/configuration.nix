@@ -31,12 +31,6 @@
       # Not linked into ~/.ssh: agenix would create the directory as root.
       programs.ssh.extraConfig = "IdentityFile ${config.age.secrets.ssh-key.path}";
 
-      # Keeps the device ID pinned in syncthing-settings.nix across reinstalls.
-      services.syncthing = {
-        cert = config.age.secrets.syncthing-cert.path;
-        key = config.age.secrets.syncthing-key.path;
-      };
-
       boot = {
         loader = {
           systemd-boot = {
@@ -58,20 +52,28 @@
 
       time.timeZone = "Europe/Berlin";
 
-      services.claude-warmup.enable = true;
+      services = {
+        claude-warmup.enable = true;
+
+        sunshine = {
+          enable = true;
+          openFirewall = true;
+          # Default portal capture waits on a share dialog on tower's own screen
+          settings.capture = "wlr";
+        };
+
+        # Keeps the device ID pinned in syncthing-settings.nix across reinstalls.
+        syncthing = {
+          cert = config.age.secrets.syncthing-cert.path;
+          key = config.age.secrets.syncthing-key.path;
+        };
+      };
 
       wrappers.noctalia.idleLock = false;
 
       autoBrightness = {
         day = 90;
         night = 0;
-      };
-
-      services.sunshine = {
-        enable = true;
-        openFirewall = true;
-        # Default portal capture waits on a share dialog on tower's own screen
-        settings.capture = "wlr";
       };
 
       # Keep the Dell driven while it is off, so Sunshine has an output to stream
