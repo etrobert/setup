@@ -166,6 +166,8 @@ _: {
         ".local/share/TelegramDesktop" # Login.
         ".config/supersonic" # Server address; password is in the keyring.
         ".config/gh" # Account settings; the token itself is in the keyring.
+        ".local/share/applications" # Launchers apps add, like Steam games and Chromium web apps.
+        ".local/share/icons" # Those launchers' icons.
       ];
 
       programs.niri = {
