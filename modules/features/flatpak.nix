@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.nixosModules.flatpak =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       imports = [ inputs.nix-flatpak.nixosModules.nix-flatpak ];
 
@@ -16,8 +16,11 @@
       # Bazaar's catalog comes from the system's flatpak remotes.
       environment.systemPackages = [ pkgs.bazaar ];
 
-      preservation.preserveAt."/persist".directories = [
-        "/var/lib/flatpak" # Installed flatpaks.
-      ];
+      preservation.preserveAt."/persist" = {
+        directories = [
+          "/var/lib/flatpak" # Installed flatpaks.
+        ];
+        users.soft.directories = map (app: ".var/app/${app.appId}") config.services.flatpak.packages;
+      };
     };
 }
