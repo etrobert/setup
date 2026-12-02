@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.nixosModules.flatpak =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
     {
       imports = [ inputs.nix-flatpak.nixosModules.nix-flatpak ];
 
@@ -20,7 +20,9 @@
         directories = [
           "/var/lib/flatpak" # Installed flatpaks.
         ];
-        users.soft.directories = map (app: ".var/app/${app.appId}") config.services.flatpak.packages;
+        users.soft.directories = [
+          ".var/app/com.bambulab.BambuStudio" # Printer access codes, profiles and the 116M network plugin.
+        ];
       };
     };
 }
