@@ -52,6 +52,7 @@ in
   "secrets/syncthing-leod-cert.age".publicKeys = [ leod ];
   "secrets/syncthing-leod-key.age".publicKeys = [ leod ];
   "secrets/ssh-soft-leod.age".publicKeys = [ leod ];
+  "secrets/ssh-soft-tower.age".publicKeys = [ tower ];
   "secrets/leod-disk-passphrase.age".publicKeys = [ leod ];
   "secrets/leod-tpm-pin.age".publicKeys = [ leod ];
   "secrets/radicale-users.age".publicKeys = allLinuxWorkstations ++ [ peira ];

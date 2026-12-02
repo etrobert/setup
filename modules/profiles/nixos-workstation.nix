@@ -30,6 +30,7 @@ _: {
         self.nixosModules.kanata
         self.nixosModules.dictation
         self.nixosModules.syncthing
+        self.nixosModules.ssh-key
         self.nixosModules.atuin-login
         self.nixosModules.cursor
         self.nixosModules.samsung-t7

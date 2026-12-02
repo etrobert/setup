@@ -37,10 +37,6 @@
       age.secrets = {
         syncthing-cert.file = ../../../secrets/syncthing-leod-cert.age;
         syncthing-key.file = ../../../secrets/syncthing-leod-key.age;
-        ssh-key = {
-          file = ../../../secrets/ssh-soft-leod.age;
-          owner = "soft";
-        };
         disk-passphrase.file = ../../../secrets/leod-disk-passphrase.age;
         tpm-pin.file = ../../../secrets/leod-tpm-pin.age;
       };
@@ -67,9 +63,6 @@
           ".config/gh" # Account settings; the token itself is in the keyring.
         ];
       };
-
-      # Not linked into ~/.ssh: agenix would create the directory as root.
-      programs.ssh.extraConfig = "IdentityFile ${config.age.secrets.ssh-key.path}";
 
       services = {
         fprintd.enable = true;
