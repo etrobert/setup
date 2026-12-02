@@ -5,7 +5,7 @@ _: {
       openFirewall = true;
     };
 
-    # Certificates; reissuing at every boot hits Let's Encrypt's rate limits.
+    # Otherwise each boot reissues every certificate; Let's Encrypt allows 5/week.
     preservation.preserveAt."/persist".directories = [ "/var/lib/caddy" ];
   };
 }
