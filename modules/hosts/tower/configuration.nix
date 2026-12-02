@@ -15,9 +15,15 @@
         c411
       ];
 
-      age.secrets.c411-api-key = {
-        file = ../../../secrets/c411-api-key.age;
-        owner = "soft";
+      age.secrets = {
+        c411-api-key = {
+          file = ../../../secrets/c411-api-key.age;
+          owner = "soft";
+        };
+        a1-access-code = {
+          file = ../../../secrets/a1-access-code.age;
+          owner = "soft";
+        };
       };
 
       boot = {
