@@ -24,6 +24,10 @@ asking.
 - Terms and privacy updates
 - Login codes and security alerts
 
+## Unsubscribing
+
+For newsletters and marketing emails, ask whether to unsubscribe.
+
 ## Portal notifications
 
 Arbeitsagentur and TK notifications: check the portal against `~/sync/doc/mail`,
