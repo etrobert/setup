@@ -41,6 +41,7 @@ _: {
                 (old.meta // { mainProgram = "khal"; });
           });
           flags = [ "--config ${configFile}" ];
+          postWrap = [ "wrapProgram $out/bin/ikhal --add-flags '--config ${configFile}'" ];
         };
     };
 }
