@@ -22,10 +22,10 @@ _: {
 
             [locale]
             timeformat = %H:%M
-            dateformat = %m-%d
-            longdateformat = %Y-%m-%d
-            datetimeformat = %m-%d %H:%M
-            longdatetimeformat = %Y-%m-%d %H:%M
+            dateformat = %d/%m
+            longdateformat = %d/%m/%y
+            datetimeformat = %d/%m %H:%M
+            longdatetimeformat = %d/%m/%y %H:%M
           '';
         in
         self'.legacyPackages.wrapPackage {
