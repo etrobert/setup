@@ -26,20 +26,20 @@ _: {
             longdateformat = %d/%m/%y
             datetimeformat = %d/%m %H:%M
             longdatetimeformat = %d/%m/%y %H:%M
+
+            [view]
+            agenda_event_format = {calendar-color}{past}{cancelled}{start-end-time-style} {title}{repeat-symbol}{alarm-symbol}{description-separator}{description}{reset}
           '';
         in
         self'.legacyPackages.wrapPackage {
-          # wrapPackage needs meta.mainProgram; NixOS/nixpkgs#595616 adds it upstream.
-          package =
-            lib.throwIf (pkgs.khal.meta ? mainProgram)
-              "nixpkgs' khal now sets meta.mainProgram: drop this override"
-              (
-                pkgs.khal.overrideAttrs (old: {
-                  meta = old.meta // {
-                    mainProgram = "khal";
-                  };
-                })
-              );
+          package = pkgs.khal.overrideAttrs (old: {
+            # Adds a {past} placeholder that dims events which have ended.
+            patches = (old.patches or [ ]) ++ [ ./past-placeholder.patch ];
+            # wrapPackage needs meta.mainProgram; NixOS/nixpkgs#595616 adds it upstream.
+            meta =
+              lib.throwIf (old.meta ? mainProgram) "nixpkgs' khal now sets meta.mainProgram: drop this override"
+                (old.meta // { mainProgram = "khal"; });
+          });
           flags = [ "--config ${configFile}" ];
         };
     };
