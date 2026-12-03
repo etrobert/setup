@@ -18,6 +18,7 @@ _: {
             [default]
             default_calendar = Personal
             highlight_event_days = True
+            timedelta = 7d
           '';
         in
         self'.legacyPackages.wrapPackage {
