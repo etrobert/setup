@@ -106,6 +106,7 @@ _: {
             helium
             khal-wrapped
             open-url
+            travel
           ];
 
           externalPackages = with pkgs; [

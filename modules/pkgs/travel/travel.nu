@@ -53,7 +53,10 @@ def to-option [route: record] {
 }
 
 def ics-text [] {
-    str replace --all '\' '\\' | str replace --all ';' '\;' | str replace --all ',' '\,' | str replace --all "\n" '\n'
+    str replace --all '\' '\\'
+    | str replace --all ';' '\;'
+    | str replace --all ',' '\,'
+    | str replace --all "\n" '\n'
 }
 
 def ics-time [] {
@@ -62,7 +65,9 @@ def ics-time [] {
 
 def main [search: string, --from: string, --early: int = 15] {
     let events = upcoming-events $search
-    if ($events | is-empty) { error make --unspanned {msg: $"no upcoming event with a location matches ($search)"} }
+    if ($events | is-empty) {
+        error make --unspanned {msg: $"no upcoming event with a location matches ($search)"}
+    }
     let i = if ($events | length) == 1 {
         0
     } else {
