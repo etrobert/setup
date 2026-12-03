@@ -19,6 +19,13 @@ _: {
             default_calendar = Personal
             highlight_event_days = True
             timedelta = 7d
+
+            [locale]
+            timeformat = %H:%M
+            dateformat = %d/%m
+            longdateformat = %d/%m/%y
+            datetimeformat = %d/%m %H:%M
+            longdatetimeformat = %d/%m/%y %H:%M
           '';
         in
         self'.legacyPackages.wrapPackage {
