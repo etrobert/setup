@@ -15,16 +15,18 @@ def geocode [text: string] {
 }
 
 def upcoming-events [search: string] {
-
-    # In the C locale khal prints dates as "Wed Dec  2 20:00:00 2026", in local time.
-    with-env {LC_TIME: "C.UTF-8"} {
-        khal list --once --json title --json start --json location --json calendar now 60d
-    }
+    (
+        khal list --once now 60d
+            --json title --json start-long --json start-time --json location --json calendar
+    )
     | lines
     | each { from json }
     | flatten
     | where { ($in.title | str contains --ignore-case $search) and ($in.location | is-not-empty) }
-    | update start { into datetime --format "%a %b %e %H:%M:%S %Y" }
+    # All-day events have no time to arrive by.
+    | where start-time != ""
+    | rename --column {start-long: start}
+    | update start { into datetime --format "%d/%m/%y %H:%M" }
 }
 
 def label [leg: record] {
