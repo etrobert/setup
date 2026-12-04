@@ -37,10 +37,11 @@
           environment = {
             PORT = toString config.ports.wall-display;
             CALENDARS = "${config.users.users.soft.home}/.local/share/calendars";
+            CONTACTS = "${config.users.users.soft.home}/.local/share/contacts";
           };
           serviceConfig = {
             ExecStart = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.wall-display;
-            # Reads the calendars pimsync syncs into the user's home.
+            # Reads the calendars and contacts pimsync syncs into the user's home.
             User = "soft";
           };
         };
