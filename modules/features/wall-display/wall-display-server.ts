@@ -70,11 +70,11 @@ const weatherNow = async () => {
   if (!response.ok) throw new Error(`Open-Meteo: HTTP ${response.status}`);
   const { current } = ForecastSchema.parse(await response.json());
   return `
-    ${icon(current.weather_code, current.is_day)}
-    <div>
+    <div class="reading">
+      ${icon(current.weather_code, current.is_day)}
       <div class="temperature">${degrees(current.temperature_2m)}</div>
-      <div>${describe(current.weather_code)}</div>
-    </div>`;
+    </div>
+    <div class="condition">${describe(current.weather_code)}</div>`;
 };
 
 const page = (now: string) => /* html */ `<!doctype html>
@@ -106,7 +106,7 @@ const page = (now: string) => /* html */ `<!doctype html>
         padding: 0.4em 0.5em;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-end;
       }
       .clock {
         grid-area: 1 / 1 / span 3 / span 5;
@@ -120,23 +120,28 @@ const page = (now: string) => /* html */ `<!doctype html>
         /* The digits' side bearing, which at this size pushes them right of the date. */
         margin-left: -0.05em;
       }
-      #date {
+      #date,
+      .condition {
         color: #a5adcb;
+        white-space: nowrap;
       }
       .now {
         grid-area: 1 / 6 / span 3 / span 3;
-        flex-direction: row;
+      }
+      .reading {
+        display: flex;
         align-items: center;
-        justify-content: flex-start;
-        gap: 0.2em;
+        gap: 0.3em;
       }
       .now img {
-        width: 4.5em;
+        width: 5em;
+        /* Meteocons draw inside a padded square; this trims it to the drawing. */
+        margin: -1em -0.5em -1em -0.9em;
       }
       .temperature {
-        font-size: 3.6em;
+        font-size: 4.5em;
         font-weight: 300;
-        line-height: 1;
+        line-height: 0.95;
       }
     </style>
   </head>
