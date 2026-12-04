@@ -28,8 +28,8 @@ export const birthdays = async (root: string, from: Date, to: Date) => {
         birthday: true,
         title:
           birthday.year === unknownYear
-            ? `${name}'s birthday`
-            : `${name} turns ${year - birthday.year}`,
+            ? name
+            : `${name} (${year - birthday.year})`,
       });
     }
   }
