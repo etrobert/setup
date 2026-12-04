@@ -7,6 +7,7 @@ export type Occurrence = {
   start: Date;
   end: Date;
   allDay: boolean;
+  birthday: boolean;
   title: string;
 };
 
@@ -32,6 +33,7 @@ const occurrences = (ics: string, from: Date, to: Date): Occurrence[] => {
     start: start.toJSDate(),
     end: end.toJSDate(),
     allDay: start.isDate,
+    birthday: false,
     title: item.summary,
   });
 
@@ -94,6 +96,28 @@ const time = (event: Occurrence) =>
         minute: "2-digit",
       });
 
+// Lucide's cake icon, https://lucide.dev/icons/cake
+const Cake = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+    <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+    <path d="M2 21h20" />
+    <path d="M7 8v3" />
+    <path d="M12 8v3" />
+    <path d="M17 8v3" />
+    <path d="M7 4h.01" />
+    <path d="M12 4h.01" />
+    <path d="M17 4h.01" />
+  </svg>
+);
+
 export const Calendar = async ({
   calendars,
   contacts,
@@ -117,8 +141,10 @@ export const Calendar = async ({
         <div class="day">
           <div class="caption">{dayLabel(new Date(day))}</div>
           {events.map((event) => (
-            <div class="event">
-              <span class="time">{time(event)}</span>
+            <div class={event.birthday ? "event birthday" : "event"}>
+              <span class="time">
+                {event.birthday ? <Cake /> : time(event)}
+              </span>
               <span>{event.title}</span>
             </div>
           ))}

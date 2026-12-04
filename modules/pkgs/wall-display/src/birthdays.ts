@@ -25,6 +25,7 @@ export const birthdays = async (root: string, from: Date, to: Date) => {
         start,
         end,
         allDay: true,
+        birthday: true,
         title:
           birthday.year === unknownYear
             ? `${name}'s birthday`

@@ -86,3 +86,12 @@ section {
   width: 3.2em;
   font-variant-numeric: tabular-nums;
 }
+
+.birthday {
+  color: #f5bde6;
+}
+
+.birthday svg {
+  height: 1em;
+  vertical-align: -0.1em;
+}
