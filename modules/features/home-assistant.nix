@@ -228,7 +228,7 @@ _: {
             {
               id = "co2_air_the_room";
               alias = "Air Quality - Notify to air the room";
-              description = "Notify when CO2 stays above 1000 ppm for 10 minutes.";
+              description = "Notify when CO2 stays above 1000 ppm for 10 minutes, except at night.";
               trigger = [
                 {
                   platform = "numeric_state";
@@ -237,6 +237,13 @@ _: {
                   for = {
                     minutes = 10;
                   };
+                }
+              ];
+              condition = [
+                {
+                  condition = "time";
+                  after = "09:00:00";
+                  before = "23:00:00";
                 }
               ];
               action = [
