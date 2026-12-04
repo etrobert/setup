@@ -10,20 +10,32 @@
 
   flake.nixosModules = {
     wall-display =
-      { pkgs, ... }:
       {
-        users.users.wall-display.isNormalUser = true;
-
-        services.cage = {
-          enable = true;
-          user = "wall-display";
-          program = "${pkgs.chromium}/bin/chromium --kiosk http://wall/";
+        config,
+        pkgs,
+        lib,
+        ...
+      }:
+      {
+        options.wallDisplay.url = lib.mkOption {
+          type = lib.types.str;
+          description = "URL of the page the kiosk shows.";
         };
 
-        # Cage hooks graphical.target, which is not the default target.
-        systemd.services.cage-tty1 = {
-          wantedBy = [ "multi-user.target" ];
-          serviceConfig.Restart = "always";
+        config = {
+          users.users.wall-display.isNormalUser = true;
+
+          services.cage = {
+            enable = true;
+            user = "wall-display";
+            program = "${pkgs.chromium}/bin/chromium --kiosk ${config.wallDisplay.url}";
+          };
+
+          # Cage hooks graphical.target, which is not the default target.
+          systemd.services.cage-tty1 = {
+            wantedBy = [ "multi-user.target" ];
+            serviceConfig.Restart = "always";
+          };
         };
       };
 
@@ -56,7 +68,7 @@
           };
         };
 
-        services.tsnsrv.services.wall.toURL = "http://127.0.0.1:${toString config.ports.wall-display}";
+        networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ config.ports.wall-display ];
       };
   };
 }
