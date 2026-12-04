@@ -59,6 +59,12 @@ investigation wouldn't yield the answer.
 Don't be afraid to make multiple different implementations of the same feature
 to compare them.
 
+When I have to choose among many options, build an interactive picker artifact:
+a visual example per option, Want/Maybe/No with a notes field per option plus
+one global one, and a final preview of the combined picks where it applies. Save
+the picks in the artifact's database and read them from there, rather than
+having me copy-paste them back.
+
 Always spell out links, never `[the repo](https://github.com/etrobert/setup)`: I
 work over ssh, where clicking a link opens it on the wrong machine.
 
