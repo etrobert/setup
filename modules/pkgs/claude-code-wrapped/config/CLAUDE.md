@@ -61,8 +61,9 @@ to compare them.
 
 When presenting data, options or plans, prefer a visual, interactive artifact
 over terminal text, styled in Catppuccin Macchiato: visual examples, and for
-choices Want/Maybe/No ratings with per-item and global notes, saved in the
-artifact's database for you to read back rather than having me copy-paste.
+choices inputs that fit the decision (a rating per item such as Want/Maybe/No,
+or a single pick) with per-item and global notes, saved in the artifact's
+database for you to read back rather than having me copy-paste.
 
 Always spell out links, never `[the repo](https://github.com/etrobert/setup)`: I
 work over ssh, where clicking a link opens it on the wrong machine.
