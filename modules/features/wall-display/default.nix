@@ -10,32 +10,23 @@
 
   flake.nixosModules = {
     wall-display =
+      { pkgs, ... }:
+      let
+        inherit (self.nixosConfigurations.tower.config) ports;
+      in
       {
-        config,
-        pkgs,
-        lib,
-        ...
-      }:
-      {
-        options.wallDisplay.url = lib.mkOption {
-          type = lib.types.str;
-          description = "URL of the page the kiosk shows.";
+        users.users.wall-display.isNormalUser = true;
+
+        services.cage = {
+          enable = true;
+          user = "wall-display";
+          program = "${pkgs.chromium}/bin/chromium --kiosk http://tower:${toString ports.wall-display}";
         };
 
-        config = {
-          users.users.wall-display.isNormalUser = true;
-
-          services.cage = {
-            enable = true;
-            user = "wall-display";
-            program = "${pkgs.chromium}/bin/chromium --kiosk ${config.wallDisplay.url}";
-          };
-
-          # Cage hooks graphical.target, which is not the default target.
-          systemd.services.cage-tty1 = {
-            wantedBy = [ "multi-user.target" ];
-            serviceConfig.Restart = "always";
-          };
+        # Cage hooks graphical.target, which is not the default target.
+        systemd.services.cage-tty1 = {
+          wantedBy = [ "multi-user.target" ];
+          serviceConfig.Restart = "always";
         };
       };
 

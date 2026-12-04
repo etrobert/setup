@@ -21,12 +21,6 @@
 
       networking.hostName = "pi";
 
-      wallDisplay.url =
-        let
-          inherit (self.nixosConfigurations.tower.config) ports;
-        in
-        "http://tower:${toString ports.wall-display}";
-
       time.timeZone = "Europe/Berlin";
 
       system.stateVersion = "25.11";
