@@ -117,6 +117,8 @@ const page = (now: string) => /* html */ `<!doctype html>
         line-height: 0.95;
         letter-spacing: -0.04em;
         font-variant-numeric: tabular-nums;
+        /* The digits' side bearing, which at this size pushes them right of the date. */
+        margin-left: -0.05em;
       }
       #date {
         color: #a5adcb;
