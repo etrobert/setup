@@ -34,10 +34,14 @@
 
         systemd.services.wall-display-server = {
           wantedBy = [ "multi-user.target" ];
-          environment.PORT = toString config.ports.wall-display;
+          environment = {
+            PORT = toString config.ports.wall-display;
+            CALENDARS = "${config.users.users.soft.home}/.local/share/calendars";
+          };
           serviceConfig = {
             ExecStart = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.wall-display;
-            DynamicUser = true;
+            # Reads the calendars pimsync syncs into the user's home.
+            User = "soft";
           };
         };
 
