@@ -89,6 +89,9 @@
           ipv4 = {
             method = "manual";
             address1 = "192.168.0.10/24,192.168.0.1";
+
+            # Otherwise DNS only arrives with the IPv6 router advertisement, after boot services start.
+            dns = "192.168.0.1";
           };
         };
       };
