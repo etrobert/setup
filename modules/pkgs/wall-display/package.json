@@ -3,10 +3,6 @@
   "version": "0.0.0",
   "type": "module",
   "bin": "dist/server.js",
-  "files": [
-    "dist",
-    "public"
-  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc && (tsc --watch --preserveWatchOutput & node --watch dist/server.js)"

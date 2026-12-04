@@ -36,12 +36,10 @@ app.get(
 );
 
 app.use(
-  "/",
   jsxRenderer(
     ({ children }) => (
       <html>
         <head>
-          <meta charset="utf-8" />
           <link rel="stylesheet" href="/public/style.css" />
         </head>
         <body>{children}</body>
@@ -63,7 +61,6 @@ app.get("/", async (c) => {
     );
   } catch (error) {
     console.error(error);
-    c.status(500);
     return c.render(
       <>
         <Clock />
