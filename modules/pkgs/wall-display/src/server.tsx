@@ -8,7 +8,7 @@ import { Hono } from "hono";
 import { jsxRenderer } from "hono/jsx-renderer";
 import { streamSSE } from "hono/streaming";
 import * as z from "zod";
-import { Calendar } from "./calendar.js";
+import { upcoming } from "./calendar.js";
 import { Clock } from "./clock.js";
 import { WeatherNow } from "./weather-now.js";
 
@@ -23,13 +23,21 @@ const env = z
 const resolve = (specifier: string) =>
   fileURLToPath(import.meta.resolve(specifier));
 
-// A sync writes several files at once: tell the page once they settle.
+const calendar = () => upcoming(env.CALENDARS, env.CONTACTS);
+
+// A sync writes several files at once: send the events once they settle.
 const changes = new EventEmitter();
 let settling: NodeJS.Timeout | undefined;
 for (const folder of [env.CALENDARS, env.CONTACTS])
   watch(folder, { recursive: true }, () => {
     clearTimeout(settling);
-    settling = setTimeout(() => changes.emit("change"), 500);
+    settling = setTimeout(async () => {
+      try {
+        changes.emit("calendar", JSON.stringify(await calendar()));
+      } catch (error) {
+        console.error(error);
+      }
+    }, 500);
   });
 
 const app = new Hono();
@@ -52,6 +60,10 @@ app.use(
   }),
 );
 app.get(
+  "/client.js",
+  serveStatic({ path: fileURLToPath(new URL("client.js", import.meta.url)) }),
+);
+app.get(
   "/inter.woff2",
   serveStatic({
     path: resolve(
@@ -66,7 +78,7 @@ app.use(
       <html>
         <head>
           <link rel="stylesheet" href="/public/style.css" />
-          <script src="/public/live.js"></script>
+          <script type="module" src="/client.js"></script>
         </head>
         <body>{children}</body>
       </html>
@@ -77,12 +89,15 @@ app.use(
 
 app.get("/changes", (c) =>
   streamSSE(c, async (stream) => {
-    const send = () => stream.writeSSE({ data: "change" });
-    changes.on("change", send);
+    const send = (json: string) =>
+      stream.writeSSE({ event: "calendar", data: json });
+    changes.on("calendar", send);
     await new Promise<void>((resolve) => stream.onAbort(resolve));
-    changes.off("change", send);
+    changes.off("calendar", send);
   }),
 );
+
+app.get("/calendar.json", async (c) => c.json(await calendar()));
 
 app.get("/", async (c) => {
   // Reloads the widgets; after a failure too, so the screen recovers.
@@ -92,17 +107,11 @@ app.get("/", async (c) => {
     c.status(500);
     return <section class={area}>{String(error)}</section>;
   };
-  const [now, calendar] = await Promise.all([
-    WeatherNow().catch(failed("now")),
-    Calendar({ calendars: env.CALENDARS, contacts: env.CONTACTS }).catch(
-      failed("calendar"),
-    ),
-  ]);
   return c.render(
     <>
       <Clock />
-      {now}
-      {calendar}
+      {await WeatherNow().catch(failed("now"))}
+      <section class="calendar"></section>
     </>,
   );
 });

@@ -7,8 +7,11 @@
         src = ./.;
         npmDeps = pkgs.importNpmLock { npmRoot = ./.; };
         npmConfigHook = pkgs.importNpmLock.npmConfigHook;
-        # TypeScript 7 on npm fetches a native binary for every platform
-        nativeBuildInputs = [ pkgs.typescript ];
+        # npm's TypeScript 7 and esbuild fetch a native binary for every platform
+        nativeBuildInputs = [
+          pkgs.typescript
+          pkgs.esbuild
+        ];
         meta.mainProgram = "wall-display";
       };
     };
