@@ -1,0 +1,24 @@
+{
+  "name": "wall-display",
+  "version": "0.0.0",
+  "type": "module",
+  "bin": "dist/server.js",
+  "files": [
+    "dist",
+    "public"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc && (tsc --watch --preserveWatchOutput & node --watch dist/server.js)"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@hono/node-server": "^2.1.11",
+    "@meteocons/svg-static": "^0.1.0",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0"
+  }
+}
