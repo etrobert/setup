@@ -5,15 +5,24 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import { jsxRenderer } from "hono/jsx-renderer";
 import * as z from "zod";
+import { Calendar } from "./calendar.js";
 import { Clock } from "./clock.js";
 import { WeatherNow } from "./weather-now.js";
 
-const env = z.object({ PORT: z.coerce.number().int() }).parse(process.env);
+const env = z
+  .object({ PORT: z.coerce.number().int(), CALENDARS: z.string() })
+  .parse(process.env);
 
 const resolve = (specifier: string) =>
   fileURLToPath(import.meta.resolve(specifier));
 
 const app = new Hono();
+
+// Store files are dated 1970, which browsers would cache for years.
+app.use(async (c, next) => {
+  await next();
+  c.header("Cache-Control", "no-cache");
+});
 
 app.use(
   "/public/*",
@@ -50,25 +59,24 @@ app.use(
 );
 
 app.get("/", async (c) => {
-  // Reloads the weather; on an error page too, so the screen recovers.
+  // Reloads the widgets; after a failure too, so the screen recovers.
   c.header("Refresh", "900");
-  try {
-    return c.render(
-      <>
-        <Clock />
-        {await WeatherNow()}
-      </>,
-    );
-  } catch (error) {
+  const failed = (area: string) => (error: unknown) => {
     console.error(error);
     c.status(500);
-    return c.render(
-      <>
-        <Clock />
-        <section class="now">{String(error)}</section>
-      </>,
-    );
-  }
+    return <section class={area}>{String(error)}</section>;
+  };
+  const [now, calendar] = await Promise.all([
+    WeatherNow().catch(failed("now")),
+    Calendar({ root: env.CALENDARS }).catch(failed("calendar")),
+  ]);
+  return c.render(
+    <>
+      <Clock />
+      {now}
+      {calendar}
+    </>,
+  );
 });
 
 serve({ fetch: app.fetch, port: env.PORT });
