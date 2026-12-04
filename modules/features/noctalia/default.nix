@@ -38,9 +38,15 @@ let
 
       wallpaper = ./saint-levant.jpg;
 
+      palette = pkgs.fetchurl {
+        name = "catppuccin-macchiato-blue.json";
+        url = "https://raw.githubusercontent.com/noctalia-dev/community-palettes/ff2dd0e863c95ff72fc4f899b90618b6e295f615/Catppuccin%20Macchiato%20Blue/Catppuccin%20Macchiato%20Blue.json";
+        hash = "sha256-nvuXhDoz8mIZWl81eksOZLWE4kqXJ3IJfarmkLYnwYA=";
+      };
+
       configHome = pkgs.runCommand "noctalia-config-home" { } ''
-        mkdir -p $out/noctalia
-        cp -r ${./palettes} $out/noctalia/palettes
+        mkdir -p $out/noctalia/palettes
+        cp ${palette} $out/noctalia/palettes/catppuccin-macchiato-blue.json
         substitute ${./config.toml} $out/noctalia/config.toml \
           --replace-fail '@plugins@' '${plugins}' \
           --replace-fail '@official-plugins@' '${official-plugins}' \
