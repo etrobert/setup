@@ -23,13 +23,22 @@ const env = z
 const resolve = (specifier: string) =>
   fileURLToPath(import.meta.resolve(specifier));
 
-// A sync writes several files at once: tell the page once they settle.
+const renderCalendar = () =>
+  Calendar({ calendars: env.CALENDARS, contacts: env.CONTACTS });
+
+// A sync writes several files at once: render once they settle.
 const changes = new EventEmitter();
 let settling: NodeJS.Timeout | undefined;
 for (const folder of [env.CALENDARS, env.CONTACTS])
   watch(folder, { recursive: true }, () => {
     clearTimeout(settling);
-    settling = setTimeout(() => changes.emit("change"), 500);
+    settling = setTimeout(async () => {
+      try {
+        changes.emit("calendar", String(await renderCalendar()));
+      } catch (error) {
+        console.error(error);
+      }
+    }, 500);
   });
 
 const app = new Hono();
@@ -77,10 +86,11 @@ app.use(
 
 app.get("/changes", (c) =>
   streamSSE(c, async (stream) => {
-    const send = () => stream.writeSSE({ data: "change" });
-    changes.on("change", send);
+    const send = (html: string) =>
+      stream.writeSSE({ event: "calendar", data: html });
+    changes.on("calendar", send);
     await new Promise<void>((resolve) => stream.onAbort(resolve));
-    changes.off("change", send);
+    changes.off("calendar", send);
   }),
 );
 
@@ -94,9 +104,7 @@ app.get("/", async (c) => {
   };
   const [now, calendar] = await Promise.all([
     WeatherNow().catch(failed("now")),
-    Calendar({ calendars: env.CALENDARS, contacts: env.CONTACTS }).catch(
-      failed("calendar"),
-    ),
+    renderCalendar().catch(failed("calendar")),
   ]);
   return c.render(
     <>

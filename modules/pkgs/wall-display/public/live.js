@@ -1,1 +1,3 @@
-new EventSource("/changes").onmessage = () => location.reload();
+new EventSource("/changes").addEventListener("calendar", (event) => {
+  document.querySelector(".calendar").outerHTML = event.data;
+});
