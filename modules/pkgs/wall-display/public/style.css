@@ -1,0 +1,69 @@
+@font-face {
+  font-family: Inter;
+  src: url(/inter.woff2);
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 1.5vw;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 1vw;
+  background: #24273a;
+  color: #cad3f5;
+  font-family: Inter, sans-serif;
+  font-size: 2vw;
+  line-height: 1.15;
+  cursor: none;
+}
+
+section {
+  padding: 0.4em 0.5em;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.caption {
+  color: #a5adcb;
+  white-space: nowrap;
+}
+
+.clock {
+  grid-area: 1 / 1 / span 3 / span 5;
+}
+
+#time {
+  font-size: 6em;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  /* The digits' side bearing, which at this size pushes them right of the date. */
+  margin-left: -0.05em;
+}
+
+.now {
+  grid-area: 1 / 6 / span 3 / span 3;
+}
+
+.reading {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.now img {
+  width: 5em;
+  /* Meteocons draw inside a padded square; this trims it to the drawing. */
+  margin: -1em -0.5em -1em -0.9em;
+}
+
+.temperature {
+  font-size: 4.5em;
+  font-weight: 300;
+  line-height: 0.95;
+}

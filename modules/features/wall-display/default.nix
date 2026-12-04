@@ -1,13 +1,5 @@
 { self, ... }:
 {
-  perSystem =
-    { self', ... }:
-    {
-      packages.wall-display-server = self'.legacyPackages.writers.writeTsBin "wall-display-server" { } (
-        builtins.readFile ./wall-display-server.ts
-      );
-    };
-
   flake.nixosModules = {
     wall-display =
       { pkgs, ... }:
@@ -37,24 +29,14 @@
         lib,
         ...
       }:
-      let
-        meteocons = pkgs.fetchzip {
-          url = "https://registry.npmjs.org/@meteocons/svg-static/-/svg-static-0.1.0.tgz";
-          hash = "sha256-99uEze/XTLMsHJzpYAG7QiQ0Nbuv8qMP5giTWvjOcns=";
-        };
-      in
       {
         ports.wall-display = "auto";
 
         systemd.services.wall-display-server = {
           wantedBy = [ "multi-user.target" ];
-          environment = {
-            PORT = toString config.ports.wall-display;
-            ICONS = "${meteocons}/fill";
-            FONT = "${pkgs.inter}/share/fonts/truetype/InterVariable.ttf";
-          };
+          environment.PORT = toString config.ports.wall-display;
           serviceConfig = {
-            ExecStart = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.wall-display-server;
+            ExecStart = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.wall-display;
             DynamicUser = true;
           };
         };
