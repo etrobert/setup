@@ -1,19 +1,62 @@
+{ self, ... }:
 {
-  flake.nixosModules.wall-display =
-    { pkgs, ... }:
+  perSystem =
+    { self', ... }:
     {
-      users.users.wall-display.isNormalUser = true;
-
-      services.cage = {
-        enable = true;
-        user = "wall-display";
-        program = "${pkgs.chromium}/bin/chromium --kiosk file://${./index.html}";
-      };
-
-      # Cage hooks graphical.target, which is not the default target.
-      systemd.services.cage-tty1 = {
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig.Restart = "always";
-      };
+      packages.wall-display-server = self'.legacyPackages.writers.writeTsBin "wall-display-server" { } (
+        builtins.readFile ./wall-display-server.ts
+      );
     };
+
+  flake.nixosModules = {
+    wall-display =
+      { pkgs, ... }:
+      {
+        users.users.wall-display.isNormalUser = true;
+
+        services.cage = {
+          enable = true;
+          user = "wall-display";
+          program = "${pkgs.chromium}/bin/chromium --kiosk http://wall/";
+        };
+
+        # Cage hooks graphical.target, which is not the default target.
+        systemd.services.cage-tty1 = {
+          wantedBy = [ "multi-user.target" ];
+          serviceConfig.Restart = "always";
+        };
+      };
+
+    wall-display-server =
+      {
+        config,
+        pkgs,
+        lib,
+        ...
+      }:
+      let
+        meteocons = pkgs.fetchzip {
+          url = "https://registry.npmjs.org/@meteocons/svg-static/-/svg-static-0.1.0.tgz";
+          hash = "sha256-99uEze/XTLMsHJzpYAG7QiQ0Nbuv8qMP5giTWvjOcns=";
+        };
+      in
+      {
+        ports.wall-display = "auto";
+
+        systemd.services.wall-display-server = {
+          wantedBy = [ "multi-user.target" ];
+          environment = {
+            PORT = toString config.ports.wall-display;
+            ICONS = "${meteocons}/fill";
+            FONT = "${pkgs.inter}/share/fonts/truetype/InterVariable.ttf";
+          };
+          serviceConfig = {
+            ExecStart = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.wall-display-server;
+            DynamicUser = true;
+          };
+        };
+
+        services.tsnsrv.services.wall.toURL = "http://127.0.0.1:${toString config.ports.wall-display}";
+      };
+  };
 }

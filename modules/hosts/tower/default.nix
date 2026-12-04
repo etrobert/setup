@@ -52,6 +52,7 @@ in
       self.nixosModules.miniflux
       self.nixosModules.postgresql-read-access
       self.nixosModules.downloads-mount
+      self.nixosModules.wall-display-server
       self.nixosModules.transmission-tunnel
       self.nixosModules.radarr
       self.nixosModules.jellyfin
