@@ -1,8 +1,14 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import ICAL from "ical.js";
+import { birthdays } from "./birthdays.js";
 
-type Occurrence = { start: Date; end: Date; allDay: boolean; title: string };
+export type Occurrence = {
+  start: Date;
+  end: Date;
+  allDay: boolean;
+  title: string;
+};
 
 const days = 7;
 
@@ -48,17 +54,21 @@ const occurrences = (ics: string, from: Date, to: Date): Occurrence[] => {
   return found;
 };
 
-const upcoming = async (root: string) => {
+const upcoming = async (calendars: string, contacts: string) => {
   const from = new Date();
   const to = new Date(from);
   to.setHours(0, 0, 0, 0);
   to.setDate(to.getDate() + days);
 
-  const all = [];
-  for (const entry of await readdir(root, { recursive: true }))
+  const all = await birthdays(contacts, from, to);
+  for (const entry of await readdir(calendars, { recursive: true }))
     if (entry.endsWith(".ics"))
       all.push(
-        ...occurrences(await readFile(join(root, entry), "utf8"), from, to),
+        ...occurrences(
+          await readFile(join(calendars, entry), "utf8"),
+          from,
+          to,
+        ),
       );
   return all.sort((a, b) => a.start.getTime() - b.start.getTime());
 };
@@ -84,8 +94,14 @@ const time = (event: Occurrence) =>
         minute: "2-digit",
       });
 
-export const Calendar = async ({ root }: { root: string }) => {
-  const events = await upcoming(root);
+export const Calendar = async ({
+  calendars,
+  contacts,
+}: {
+  calendars: string;
+  contacts: string;
+}) => {
+  const events = await upcoming(calendars, contacts);
   const byDay = Map.groupBy(events, (event) => {
     const day = new Date(Math.max(event.start.getTime(), Date.now()));
     day.setHours(0, 0, 0, 0);

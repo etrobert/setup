@@ -10,7 +10,11 @@ import { Clock } from "./clock.js";
 import { WeatherNow } from "./weather-now.js";
 
 const env = z
-  .object({ PORT: z.coerce.number().int(), CALENDARS: z.string() })
+  .object({
+    PORT: z.coerce.number().int(),
+    CALENDARS: z.string(),
+    CONTACTS: z.string(),
+  })
   .parse(process.env);
 
 const resolve = (specifier: string) =>
@@ -68,7 +72,9 @@ app.get("/", async (c) => {
   };
   const [now, calendar] = await Promise.all([
     WeatherNow().catch(failed("now")),
-    Calendar({ root: env.CALENDARS }).catch(failed("calendar")),
+    Calendar({ calendars: env.CALENDARS, contacts: env.CONTACTS }).catch(
+      failed("calendar"),
+    ),
   ]);
   return c.render(
     <>
