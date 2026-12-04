@@ -104,6 +104,12 @@ def main [search: string, --from: string, --early: int = 15] {
     | input list --fuzzy --index
     if $n == null { return }
     let choice = $options | get $n
+    # A single leg only repeats the event's own times and ends.
+    let description = if ($choice.legs | length) > 1 {
+        [$"DESCRIPTION:($choice.legs | str join "\n" | ics-text)"]
+    } else {
+        []
+    }
 
     [
         "BEGIN:VCALENDAR"
@@ -115,7 +121,7 @@ def main [search: string, --from: string, --early: int = 15] {
         $"DTSTART:($choice.leave | ics-time)"
         $"DTEND:($choice.arrive | ics-time)"
         $"SUMMARY:($'($choice.mode) to ($event.title)' | ics-text)"
-        $"DESCRIPTION:($choice.legs | str join "\n" | ics-text)"
+        ...$description
         "END:VEVENT"
         "END:VCALENDAR"
     ] | str join "\r\n" | khal import --batch --include-calendar $event.calendar
