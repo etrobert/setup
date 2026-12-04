@@ -40,6 +40,7 @@ let
 
       configHome = pkgs.runCommand "noctalia-config-home" { } ''
         mkdir -p $out/noctalia
+        cp -r ${./palettes} $out/noctalia/palettes
         substitute ${./config.toml} $out/noctalia/config.toml \
           --replace-fail '@plugins@' '${plugins}' \
           --replace-fail '@official-plugins@' '${official-plugins}' \
