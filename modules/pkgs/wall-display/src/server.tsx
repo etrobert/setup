@@ -61,6 +61,7 @@ app.get("/", async (c) => {
     );
   } catch (error) {
     console.error(error);
+    c.status(500);
     return c.render(
       <>
         <Clock />
