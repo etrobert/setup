@@ -248,7 +248,7 @@ _: {
               ];
               action = [
                 {
-                  service = "notify.all_devices";
+                  service = "notify.ntfy_home";
                   data = {
                     title = "Air the room 🪟";
                     message = "CO₂ is {{ states('sensor.i_9psl_carbon_dioxide') }} ppm — open a window.";
@@ -258,17 +258,9 @@ _: {
               mode = "single";
             }
           ];
-          # Notification targets. `all_devices` fans a notification out to the
-          # phone (Companion app) and the self-hosted ntfy bus, which the desktops
-          # (tower/leod/aaron) subscribe to — see modules/features/ntfy.nix.
-          # Automations notify `notify.all_devices` so every alert reaches all
-          # surfaces.
           notify = [
             {
-              # Publish to the ntfy `home` topic. HA runs on tower alongside the
-              # ntfy server, so it posts to localhost. POST_JSON to the ntfy root
-              # URL sends `{message, title, topic}` — ntfy's JSON publish format —
-              # so this works as a real notify service and can join a group below.
+              # POST_JSON to the ntfy root URL sends `{message, title, topic}`, ntfy's JSON publish format.
               platform = "rest";
               name = "ntfy_home";
               resource = "http://localhost${config.services.ntfy-sh.settings.listen-http}";
@@ -278,14 +270,6 @@ _: {
               data = {
                 topic = "home";
               };
-            }
-            {
-              platform = "group";
-              name = "all_devices";
-              services = [
-                { service = "mobile_app_soft_phone"; }
-                { service = "ntfy_home"; }
-              ];
             }
           ];
           # tsnsrv sets X-Forwarded-For unconditionally, which Home Assistant
