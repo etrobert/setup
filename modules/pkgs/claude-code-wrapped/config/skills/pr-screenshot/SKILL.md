@@ -24,7 +24,8 @@ takes a `gh` token:
 ```bash
 curl --request POST --header "Authorization: Bearer $(gh auth token)" \
   --data-binary @shot.png \
-  "https://uploads.github.com/user-attachments/assets?name=shot.png&content_type=image/png&repository_id=$(gh api repos/OWNER/REPO --jq .id)"
+  "https://uploads.github.com/user-attachments/assets?name=shot.png&content_type=image/png&repository_id=$(gh api repos/OWNER/REPO --jq .id)" \
+  | jq --raw-output .url
 ```
 
 Put the returned `github.com/user-attachments/assets/<uuid>` in the PR body. It
