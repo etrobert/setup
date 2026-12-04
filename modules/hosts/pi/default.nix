@@ -12,6 +12,7 @@
       self.nixosModules.nixos-base
       self.nixosModules.base
       self.nixosModules.node-exporter
+      self.nixosModules.wall-display
       self.nixosModules.syncthing
       self.nixosModules.atuin-login
       inputs.agenix.nixosModules.default

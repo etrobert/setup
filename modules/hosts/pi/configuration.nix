@@ -15,6 +15,8 @@
         loader.grub.enable = false;
         # Enables the generation of /boot/extlinux/extlinux.conf
         loader.generic-extlinux-compatible.enable = true;
+        # A 4K scanout buffer is ~33 MB; the default 64 MB pool fits too few.
+        kernelParams = [ "cma=384M" ];
       };
 
       networking.hostName = "pi";
