@@ -24,9 +24,7 @@ description:
 - Sections like Wirecutter's: Top pick, Runner-up, Upgrade pick, Best for….
 - A comparison table of the picks and the products he owns, on every metric that
   matters to him.
-- A product photo for every pick and every row of the comparison table. The page
-  cannot load remote images: download each from the maker's page and publish it
-  as one of the artifact's files.
+- Images of the products.
 - The competition: make clear why each was dismissed in favour of the picks.
 - Start updating the page as research comes in, without waiting for all to be
   there.
