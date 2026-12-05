@@ -1,22 +1,25 @@
 import * as z from "zod";
 
+// Bright Sky's icon values, with the caption each one shows.
+const captions = {
+  "clear-day": "Clear",
+  "clear-night": "Clear",
+  "partly-cloudy-day": "Partly cloudy",
+  "partly-cloudy-night": "Partly cloudy",
+  cloudy: "Cloudy",
+  fog: "Fog",
+  wind: "Windy",
+  rain: "Rain",
+  sleet: "Sleet",
+  snow: "Snow",
+  hail: "Hail",
+  thunderstorm: "Thunderstorm",
+};
+
 const CurrentWeatherSchema = z.object({
   weather: z.object({
     temperature: z.number(),
-    icon: z.enum([
-      "clear-day",
-      "clear-night",
-      "partly-cloudy-day",
-      "partly-cloudy-night",
-      "cloudy",
-      "fog",
-      "wind",
-      "rain",
-      "sleet",
-      "snow",
-      "hail",
-      "thunderstorm",
-    ]),
+    icon: z.enum(Object.keys(captions) as [keyof typeof captions]),
   }),
 });
 
@@ -40,6 +43,7 @@ export const WeatherNow = async () => {
         <img src={`/icons/${icon}.svg`} />
         <div class="temperature">{degrees(weather.temperature)}</div>
       </div>
+      <div class="caption">{captions[weather.icon]}</div>
     </section>
   );
 };
