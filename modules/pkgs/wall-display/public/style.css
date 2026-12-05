@@ -48,6 +48,9 @@ section {
 
 .now {
   grid-area: 1 / 6 / span 3 / span 3;
+  /* Shrinks to the reading, so the caption centres under icon and digits. */
+  justify-self: start;
+  align-items: center;
 }
 
 .reading {
