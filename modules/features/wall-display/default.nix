@@ -20,6 +20,8 @@
           wantedBy = [ "multi-user.target" ];
           serviceConfig.Restart = "always";
         };
+        # Else a switch starts tty1's getty, which stops the kiosk.
+        systemd.services."autovt@tty1".enable = false;
       };
 
     wall-display-server =
