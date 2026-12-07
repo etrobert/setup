@@ -37,7 +37,8 @@ jobs:
             pull=$(gh pr view "$number" --repo "$repo" --json state,headRefOid)
             state=$(jq --raw-output .state <<< "$pull")
             head=$(jq --raw-output .headRefOid <<< "$pull")
-            ours=$(sed --quiet 's/^From \([0-9a-f]\{40\}\) .*/\1/p' "$file" | tail --lines=1)
+            ours=$(sed --quiet 's/^From \([0-9a-f]\{40\}\) .*/\1/p' "$file" \
+              | tail --lines=1)
 
             if [ "$state" = CLOSED ]; then
               echo "- $ref was closed without merging" >> "$GITHUB_STEP_SUMMARY"
