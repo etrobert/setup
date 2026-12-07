@@ -5,6 +5,7 @@ def api [method: string, path: string, body?: record] {
         get => (http get --headers $headers $url)
         post => (http post --headers $headers --content-type application/json $url $body)
         put => (http put --headers $headers --content-type application/json $url $body)
+        delete => (http delete --headers $headers $url)
     }
 }
 
@@ -45,6 +46,7 @@ def main [
     c411_key: path
     ntfy_url: string
     transmission_port: int
+    recyclarr_config: path
 ] {
     $env.RADARR_URL = $url
     $env.RADARR_KEY = wait-for "radarr" {
@@ -101,6 +103,19 @@ def main [
 
     mkdir /tank/media/movies
     ensure rootfolder path {path: /tank/media/movies}
+
+    ^recyclarr sync --config $recyclarr_config
+
+    # One profile left, so adding a movie leaves nothing to choose.
+    let profile = api get qualityprofile | where name == "Original audio" | first
+    # A profile still in use cannot be deleted.
+    (api put movie/editor {
+        movieIds: (api get movie | get id)
+        qualityProfileId: $profile.id
+    }) | ignore
+    for other in (api get qualityprofile | where id != $profile.id) {
+        api delete $"qualityprofile/($other.id)"
+    }
 
     # The tags field: omitted, Radarr leaves it null and the sender crashes on it.
     provider notification {

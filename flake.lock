@@ -476,6 +476,7 @@
         "rack": "rack",
         "rift-radar": "rift-radar",
         "taskgraph": "taskgraph",
+        "trash-guides": "trash-guides",
         "tsnsrv": "tsnsrv"
       }
     },
@@ -496,6 +497,22 @@
       "original": {
         "owner": "etrobert",
         "repo": "taskgraph",
+        "type": "github"
+      }
+    },
+    "trash-guides": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796471713,
+        "narHash": "sha256-cFGs5v9iMxGxEGazJ+wCJREEwAgAZgPgCDDk/kVL5Uo=",
+        "owner": "TRaSH-Guides",
+        "repo": "Guides",
+        "rev": "a4a5b7213158dfd02a093fbaf63ddc7054bf4f58",
+        "type": "github"
+      },
+      "original": {
+        "owner": "TRaSH-Guides",
+        "repo": "Guides",
         "type": "github"
       }
     },

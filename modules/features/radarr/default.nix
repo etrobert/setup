@@ -11,7 +11,8 @@
       port = config.services.radarr.settings.server.port;
 
       radarr-setup =
-        self.legacyPackages.${pkgs.stdenv.hostPlatform.system}.writers.writeNuBin "radarr-setup" { }
+        self.legacyPackages.${pkgs.stdenv.hostPlatform.system}.writers.writeNuBin "radarr-setup"
+          { runtimeInputs = [ self.packages.${pkgs.stdenv.hostPlatform.system}.recyclarr-wrapped ]; }
           (builtins.readFile ./setup.nu);
     in
     {
@@ -62,7 +63,7 @@
         };
 
         radarr-setup = {
-          description = "Declare Radarr's indexer, download client, library and notification";
+          description = "Declare Radarr's indexer, download client, library, quality profile and notification";
           # Testing the indexer needs DNS, which is MagicDNS.
           after = [
             "radarr.service"
@@ -87,6 +88,7 @@
               config.age.secrets.c411-api-key.path
               "http://127.0.0.1${config.services.ntfy-sh.settings.listen-http}"
               (toString config.ports.transmission)
+              ./recyclarr.yml
             ];
             # soft owns the c411 key.
             User = "soft";
