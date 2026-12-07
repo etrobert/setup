@@ -18,9 +18,9 @@ Personal dotfiles and system configuration repository using Nix flakes for:
 - Checks (lint, formatting): `nix flake check`; `nix fmt` fixes formatting.
 - One host, without activating:
   `nix build .#nixosConfigurations.tower.config.system.build.toplevel`
-- One package: `nix run ".#neovim-wrapped" -- <file-or-dir>`. `*-wrapped`
-  packages bake their config into the Nix store, so an edit does not reach the
-  installed binary until a system rebuild.
+- An edit to a `*-wrapped` package's config: run that package from the flake,
+  `nix run ".#neovim-wrapped" -- <file-or-dir>`. The installed binary keeps its
+  old config until a system rebuild.
 
 ## Architecture
 
