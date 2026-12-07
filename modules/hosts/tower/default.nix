@@ -7,7 +7,7 @@ let
   inherit (inputs) agenix;
 in
 {
-  flake.nixosConfigurations.tower = self.lib.nixosSystem {
+  flake.nixosConfigurations.tower = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = {
       inherit
         self

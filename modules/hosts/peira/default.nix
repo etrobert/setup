@@ -4,7 +4,7 @@
   ...
 }:
 {
-  flake.nixosConfigurations.peira = self.lib.nixosSystem {
+  flake.nixosConfigurations.peira = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = { inherit self; };
     modules = [
       self.nixosModules.peira-configuration

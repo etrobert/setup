@@ -7,7 +7,7 @@ let
   inherit (inputs) agenix;
 in
 {
-  flake.nixosConfigurations.leod = self.lib.nixosSystem {
+  flake.nixosConfigurations.leod = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = { inherit self agenix; };
     modules = [
       self.nixosModules.leod-configuration
