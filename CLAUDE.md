@@ -138,29 +138,6 @@ patch), pair it with a guard that fails the build once the workaround stops
 being load-bearing — don't rely on remembering to revisit it. Prefer this
 whenever the "still needed?" condition can be expressed in Nix.
 
-## LAN Networking
-
-**Home router:** Vodafone Station Arris CGA6444VF (`192.168.0.1`). WAN IP:
-`91.64.99.245`. No NAT hairpin. Ports 80/443 are port-forwarded to tower
-(`.10`).
-
-**IPv6:** LAN clients reach tower's sites over IPv6, sidestepping the hairpin.
-Router rules (Internet → IPv6 Host Exposure, by MAC) only apply after toggling
-the router firewall off and on. The AAAA records at Namecheap are manual (its
-dynamic DNS can't update them), so they go stale if the IPv6 prefix changes.
-
-**Static LAN address:** `tower` `.10` (motherboard NIC, MAC `34:5a:60:e1:da:11`,
-static via NetworkManager in `modules/hosts/tower/configuration.nix`).
-
-**Testing the public/external path:** run requests from daddy
-(`ssh 51.91.29.38`), which reaches tower from outside over IPv4 and IPv6.
-
-**Vodafone Station API** (for future automation): model CGA6444VF, PHP-based
-REST at `/api/v1/`. All calls require `X-Requested-With: XMLHttpRequest`. Login
-is a two-step PBKDF2 flow — see session transcript for details.
-`api/v1/session/ menu` is the authenticated entry point; `api/v1/login_conf` is
-unauthenticated.
-
 ## Notifications (ntfy)
 
 `ntfy-wrapped` wraps the ntfy CLI with `NTFY_TOPIC=http://tower:2586/home`
