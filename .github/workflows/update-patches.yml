@@ -25,7 +25,9 @@ jobs:
       - name: Refresh patches whose pull request moved
         id: refresh
         env:
-          GH_TOKEN: ${{ github.token }}
+          NIX_CONFIG: access-tokens = github.com=${{ github.token }}
+          # PAT: nixpkgs-fork pushes to etrobert/nixpkgs.
+          GH_TOKEN: ${{ secrets.PAT }}
         run: |
           refreshed=()
           for file in patches/*/*/*.patch; do
@@ -53,6 +55,8 @@ jobs:
             echo "Every patch is up to date."
             exit 0
           fi
+          nix run .#nixpkgs-fork
+          nix flake update nixpkgs
           list=$(IFS=,; echo "${refreshed[*]}")
           echo "title=chore: update patches (${list//,/, })" >> "$GITHUB_OUTPUT"
 

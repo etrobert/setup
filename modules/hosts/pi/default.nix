@@ -4,7 +4,7 @@
   ...
 }:
 {
-  flake.nixosConfigurations.pi = self.lib.nixosSystem {
+  flake.nixosConfigurations.pi = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = { inherit self; };
     modules = [
       self.nixosModules.pi-configuration

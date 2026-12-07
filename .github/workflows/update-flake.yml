@@ -38,7 +38,8 @@ jobs:
         id: update
         env:
           NIX_CONFIG: access-tokens = github.com=${{ github.token }}
-          GH_TOKEN: ${{ github.token }}
+          # PAT: nixpkgs-fork pushes to etrobert/nixpkgs.
+          GH_TOKEN: ${{ secrets.PAT }}
         run: |
           toplevels() {
             for kind in nixos darwin; do
@@ -55,10 +56,11 @@ jobs:
           git show HEAD:flake.lock > "$old_lock"
           nix flake update
 
-          # A merged nixpkgs patch stops applying once the lock contains it, so
-          # drop it here, in the same PR as the bump.
+          # A merged nixpkgs patch stops applying once upstream contains it,
+          # so drop it here, in the same PR as the bump.
           rev=$(jq --raw-output \
-            '.nodes[.nodes.root.inputs.nixpkgs].locked.rev' flake.lock)
+            '.nodes[.nodes.root.inputs."nixpkgs-upstream"].locked.rev' \
+            flake.lock)
           shopt -s nullglob
           for file in patches/NixOS/nixpkgs/*.patch; do
             number=$(basename "$file" .patch)
@@ -71,6 +73,8 @@ jobs:
               git rm "$file"
             fi
           done
+          nix run .#nixpkgs-fork
+          nix flake update nixpkgs
 
           # The direct inputs whose locked rev moved, read off the lock files.
           inputs=$(jq --raw-output --slurpfile old "$old_lock" '
