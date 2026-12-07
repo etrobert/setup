@@ -23,7 +23,10 @@ tenant-law advice is available for rental disputes.
 
 ## Machines
 
-Git repos are bare cloned at `~/work/*` with `git-project-clone`.
+`git-project-clone` puts a bare repo at `~/work/<repo>/.bare` and each worktree
+beside it at `~/work/<repo>/<branch>`, default branch included. Add one with
+`git-worktree-add --detached <branch> origin/main`. A `~/work/*` directory
+without `.bare` is a plain clone.
 
 All machines are connected via Tailscale. SSH into any of them by name
 (`ssh tower`, `ssh leod`, `ssh pi`) as long as Tailscale is up on the current
