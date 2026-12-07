@@ -59,7 +59,6 @@ jobs:
           # drop it here, in the same PR as the bump.
           rev=$(jq --raw-output \
             '.nodes[.nodes.root.inputs.nixpkgs].locked.rev' flake.lock)
-          landed=()
           shopt -s nullglob
           for file in patches/NixOS/nixpkgs/*.patch; do
             number=$(basename "$file" .patch)
@@ -69,8 +68,7 @@ jobs:
             status=$(gh api --jq .status \
               "repos/NixOS/nixpkgs/compare/$merge...$rev")
             if [ "$status" = ahead ] || [ "$status" = identical ]; then
-              git rm --quiet "$file"
-              landed+=("NixOS/nixpkgs#$number")
+              git rm "$file"
             fi
           done
 
@@ -92,13 +90,10 @@ jobs:
           if [ "$after" = "$before" ]; then
             echo "No host changed; dropping: ${inputs//,/, }"
             printf '## Dropped\n\n%s\n' "$table" >> "$GITHUB_STEP_SUMMARY"
-            git checkout HEAD -- flake.lock patches
+            git checkout -- flake.lock
             exit 0
           fi
 
-          if [ ${#landed[@]} -gt 0 ]; then
-            table+=$(printf '\n\nDrops landed patches: %s' "${landed[*]}")
-          fi
           echo "title=chore: update flake inputs (${inputs//,/, })" \
             >> "$GITHUB_OUTPUT"
           printf 'body<<EOF\n%s\nEOF\n' "$table" >> "$GITHUB_OUTPUT"
