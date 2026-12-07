@@ -1,8 +1,7 @@
 {
   inputs = {
-    # nixpkgs-upstream with patches/NixOS/nixpkgs applied, by the nixpkgs-fork package.
+    # nixos-unstable with patches/NixOS/nixpkgs applied, by the nixpkgs-fork package.
     nixpkgs.url = "github:etrobert/nixpkgs/patched";
-    nixpkgs-upstream.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";

@@ -20,14 +20,12 @@ jobs:
       - uses: actions/checkout@v7
 
       # A .patch lists its commits as `From <sha>` lines, the last one being
-      # the head it was taken at. Landed nixpkgs patches are dropped by
-      # update-flake.yml, in the same PR as the bump that brings them in.
+      # the head it was taken at. update-flake.yml rebuilds the nixpkgs fork
+      # from merged patches and drops landed ones.
       - name: Refresh patches whose pull request moved
         id: refresh
         env:
-          NIX_CONFIG: access-tokens = github.com=${{ github.token }}
-          # PAT: nixpkgs-fork pushes to etrobert/nixpkgs.
-          GH_TOKEN: ${{ secrets.PAT }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           refreshed=()
           for file in patches/*/*/*.patch; do
@@ -55,8 +53,6 @@ jobs:
             echo "Every patch is up to date."
             exit 0
           fi
-          nix run .#nixpkgs-fork
-          nix flake update nixpkgs
           list=$(IFS=,; echo "${refreshed[*]}")
           echo "title=chore: update patches (${list//,/, })" >> "$GITHUB_OUTPUT"
 
