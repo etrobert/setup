@@ -48,11 +48,6 @@
 
       wrappers.noctalia.idleLock = false;
 
-      autoBrightness = {
-        day = 90;
-        night = 0;
-      };
-
       services.sunshine = {
         enable = true;
         openFirewall = true;
