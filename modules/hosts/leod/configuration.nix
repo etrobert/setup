@@ -29,11 +29,6 @@
         hasVramStat = false;
       };
 
-      autoBrightness = {
-        day = 100;
-        night = 30;
-      };
-
       age.secrets = {
         disk-passphrase.file = ../../../secrets/leod-disk-passphrase.age;
         tpm-pin.file = ../../../secrets/leod-tpm-pin.age;
