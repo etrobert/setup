@@ -84,6 +84,8 @@
           connection = {
             id = "lan-static";
             type = "ethernet";
+            # The NIC appears after NetworkManager starts; without this, network-online.target is reached before it.
+            wait-device-timeout = 30000;
           };
 
           ipv4 = {
