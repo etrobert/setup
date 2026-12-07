@@ -6,7 +6,6 @@
 {
   flake.nixosConfigurations.pi = self.lib.nixosSystem {
     specialArgs = { inherit self; };
-    system = "aarch64-linux";
     modules = [
       self.nixosModules.pi-configuration
       self.nixosModules.nixos-base

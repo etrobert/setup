@@ -1,6 +1,7 @@
 _: {
   flake.nixosModules.peira-configuration = _: {
     boot.isNspawnContainer = true;
+    nixpkgs.hostPlatform = "x86_64-linux";
 
     networking.hostName = "peira";
     # The host configures the container's interface.

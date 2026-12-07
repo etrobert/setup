@@ -10,7 +10,7 @@ in
     let
       unpatched = nixpkgs.lib.nixosSystem args;
       # Each host evaluates itself on auto-upgrade, so the tree is built for the host's own system.
-      pkgs = nixpkgs.legacyPackages.${unpatched.pkgs.stdenv.hostPlatform.system};
+      pkgs = nixpkgs.legacyPackages.${unpatched.config.nixpkgs.hostPlatform.system};
       tree = pkgs.applyPatches {
         name = "nixpkgs-patched";
         src = nixpkgs;
