@@ -52,6 +52,7 @@ in
       self.nixosModules.wall-display-server
       self.nixosModules.transmission-tunnel
       self.nixosModules.radarr
+      self.nixosModules.sonarr
       self.nixosModules.jellyfin
       self.nixosModules.reboot-on-hang
     ];
