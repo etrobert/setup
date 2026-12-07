@@ -4,13 +4,10 @@
   ...
 }:
 let
-  inherit (inputs)
-    nixpkgs
-    agenix
-    ;
+  inherit (inputs) agenix;
 in
 {
-  flake.nixosConfigurations.tower = nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.tower = self.lib.nixosSystem {
     specialArgs = {
       inherit
         self

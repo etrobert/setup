@@ -4,7 +4,7 @@
   ...
 }:
 {
-  flake.nixosConfigurations.pi = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.pi = self.lib.nixosSystem {
     specialArgs = { inherit self; };
     system = "aarch64-linux";
     modules = [

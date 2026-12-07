@@ -1,0 +1,171 @@
+From a4b31ecae56050b38f5f0d9cd269b7c3c7524d77 Mon Sep 17 00:00:00 2001
+From: Etienne Robert <etiennerobert33@gmail.com>
+Date: Mon, 7 Dec 2026 13:58:05 +0100
+Subject: [PATCH 1/4] nixos/networkmanager: write ensureProfiles before
+ NetworkManager starts
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ nixos/doc/manual/release-notes/rl-2705.section.md    |  2 ++
+ nixos/modules/services/networking/networkmanager.nix | 11 ++++++++---
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index f5dfe90c7fbb81..e3bcf497731666 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -22,6 +22,8 @@
+ 
+ - The `boot.loader.refind` module and the `refind` package have been removed because upstream rEFInd was unmaintained.
+ 
++- `NetworkManager-ensure-profiles.service`, which writes [](#opt-networking.networkmanager.ensureProfiles.profiles), now runs before `NetworkManager.service` instead of after it, so `network-online.target` waits for declarative profiles as it does for profiles in `/etc`. Customizations of this unit that need NetworkManager to be running, such as `nmcli` calls in its `postStart` or `after = [ "NetworkManager.service" ]` (which now forms an ordering cycle), should move to a separate unit ordered after `NetworkManager.service`.
++
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
+ 
+ - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index 0808a79cf44581..b83c4f1ce5508f 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -654,8 +654,11 @@ in
+     systemd.services.NetworkManager-ensure-profiles = mkIf (cfg.ensureProfiles.profiles != { }) {
+       description = "Ensure that NetworkManager declarative profiles are created";
+       wantedBy = [ "multi-user.target" ];
+-      before = [ "network-online.target" ];
+-      after = [ "NetworkManager.service" ];
++      # NetworkManager-wait-online only waits for profiles that NetworkManager knows at startup.
++      before = [
++        "network-online.target"
++        "NetworkManager.service"
++      ];
+       path = pluginRuntimeDeps;
+       script =
+         let
+@@ -668,7 +671,9 @@ in
+           ${pkgs.envsubst}/bin/envsubst -i ${ini.generate (lib.escapeShellArg profile.n) profile.v} > ${path (lib.escapeShellArg profile.n)}
+         '') (lib.mapAttrsToList (n: v: { inherit n v; }) cfg.ensureProfiles.profiles)
+         + ''
+-          ${cfg.package}/bin/nmcli connection reload
++          if systemctl is-active --quiet NetworkManager; then
++            ${cfg.package}/bin/nmcli connection reload
++          fi
+         '';
+       serviceConfig = {
+         EnvironmentFile = cfg.ensureProfiles.environmentFiles;
+
+From 703ed3e2d76f5cf933f450692e175b3fd77a7cb1 Mon Sep 17 00:00:00 2001
+From: Etienne Robert <etiennerobert33@gmail.com>
+Date: Mon, 7 Dec 2026 13:58:05 +0100
+Subject: [PATCH 2/4] nixos/tests/networkmanager: test network-online with a
+ late device
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ nixos/tests/networking/networkmanager.nix | 40 +++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/nixos/tests/networking/networkmanager.nix b/nixos/tests/networking/networkmanager.nix
+index b6581f24484170..510c4b92b77915 100644
+--- a/nixos/tests/networking/networkmanager.nix
++++ b/nixos/tests/networking/networkmanager.nix
+@@ -207,6 +207,46 @@ let
+         client.wait_until_succeeds("ping -c 1 fd00:1234:5678:1::23")
+       '';
+     };
++    lateDevice = {
++      name = "lateDevice";
++      nodes.client = clientConfig {
++        # Like a NIC whose driver loads late: keep virtio_net from autoloading, load it 5s into boot.
++        boot.kernelParams = [ "modprobe.blacklist=virtio_net" ];
++        systemd.services.load-nic = {
++          wantedBy = [ "multi-user.target" ];
++          serviceConfig.Type = "oneshot";
++          script = "sleep 5; ${pkgs.kmod}/bin/modprobe virtio_net";
++        };
++        networking.networkmanager.ensureProfiles.profiles.default = {
++          connection.wait-device-timeout = 30000;
++          ipv4.method = "manual";
++          ipv4.addresses = "192.168.1.42/24";
++        };
++        systemd.services.after-network-online = {
++          wantedBy = [ "multi-user.target" ];
++          wants = [ "network-online.target" ];
++          after = [ "network-online.target" ];
++          serviceConfig = {
++            Type = "oneshot";
++            RemainAfterExit = true;
++          };
++          script = "${pkgs.iproute2}/bin/ip addr show dev eth1 | grep -q 192.168.1.42";
++        };
++      };
++      testScript = ''
++        client.wait_for_unit("multi-user.target")
++
++        with subtest("network-online.target waits for the late device of a declarative profile"):
++            client.succeed("systemctl is-active after-network-online.service")
++
++        with subtest("Profiles are reloaded when NetworkManager is already running"):
++            client.succeed("rm /run/NetworkManager/system-connections/default.nmconnection")
++            client.succeed("nmcli connection reload")
++            client.fail("nmcli connection show default")
++            client.succeed("systemctl restart NetworkManager-ensure-profiles.service")
++            client.succeed("nmcli connection show default")
++      '';
++    };
+     eap =
+       let
+         toBase64Blob =
+
+From 9bb189b54f08a933f5a27f997c35c7d6ee28689d Mon Sep 17 00:00:00 2001
+From: Etienne Robert <etiennerobert33@gmail.com>
+Date: Mon, 7 Dec 2026 14:11:29 +0100
+Subject: [PATCH 3/4] nixos/networkmanager: reword ensureProfiles ordering
+ release note
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index e3bcf497731666..a67d916f93331f 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -22,7 +22,7 @@
+ 
+ - The `boot.loader.refind` module and the `refind` package have been removed because upstream rEFInd was unmaintained.
+ 
+-- `NetworkManager-ensure-profiles.service`, which writes [](#opt-networking.networkmanager.ensureProfiles.profiles), now runs before `NetworkManager.service` instead of after it, so `network-online.target` waits for declarative profiles as it does for profiles in `/etc`. Customizations of this unit that need NetworkManager to be running, such as `nmcli` calls in its `postStart` or `after = [ "NetworkManager.service" ]` (which now forms an ordering cycle), should move to a separate unit ordered after `NetworkManager.service`.
++- `NetworkManager-ensure-profiles.service`, which writes [](#opt-networking.networkmanager.ensureProfiles.profiles), now runs before `NetworkManager.service` instead of after it, so `network-online.target` waits for declarative profiles like it does for profiles in `/etc`. Remove any `systemd.services.NetworkManager-ensure-profiles.after = [ "NetworkManager.service" ]` from your configuration: it now forms an ordering cycle. Move `nmcli` calls in this unit's `postStart` to a separate unit ordered after `NetworkManager.service`.
+ 
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
+ 
+
+From 4fe7b1c0ab1d1c254c331c4eedca2ecadf84f310 Mon Sep 17 00:00:00 2001
+From: Etienne Robert <etiennerobert33@gmail.com>
+Date: Mon, 7 Dec 2026 14:11:29 +0100
+Subject: [PATCH 4/4] nixos/tests/networkmanager: load lateDevice NIC after
+ NetworkManager starts
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ nixos/tests/networking/networkmanager.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/networking/networkmanager.nix b/nixos/tests/networking/networkmanager.nix
+index 510c4b92b77915..b2d01b4ab547c8 100644
+--- a/nixos/tests/networking/networkmanager.nix
++++ b/nixos/tests/networking/networkmanager.nix
+@@ -210,10 +210,11 @@ let
+     lateDevice = {
+       name = "lateDevice";
+       nodes.client = clientConfig {
+-        # Like a NIC whose driver loads late: keep virtio_net from autoloading, load it 5s into boot.
++        # Like a NIC whose driver loads late: keep virtio_net from autoloading, load it 5s after NetworkManager starts.
+         boot.kernelParams = [ "modprobe.blacklist=virtio_net" ];
+         systemd.services.load-nic = {
+           wantedBy = [ "multi-user.target" ];
++          after = [ "NetworkManager.service" ];
+           serviceConfig.Type = "oneshot";
+           script = "sleep 5; ${pkgs.kmod}/bin/modprobe virtio_net";
+         };
