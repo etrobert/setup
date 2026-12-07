@@ -10,14 +10,15 @@ def api [method: string, path: string, body?: record] {
 }
 
 # Create the resource, or replace the one that shares its name.
-def provider [path: string, body: record] {
+def provider [path: string, body: record, --no-test] {
+    let query = if $no_test { "?forceSave=true" } else { "" }
     let existing = api get $path | where name == $body.name
     if ($existing | is-empty) {
         api post $path $body
     } else {
         (api
             put
-            $"($path)/($existing.0.id)"
+            $"($path)/($existing.0.id)($query)"
             ($body | insert id $existing.0.id)
         )
     } | ignore
@@ -118,7 +119,8 @@ def main [
     }
 
     # The tags field: omitted, Radarr leaves it null and the sender crashes on it.
-    provider notification {
+    # Untested: a tested save sends a message on every run.
+    provider --no-test notification {
         name: ntfy
         implementation: Ntfy
         configContract: NtfySettings
