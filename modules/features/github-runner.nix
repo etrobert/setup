@@ -61,6 +61,11 @@ _: {
             owner = "etrobert";
             repo = "event-sourcing-demo";
             count = 1;
+          }
+          // mkRunners {
+            owner = "etrobert";
+            repo = "daddy";
+            count = 1;
           };
 
         age.secrets.github-runner-token.file = ../../secrets/github-runner-token.age;
