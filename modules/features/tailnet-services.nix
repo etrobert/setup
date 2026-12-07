@@ -29,23 +29,33 @@
         type = lib.types.attrsOf (lib.types.submodule { config.plaintext = lib.mkDefault true; });
       };
 
-      config.services.tsnsrv = {
-        enable = true;
+      config = {
+        services.tsnsrv = {
+          enable = true;
 
-        # systemd reads the credential as root before dropping to the unit's
-        # DynamicUser, so the secret needs no ownership of its own.
-        defaults = {
-          authKeyPath = config.age.secrets.tailscale-authkey.path;
-          listenAddr = ":80";
+          # systemd reads the credential as root before dropping to the unit's
+          # DynamicUser, so the secret needs no ownership of its own.
+          defaults = {
+            authKeyPath = config.age.secrets.tailscale-authkey.path;
+            listenAddr = ":80";
+          };
         };
-      };
 
-      # Each name's tailnet identity; without it a boot registers photos-1.
-      config.preservation.preserveAt."/persist".directories = map (name: {
-        directory = "/var/lib/private/tsnsrv-${name}";
-        # Hides DynamicUser state from recycled uids; systemd won't fix it.
-        configureParent = true;
-        parent.mode = "0700";
-      }) (lib.attrNames config.services.tsnsrv.services);
+        # Each name's tailnet identity; without it a boot registers photos-1.
+        preservation.preserveAt."/persist".directories = map (name: {
+          directory = "/var/lib/private/tsnsrv-${name}";
+          # Hides DynamicUser state from recycled uids; systemd won't fix it.
+          configureParent = true;
+          parent.mode = "0700";
+        }) (lib.attrNames config.services.tsnsrv.services);
+
+        # Started by a switch before that mount, a new name registers, loses its state and registers again.
+        systemd.services = lib.mapAttrs' (
+          name: _:
+          lib.nameValuePair "tsnsrv-${name}" {
+            unitConfig.RequiresMountsFor = [ "/var/lib/private/tsnsrv-${name}" ];
+          }
+        ) config.services.tsnsrv.services;
+      };
     };
 }
