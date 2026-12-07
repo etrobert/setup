@@ -13,6 +13,15 @@ Personal dotfiles and system configuration repository using Nix flakes for:
 - pi: Raspberry Pi 4 Model B (Rev 1.1) (NixOS)
 - daddy: shared OVH KS-STOR in Strasbourg (NixOS, etrobert/daddy)
 
+## Verifying a change
+
+- Checks (lint, formatting): `nix flake check`; `nix fmt` fixes formatting.
+- One host, without activating:
+  `nix build .#nixosConfigurations.tower.config.system.build.toplevel`
+- An edit to a `*-wrapped` package's config: run that package from the flake,
+  `nix run ".#neovim-wrapped" -- <file-or-dir>`. The installed binary keeps its
+  old config until a system rebuild.
+
 ## Architecture
 
 ### Configuration Layout
@@ -93,13 +102,6 @@ Pause a host before activating a branch on it; unpause once the branch merges.
 - Session management: tmux, tmux-sessionizer script
 - Shell: zsh
 - Terminal: Ghostty
-
-### Testing wrapped package changes
-
-The `*-wrapped` packages bake their config into the Nix store, so editing a
-config file (e.g. a Neovim plugin's `config.lua`) does not affect the installed
-binary until a system rebuild. To test a change in isolation, run just that
-package from the flake — e.g. `nix run ".#neovim-wrapped" -- <file-or-dir>`.
 
 ### Per-host wrapper configuration
 
