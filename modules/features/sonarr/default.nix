@@ -11,7 +11,8 @@
       port = config.services.sonarr.settings.server.port;
 
       sonarr-setup =
-        self.legacyPackages.${pkgs.stdenv.hostPlatform.system}.writers.writeNuBin "sonarr-setup" { }
+        self.legacyPackages.${pkgs.stdenv.hostPlatform.system}.writers.writeNuBin "sonarr-setup"
+          { runtimeInputs = [ self.packages.${pkgs.stdenv.hostPlatform.system}.recyclarr-wrapped ]; }
           (builtins.readFile ./setup.nu);
     in
     {
@@ -59,7 +60,7 @@
         };
 
         sonarr-setup = {
-          description = "Declare Sonarr's indexer, download client, library and notification";
+          description = "Declare Sonarr's indexer, download client, library, quality profile and notification";
           # Testing the indexer needs DNS, which is MagicDNS.
           after = [
             "sonarr.service"
@@ -84,6 +85,7 @@
               config.age.secrets.c411-api-key.path
               "http://127.0.0.1${config.services.ntfy-sh.settings.listen-http}"
               (toString config.ports.transmission)
+              ./recyclarr.yml
             ];
             # soft owns the c411 key.
             User = "soft";

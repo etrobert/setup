@@ -66,6 +66,10 @@
       url = "github:Palomia/nutricalc";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    trash-guides = {
+      url = "github:TRaSH-Guides/Guides";
+      flake = false;
+    };
     noctalia-official-plugins = {
       url = "github:noctalia-dev/official-plugins";
       flake = false;
