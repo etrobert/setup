@@ -14,7 +14,7 @@ _: {
           # Without the patch the provisional text of an input method vanishes
           # for a frame whenever text is committed next to it.
           package = pkgs.ghostty.overrideAttrs (old: {
-            patches = (old.patches or [ ]) ++ [ ./keep-preedit-on-commit.patch ];
+            patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/ghostty;
           });
           # Ghostty is a terminal emulator that launches shells and user programs, so
           # it must inherit the caller's PATH rather than having it cleared or replaced.
