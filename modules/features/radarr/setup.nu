@@ -1,6 +1,3 @@
-# Declare what Radarr keeps in its database: download client, path mapping,
-# indexer, root folder, notification. Runs after radarr.service.
-
 def api [method: string, path: string, body?: record] {
     let url = $"($env.RADARR_URL)/api/v3/($path)"
     let headers = {X-Api-Key: $env.RADARR_KEY}
@@ -62,7 +59,6 @@ def main [
         enable: true
         priority: 1
         removeCompletedDownloads: false
-        tags: []
         fields: [
             {name: host, value: 127.0.0.1}
             {name: port, value: $transmission_port}
@@ -85,7 +81,6 @@ def main [
         enableAutomaticSearch: true
         enableInteractiveSearch: true
         priority: 25
-        tags: []
         fields: [
             {name: baseUrl, value: "https://c411.org"}
             {name: apiPath, value: /api/torznab}
@@ -116,7 +111,6 @@ def main [
         onUpgrade: true
         # A stuck import waits for a person and stays unnoticed without it.
         onManualInteractionRequired: true
-        tags: []
         fields: [
             {name: serverUrl, value: $ntfy_url}
             {

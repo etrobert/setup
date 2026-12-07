@@ -19,7 +19,7 @@
         radarr = {
           enable = true;
 
-          # soft:users owns the library and the landing zone; imports write into both.
+          # soft:users owns the library.
           user = "soft";
           group = "users";
 
@@ -53,10 +53,6 @@
           # No login on the tailnet, so a UI click must not reach the rest of what soft owns.
           serviceConfig = {
             ProtectSystem = "strict";
-            ProtectHome = true;
-            # SQLite spills statement journals to /tmp, read-only under strict.
-            PrivateTmp = true;
-            # One mount for movies/ and torrents/: a hardlink across two bind mounts fails with EXDEV.
             ReadWritePaths = [
               config.services.radarr.dataDir
               "/tank/media"
