@@ -14,7 +14,7 @@ def provider [path: string, body: record, --no-test] {
     let query = if $no_test { "?forceSave=true" } else { "" }
     let existing = api get $path | where name == $body.name
     if ($existing | is-empty) {
-        api post $"($path)($query)" $body
+        api post $path $body
     } else {
         (api
             put
