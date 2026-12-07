@@ -146,7 +146,11 @@
       };
       networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
 
-      environment.shells = [ zsh-wrapped ];
+      environment = {
+        shells = [ zsh-wrapped ];
+        # For SSH sessions from Ghostty, which set TERM=xterm-ghostty.
+        systemPackages = [ pkgs.ghostty.terminfo ];
+      };
 
       security.sudo.wheelNeedsPassword = false;
 
