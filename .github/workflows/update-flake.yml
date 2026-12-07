@@ -38,6 +38,7 @@ jobs:
         id: update
         env:
           NIX_CONFIG: access-tokens = github.com=${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           toplevels() {
             for kind in nixos darwin; do
@@ -53,6 +54,23 @@ jobs:
           old_lock="$RUNNER_TEMP/flake.lock.old"
           git show HEAD:flake.lock > "$old_lock"
           nix flake update
+
+          # A merged nixpkgs patch stops applying once the lock contains it, so
+          # drop it here, in the same PR as the bump.
+          rev=$(jq --raw-output '.nodes[.nodes.root.inputs.nixpkgs].locked.rev' flake.lock)
+          landed=()
+          shopt -s nullglob
+          for file in patches/NixOS/nixpkgs/*.patch; do
+            number=$(basename "$file" .patch)
+            merge=$(gh pr view "$number" --repo NixOS/nixpkgs \
+              --json mergeCommit --jq '.mergeCommit.oid // empty')
+            [ -n "$merge" ] || continue
+            status=$(gh api "repos/NixOS/nixpkgs/compare/$merge...$rev" --jq .status)
+            if [ "$status" = ahead ] || [ "$status" = identical ]; then
+              git rm --quiet "$file"
+              landed+=("NixOS/nixpkgs#$number")
+            fi
+          done
 
           # The direct inputs whose locked rev moved, read off the lock files.
           inputs=$(jq --raw-output --slurpfile old "$old_lock" '
@@ -72,10 +90,13 @@ jobs:
           if [ "$after" = "$before" ]; then
             echo "No host changed; dropping: ${inputs//,/, }"
             printf '## Dropped\n\n%s\n' "$table" >> "$GITHUB_STEP_SUMMARY"
-            git checkout -- flake.lock
+            git checkout HEAD -- flake.lock patches
             exit 0
           fi
 
+          if [ ${#landed[@]} -gt 0 ]; then
+            table+=$(printf '\n\nDrops landed patches: %s' "${landed[*]}")
+          fi
           echo "title=chore: update flake inputs (${inputs//,/, })" \
             >> "$GITHUB_OUTPUT"
           printf 'body<<EOF\n%s\nEOF\n' "$table" >> "$GITHUB_OUTPUT"

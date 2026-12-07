@@ -1,0 +1,66 @@
+---
+name: Update Patches
+
+"on":
+  schedule:
+    # UTC: 09:00 Berlin under CEST, an hour earlier under CET.
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+concurrency: update-patches
+
+jobs:
+  update:
+    name: Refresh patches/<owner>/<repo>/<pull request>.patch
+    runs-on: [self-hosted, Linux]
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # A .patch lists its commits as `From <sha>` lines, the last one being
+      # the head it was taken at. Landed nixpkgs patches are dropped by
+      # update-flake.yml, in the same PR as the bump that brings them in.
+      - name: Refresh patches whose pull request moved
+        id: refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          refreshed=()
+          for file in patches/*/*/*.patch; do
+            number=$(basename "$file" .patch)
+            [[ $number =~ ^[0-9]+$ ]] || continue
+            repo=$(dirname "${file#patches/}")
+            ref="$repo#$number"
+
+            pull=$(gh pr view "$number" --repo "$repo" --json state,headRefOid)
+            state=$(jq --raw-output .state <<< "$pull")
+            head=$(jq --raw-output .headRefOid <<< "$pull")
+            ours=$(sed --quiet 's/^From \([0-9a-f]\{40\}\) .*/\1/p' "$file" | tail --lines=1)
+
+            if [ "$state" = CLOSED ]; then
+              echo "- $ref was closed without merging" >> "$GITHUB_STEP_SUMMARY"
+            elif [ "$state" = OPEN ] && [ "$head" != "$ours" ]; then
+              curl --fail --silent --show-error --location \
+                --output "$file" "https://github.com/$repo/pull/$number.patch"
+              refreshed+=("$ref")
+            fi
+          done
+
+          if [ ${#refreshed[@]} -eq 0 ]; then
+            echo "Every patch is up to date."
+            exit 0
+          fi
+          list=$(IFS=,; echo "${refreshed[*]}")
+          echo "title=chore: update patches (${list//,/, })" >> "$GITHUB_OUTPUT"
+
+      # No auto-merge: a refreshed patch is new upstream code to review.
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.PAT }}
+          commit-message: ${{ steps.refresh.outputs.title }}
+          title: ${{ steps.refresh.outputs.title }}
+          branch: patches-update
+          delete-branch: true
