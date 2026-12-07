@@ -5,13 +5,16 @@
       state = "/var/lib/private/seerr";
     in
     {
+      ports.seerr = "auto";
+
       services = {
         seerr = {
           enable = true;
           stateRevision = 1;
+          port = config.ports.seerr;
         };
 
-        tsnsrv.services.seerr.toURL = "http://127.0.0.1:${toString config.services.seerr.port}";
+        tsnsrv.services.seerr.toURL = "http://127.0.0.1:${toString config.ports.seerr}";
       };
 
       # The connections to Jellyfin, Radarr and Sonarr, and the requests.
