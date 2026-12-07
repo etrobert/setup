@@ -3,9 +3,17 @@ _: {
     boot.isNspawnContainer = true;
     nixpkgs.hostPlatform = "x86_64-linux";
 
-    networking.hostName = "peira";
-    # The host configures the container's interface.
-    networking.useDHCP = false;
+    networking = {
+      hostName = "peira";
+      # The host configures the container's interface.
+      useDHCP = false;
+      # The host's resolv.conf, copied at start, is empty when it boots before its DHCP lease.
+      useHostResolvConf = false;
+      nameservers = [
+        "9.9.9.9"
+        "1.1.1.1"
+      ];
+    };
 
     # The store is the host's, read-only here; nixpkgs sets NIX_REMOTE for shells only.
     nix.settings.store = "daemon";
