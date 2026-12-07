@@ -48,24 +48,6 @@
 
       wrappers.noctalia.idleLock = false;
 
-      services.sunshine = {
-        enable = true;
-        openFirewall = true;
-        # Default portal capture waits on a share dialog on tower's own screen
-        settings.capture = "wlr";
-      };
-      # Paired clients and the web UI login.
-      preservation.preserveAt."/persist".users.soft.directories = [ ".config/sunshine" ];
-
-      # Keep the Dell driven while it is off, so Sunshine has an output to stream
-      hardware.display = {
-        edid.linuxhw.U3223QE = [ "42AED6315310" ];
-        outputs."DP-2" = {
-          edid = "U3223QE.bin";
-          mode = "e";
-        };
-      };
-
       networking.networkmanager = {
         # Keep tower single-homed on the motherboard NIC; a second IP on the same
         # /24 intermittently broke Home Assistant's zeroconf startup. See #281.
