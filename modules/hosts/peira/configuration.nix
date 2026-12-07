@@ -9,9 +9,10 @@ _: {
       useDHCP = false;
       # The host's resolv.conf, copied at start, is empty when it boots before its DHCP lease.
       useHostResolvConf = false;
+      # Quad9 and Mullvad answer REFUSED to daddy's address.
       nameservers = [
-        "9.9.9.9"
         "1.1.1.1"
+        "1.0.0.1"
       ];
     };
 
