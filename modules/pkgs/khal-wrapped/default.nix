@@ -34,7 +34,7 @@ _: {
         self'.legacyPackages.wrapPackage {
           package = pkgs.khal.overrideAttrs (old: {
             # Adds a {past} placeholder that dims events which have ended.
-            patches = (old.patches or [ ]) ++ [ ./past-placeholder.patch ];
+            patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/khal;
             # wrapPackage needs meta.mainProgram; NixOS/nixpkgs#595616 adds it upstream.
             meta =
               lib.throwIf (old.meta ? mainProgram) "nixpkgs' khal now sets meta.mainProgram: drop this override"
