@@ -11,7 +11,7 @@
       packages =
         let
           niri = pkgs.niri.overrideAttrs (old: {
-            patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/niri;
+            patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/niri-wm/niri;
           });
         in
         self.lib.onlySupported {

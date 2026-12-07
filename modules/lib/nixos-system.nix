@@ -1,7 +1,7 @@
 { inputs, lib, ... }:
 let
   inherit (inputs) nixpkgs;
-  patches = lib.filesystem.listFilesRecursive ../../patches/nixpkgs;
+  patches = lib.filesystem.listFilesRecursive ../../patches/NixOS/nixpkgs;
 in
 {
   # nixpkgs' nixosSystem, evaluated from nixpkgs with patches/nixpkgs applied.
