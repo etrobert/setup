@@ -11,7 +11,8 @@ Personal dotfiles and system configuration repository using Nix flakes for:
   - RAM: 64GB DDR5-6400
 - leod: Lenovo ThinkPad X1 Carbon 7th Gen (NixOS, impermanent)
 - pi: Raspberry Pi 4 Model B (Rev 1.1) (NixOS)
-- daddy: shared OVH KS-STOR in Strasbourg (NixOS, etrobert/daddy)
+- daddy: shared OVH KS-STOR in Strasbourg (NixOS, etrobert/daddy), not on
+  Tailscale: `ssh soft@51.91.29.38`
 
 ## Verifying a change
 
