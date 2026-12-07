@@ -1,10 +1,10 @@
-# Points etrobert/nixpkgs's patched branch at the locked nixpkgs-upstream with
+# Points etrobert/nixpkgs's patched branch at the given nixpkgs commit with
 # patches/NixOS/nixpkgs/*.patch applied as commits. Run from the flake root.
 
 fork=https://github.com/etrobert/nixpkgs.git
 branch=patched
 
-rev=$(jq --raw-output '.nodes[.nodes.root.inputs."nixpkgs-upstream"].locked.rev' flake.lock)
+rev=${1:?usage: nixpkgs-fork <nixpkgs commit>}
 shopt -s nullglob
 patches=("$PWD"/patches/NixOS/nixpkgs/*.patch)
 

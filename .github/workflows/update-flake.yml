@@ -54,13 +54,11 @@ jobs:
           # create-pull-request does not commit it.
           old_lock="$RUNNER_TEMP/flake.lock.old"
           git show HEAD:flake.lock > "$old_lock"
-          nix flake update
 
           # A merged nixpkgs patch stops applying once upstream contains it,
           # so drop it here, in the same PR as the bump.
-          rev=$(jq --raw-output \
-            '.nodes[.nodes.root.inputs."nixpkgs-upstream"].locked.rev' \
-            flake.lock)
+          rev=$(git ls-remote https://github.com/NixOS/nixpkgs.git \
+            refs/heads/nixos-unstable | cut --fields=1)
           shopt -s nullglob
           for file in patches/NixOS/nixpkgs/*.patch; do
             number=$(basename "$file" .patch)
@@ -73,8 +71,8 @@ jobs:
               git rm "$file"
             fi
           done
-          nix run .#nixpkgs-fork
-          nix flake update nixpkgs
+          nix run .#nixpkgs-fork -- "$rev"
+          nix flake update
 
           # The direct inputs whose locked rev moved, read off the lock files.
           inputs=$(jq --raw-output --slurpfile old "$old_lock" '
