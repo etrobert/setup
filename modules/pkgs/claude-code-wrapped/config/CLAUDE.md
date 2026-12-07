@@ -59,6 +59,9 @@ investigation wouldn't yield the answer.
 Don't be afraid to make multiple different implementations of the same feature
 to compare them.
 
+When presenting data, options or plans, prefer a visual, interactive artifact
+over terminal text.
+
 Always spell out links, never `[the repo](https://github.com/etrobert/setup)`: I
 work over ssh, where clicking a link opens it on the wrong machine.
 
