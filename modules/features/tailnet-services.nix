@@ -47,5 +47,13 @@
         configureParent = true;
         parent.mode = "0700";
       }) (lib.attrNames config.services.tsnsrv.services);
+
+      # Started by a switch before that mount, a new name registers, loses its state and registers again.
+      config.systemd.services = lib.mapAttrs' (
+        name: _:
+        lib.nameValuePair "tsnsrv-${name}" {
+          unitConfig.RequiresMountsFor = [ "/var/lib/private/tsnsrv-${name}" ];
+        }
+      ) config.services.tsnsrv.services;
     };
 }
