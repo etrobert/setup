@@ -22,6 +22,7 @@ _: {
         self.nixosModules.pimsync
         self.nixosModules.himalaya
         self.nixosModules.darkman
+        self.nixosModules.wluma
         self.nixosModules.clipboard-sync
         self.nixosModules.float-on-title
         self.nixosModules.ntfy-desktop
