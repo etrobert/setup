@@ -503,11 +503,11 @@
     "trash-guides": {
       "flake": false,
       "locked": {
-        "lastModified": 1796702641,
-        "narHash": "sha256-FTehu0FKOy2JjyVd15C0fLoBYsn/xZk+9NjrHhA8Fgs=",
+        "lastModified": 1796760138,
+        "narHash": "sha256-4duYb6ZmPde/I7yP3aRtE5oWr5iT1xy0LfNeI7OgctQ=",
         "owner": "TRaSH-Guides",
         "repo": "Guides",
-        "rev": "17fe0a66515a5da214e553daf1a3804309545b35",
+        "rev": "d65a3014a7e46ca11a22d6f528dc92f7a9c2638d",
         "type": "github"
       },
       "original": {
