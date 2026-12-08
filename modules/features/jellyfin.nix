@@ -1,7 +1,31 @@
 _: {
   flake.nixosModules.jellyfin =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
+      # The build for the installed Jellyfin, from the author's plugin repository manifest.
+      enhanced = rec {
+        version = "12.19.0.0";
+        files = pkgs.fetchzip {
+          url = "https://github.com/n00bcodr/Jellyfin-Enhanced/releases/download/${version}/Jellyfin.Plugin.JellyfinEnhanced_12.0.0.zip";
+          hash = "sha256-CtP5GfQ+oWBKesFzI9lYx67GT5pSmmeqG+EVuAThhds=";
+          stripRoot = false;
+        };
+      };
+
+      plugins = "${config.services.jellyfin.dataDir}/plugins";
+
+      # A copy, not a link: Jellyfin writes the plugin's status into meta.json.
+      writeEnhanced = /* bash */ ''
+        rm --recursive --force '${plugins}/Jellyfin Enhanced_'*
+        mkdir --parents '${plugins}'
+        cp --recursive --no-preserve=mode '${enhanced.files}' '${plugins}/Jellyfin Enhanced_${enhanced.version}'
+      '';
+
       libraries = {
         Movies = {
           type = "movies";
@@ -101,7 +125,13 @@ _: {
         serviceConfig.DeviceAllow = [ "/dev/kfd rw" ];
 
         # preStart, not tmpfiles: Jellyfin caches options.xml, so a change must restart it.
-        preStart = lib.concatLines ([ removeUndeclared ] ++ lib.mapAttrsToList writeLibrary libraries);
+        preStart = lib.concatLines (
+          [
+            removeUndeclared
+            writeEnhanced
+          ]
+          ++ lib.mapAttrsToList writeLibrary libraries
+        );
       };
     };
 }
