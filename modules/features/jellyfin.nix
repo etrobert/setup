@@ -21,8 +21,9 @@ _: {
 
       # A copy, not a link: Jellyfin writes the plugin's status into meta.json.
       writeEnhanced = /* bash */ ''
-        rm --recursive --force '${plugins}/Jellyfin Enhanced_'*
         mkdir --parents '${plugins}'
+        # This is the whole list: a plugin installed in the UI goes at the next restart.
+        find '${plugins}' -mindepth 1 -maxdepth 1 -type d ! -name configurations -exec rm --recursive {} +
         cp --recursive --no-preserve=mode '${enhanced.files}' '${plugins}/Jellyfin Enhanced_${enhanced.version}'
       '';
 
