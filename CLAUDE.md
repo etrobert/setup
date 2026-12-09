@@ -16,7 +16,8 @@ Personal dotfiles and system configuration repository using Nix flakes for:
 
 ## Verifying a change
 
-- Checks (lint, formatting): `nix flake check`; `nix fmt` fixes formatting.
+- Checks (lint, formatting): `nix flake check`, never with `--no-build`, which
+  skips them; `nix fmt` fixes formatting.
 - One host, without activating:
   `nix build .#nixosConfigurations.tower.config.system.build.toplevel`
 - An edit to a `*-wrapped` package's config: run that package from the flake,
