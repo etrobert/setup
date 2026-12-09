@@ -107,15 +107,10 @@ def main [
 
     ^recyclarr sync --config $recyclarr_config
 
-    # One profile left, so adding a series leaves nothing to choose.
-    let profile = api get qualityprofile | where name == "Original audio" | first
-    # A profile still in use cannot be deleted.
-    (api put series/editor {
-        seriesIds: (api get series | get id)
-        qualityProfileId: $profile.id
-    }) | ignore
-    for other in (api get qualityprofile | where id != $profile.id) {
-        api delete $"qualityprofile/($other.id)"
+    # Only the synced profiles left, so adding a series offers no other.
+    let stock = api get qualityprofile | where name !~ "^Original audio"
+    for profile in $stock {
+        api delete $"qualityprofile/($profile.id)"
     }
 
     # The tags field: omitted, Sonarr leaves it null and the sender crashes on it.

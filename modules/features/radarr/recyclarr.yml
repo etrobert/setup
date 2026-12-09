@@ -25,6 +25,19 @@ radarr:
           - name: WEB 1080p
             qualities: [WEBDL-1080p, WEBRip-1080p]
 
+      # What a request gets: far smaller, and browsers play it directly.
+      - trash_id: 9b32fc61d8ec83ed131f50f1db80505a
+        name: Original audio 1080p
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+          until_quality: Bluray-1080p
+        qualities:
+          - name: Bluray-1080p
+          - name: WEB 1080p
+            qualities: [WEBDL-1080p, WEBRip-1080p]
+
     custom_formats:
       # The guide's UHD profile only ranks 2160p Blu-ray encoders.
       - trash_ids:
@@ -34,6 +47,7 @@ radarr:
           - 5608c71bcebba0a5e666223bae8c9227
         assign_scores_to:
           - name: Original audio
+          - name: Original audio 1080p
 
     custom_format_groups:
       add:
