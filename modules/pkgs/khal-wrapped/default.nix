@@ -38,14 +38,14 @@ _: {
             # Adds a {past} placeholder that dims events which have ended.
             patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/pimutils/khal;
           });
-          # Consumes our own --descriptions flag, which khal does not know.
+          # Consumes our own --desc flag, which khal does not know.
           run = [
             # bash
             ''
               config=${configFile false}
               args=()
               for arg in "$@"; do
-                if [[ $arg == --descriptions ]]; then
+                if [[ $arg == --desc ]]; then
                   config=${configFile true}
                 else
                   args+=("$arg")
