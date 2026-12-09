@@ -4,7 +4,8 @@ description:
   Home LAN, router and public reachability of the sites hosted on tower. Use
   whenever a site on tower is unreachable from the LAN or from outside, or the
   task involves NAT hairpin, port forwarding, IPv6 or AAAA records, the Vodafone
-  Station router's configuration or API, or testing the external path.
+  Station router's configuration or API, testing the external path, or giving a
+  device a static LAN address.
 ---
 
 # LAN Networking
@@ -20,6 +21,8 @@ dynamic DNS can't update them), so they go stale if the IPv6 prefix changes.
 
 **Static LAN address:** `tower` (motherboard NIC, MAC `34:5a:60:e1:da:11`,
 static via NetworkManager in `modules/hosts/tower/configuration.nix`).
+
+**DHCP pool:** `.50`–`.250`; static addresses go below it.
 
 **Testing the public/external path:** run requests from daddy
 (`ssh 51.91.29.38`), which reaches tower from outside over IPv4 and IPv6.
