@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.mosh = {
+  flake.nixosModules.mosh = _: {
     programs.mosh = {
       enable = true;
       # Its default opens the range on every interface.
