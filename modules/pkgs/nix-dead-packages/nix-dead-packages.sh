@@ -10,10 +10,11 @@ cd "$(git rev-parse --show-toplevel)"
 # flake. Listed rather than silently skipped, and reported below if one ever
 # becomes installed.
 allow=(
-  excalidraw        # etrobert/daddy, through nixosModules.draw
-  flake-input-table # .github/workflows/update-flake.yml
-  nix-dead-packages # .github/workflows/checks.yml
-  nixpkgs-fork      # .github/workflows/update-flake.yml and update-patches.yml
+  excalidraw            # etrobert/daddy, through nixosModules.draw
+  flake-input-table     # .github/workflows/update-flake.yml
+  nix-dead-packages     # .github/workflows/checks.yml
+  nixpkgs-fork          # .github/workflows/update-flake.yml and update-patches.yml
+  shelly-plug-configure # by hand, once per plug
 )
 
 scratch=$(mktemp --directory)
