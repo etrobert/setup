@@ -19,9 +19,10 @@ git config credential.helper '!gh auth git-credential'
 
 git fetch --quiet --depth 1 https://github.com/NixOS/nixpkgs.git "$rev"
 git checkout --quiet --detach FETCH_HEAD
-# patch, as stdenv applies patches: git am rejects context that moved since the pull request's base.
+# patch, not git am: git am rejects context that moved since the pull request's base.
+# --fuzz=0: stdenv's default fuzz of 2 can land a hunk where its context no longer matches.
 for file in "${patches[@]}"; do
-  patch --strip=1 --no-backup-if-mismatch <"$file"
+  patch --strip=1 --fuzz=0 --no-backup-if-mismatch <"$file"
   git add --all
   git commit --quiet --message "$(basename "$file")"
 done
