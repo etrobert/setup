@@ -9,34 +9,52 @@ _: {
     {
       packages.khal-wrapped =
         let
-          configFile = pkgs.writeText "khal.conf" ''
-            [calendars]
-            [[calendars]]
-            path = ~/.local/share/calendars/*
-            type = discover
+          configFile =
+            withDescriptions:
+            pkgs.writeText "khal.conf" ''
+              [calendars]
+              [[calendars]]
+              path = ~/.local/share/calendars/*
+              type = discover
 
-            [default]
-            default_calendar = Personal
-            highlight_event_days = True
-            timedelta = 7d
+              [default]
+              default_calendar = Personal
+              highlight_event_days = True
+              timedelta = 7d
 
-            [locale]
-            timeformat = %H:%M
-            dateformat = %d/%m
-            longdateformat = %d/%m/%y
-            datetimeformat = %d/%m %H:%M
-            longdatetimeformat = %d/%m/%y %H:%M
+              [locale]
+              timeformat = %H:%M
+              dateformat = %d/%m
+              longdateformat = %d/%m/%y
+              datetimeformat = %d/%m %H:%M
+              longdatetimeformat = %d/%m/%y %H:%M
 
-            [view]
-            agenda_event_format = {calendar-color}{past}{cancelled}{start-end-time-style} {title}{repeat-symbol}{alarm-symbol}{description-separator}{description}{reset}
-          '';
+              [view]
+              agenda_event_format = {calendar-color}{past}{cancelled}{start-end-time-style} {title}{repeat-symbol}{alarm-symbol}${lib.optionalString withDescriptions "{description-separator}{description}"}{reset}
+            '';
         in
         self'.legacyPackages.wrapPackage {
           package = pkgs.khal.overrideAttrs (old: {
             # Adds a {past} placeholder that dims events which have ended.
             patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/pimutils/khal;
           });
-          flags = [ "--config ${configFile}" ];
+          # Consumes our own --desc flag, which khal does not know.
+          run = [
+            # bash
+            ''
+              config=${configFile false}
+              args=()
+              for arg in "$@"; do
+                if [[ $arg == --desc ]]; then
+                  config=${configFile true}
+                else
+                  args+=("$arg")
+                fi
+              done
+              set -- "''${args[@]}"
+            ''
+          ];
+          flags = [ ''--config "$config"'' ];
         };
     };
 }
