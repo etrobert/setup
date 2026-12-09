@@ -6,7 +6,7 @@ _: {
         name = "restart-tower";
         runtimeInputs = [ pkgs.curl ];
         inheritPath = false;
-        # Under 30 s off, the board misses the power loss and stays off
+        # Tested: 10 s off, the board missed the power loss and stayed off; 60 s off, it booted
         text = ''
           curl --silent --show-error --fail --max-time 10 \
             'http://192.168.0.20/rpc/Switch.Set?id=0&on=false&toggle_after=60'
