@@ -1,35 +1,4 @@
-{ self, ... }:
-{
-  perSystem =
-    { pkgs, lib, ... }:
-    {
-      packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-        wluma =
-          assert lib.assertMsg (lib.versionOlder pkgs.wluma.version "5.0.4")
-            "nixpkgs has wluma ${pkgs.wluma.version}: drop this override";
-          pkgs.wluma.overrideAttrs (
-            old:
-            let
-              version = "5.0.4";
-              src = pkgs.fetchFromGitHub {
-                owner = "max-baz";
-                repo = "wluma";
-                tag = version;
-                hash = "sha256-74DUlFkLK4RncESgKTmUfLH6aZPnDPzrISpJ8OKc0sg=";
-              };
-            in
-            {
-              inherit version src;
-              cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
-                inherit src;
-                hash = "sha256-SQwtziGI8/RLynrj6dqTsqqmBlYFU/wfnBfrkyiYK0k=";
-              };
-              buildInputs = old.buildInputs ++ [ pkgs.pipewire ];
-            }
-          );
-      };
-    };
-
+_: {
   flake.nixosModules.wluma =
     {
       config,
@@ -64,7 +33,7 @@
           after = [ "graphical-session.target" ];
           environment.XDG_CONFIG_HOME = "${configHome}";
           serviceConfig = {
-            ExecStart = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.wluma;
+            ExecStart = lib.getExe pkgs.wluma;
             Restart = "always";
           };
         };
