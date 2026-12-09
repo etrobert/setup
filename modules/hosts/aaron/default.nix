@@ -38,6 +38,7 @@ in
       self.darwinModules.git
       self.darwinModules.mosh
       self.darwinModules.ssh
+      self.darwinModules.tailscale
       self.darwinModules.tmux
       self.darwinModules.unfree
       self.darwinModules.nix-index

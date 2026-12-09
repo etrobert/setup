@@ -57,13 +57,6 @@ _: {
             # VM that the docker client talks to.
             colima
             docker-client
-            (writeShellApplication {
-              # This is necessary because the darwin tailscale module does not include authkey option
-              name = "tailscale-up";
-              inheritPath = false;
-              runtimeInputs = [ tailscale ];
-              text = "tailscale up --auth-key file:/run/agenix/tailscale-authkey";
-            })
           ])
           ++ (with self.packages.${system}; [
             flush-dns
@@ -214,8 +207,6 @@ _: {
           alt + shift - l : skhd -k "shift-right"
         '';
       };
-
-      services.tailscale.enable = true;
 
       # Enable Touch ID for sudo
       security.pam.services.sudo_local.touchIdAuth = true;

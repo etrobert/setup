@@ -12,17 +12,6 @@
       inherit (pkgs.stdenv.hostPlatform) system;
       inherit (self.packages.${system}) zsh-wrapped;
       harmoniaPort = self.nixosConfigurations.tower.config.ports.harmonia;
-
-      tailscaleFlags = [
-        # Let the local user drive tailscale without sudo (e.g. `tailscale file get`).
-        "--operator=soft"
-
-        # `on` jumps to ts-input ahead of nixos-fw and accepts everything on
-        # tailscale0, so the interfaces.tailscale0 allow-lists never applied.
-        # Taildrop is unaffected: tailscaled serves the peer API in its own
-        # netstack before packets reach the tun device.
-        "--netfilter-mode=nodivert"
-      ];
     in
     {
       imports = with self.nixosModules; [
@@ -35,6 +24,7 @@
         ntfy-failure-alerts
         ports
         ssh
+        tailscale
         tmux
       ];
 
@@ -112,16 +102,6 @@
         # this via locale1 (its xkb block is empty). terminate:ctrl_alt_bksp is
         # the NixOS default, kept here since setting this replaces it.
         xserver.xkb.options = "terminate:ctrl_alt_bksp,compose:ralt";
-
-        tailscale = {
-          enable = true;
-          authKeyFile = config.age.secrets.tailscale-authkey.path;
-          extraSetFlags = tailscaleFlags;
-
-          # `tailscale up` resets every non-default pref it does not mention, so
-          # re-auth aborts unless the flags set above are repeated here.
-          extraUpFlags = tailscaleFlags;
-        };
 
         # Pinned rather than left to stateVersion; a major bump needs a manual pg_upgrade on hosts with data.
         postgresql.package = pkgs.postgresql_18;

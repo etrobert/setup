@@ -67,8 +67,6 @@ _: {
         # Absolute, so wrappers that clear PATH still find it.
         environment.variables.EDITOR = "/run/current-system/sw/bin/nvim";
 
-        age.secrets.tailscale-authkey.file = ../../secrets/tailscale-authkey.age;
-
         programs.zsh = {
           enable = true;
           # Disable system compinit; we call compinit -u in .zshrc to skip
