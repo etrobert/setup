@@ -21,7 +21,7 @@
             util-linux
           ];
           inheritPath = false;
-          text = builtins.readFile ./brightness-step;
+          text = builtins.readFile ./brightness-step.sh;
         };
       };
     };
