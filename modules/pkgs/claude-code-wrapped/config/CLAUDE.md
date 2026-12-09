@@ -75,6 +75,8 @@ event at a set time for it, not an ntfy notification or an all-day event.
 
 ## Research Approach
 
+Answer only with checked facts; never "I haven't verified".
+
 When investigating how something works, consult both official documentation and
 source/implementation.
 
