@@ -43,7 +43,7 @@ _: {
             # bash
             ''
               config=${configFile false}
-              if [[ ''${1-} == --descriptions ]]; then
+              if [[ ''${1-} == --descriptions || ''${1-} == -d ]]; then
                 config=${configFile true}
                 shift
               fi
