@@ -43,10 +43,15 @@ _: {
             # bash
             ''
               config=${configFile false}
-              if [[ ''${1-} == --descriptions || ''${1-} == -d ]]; then
-                config=${configFile true}
-                shift
-              fi
+              args=()
+              for arg in "$@"; do
+                if [[ $arg == --descriptions ]]; then
+                  config=${configFile true}
+                else
+                  args+=("$arg")
+                fi
+              done
+              set -- "''${args[@]}"
             ''
           ];
           flags = [ ''--config "$config"'' ];
