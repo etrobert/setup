@@ -48,6 +48,9 @@ profiles.
 exposing `flake.nixosModules.<name>`. Imported by a host directly, or by a
 profile that bundles it.
 
+A capability configured through more than one attribute is a feature, even at a
+few lines.
+
 A feature imports another feature only when it does not work without it.
 Bundling things that merely go together belongs in `profiles/`.
 
