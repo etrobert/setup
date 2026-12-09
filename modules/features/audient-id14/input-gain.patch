@@ -1,0 +1,38 @@
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -1257,6 +1257,26 @@
+ }
+ 
+ /*
++ * Some devices stall the range query of a control that otherwise works.
++ * Returns true after filling in a known range for such a control.
++ */
++static bool get_fixed_range_quirk(struct usb_mixer_elem_info *cval)
++{
++	switch (cval->head.mixer->chip->usb_id) {
++	case USB_ID(0x2708, 0x0008): /* Audient iD14 MkII */
++		/* Digital input boost, documented as up to +10 dB */
++		if (cval->head.id == 11 && cval->control == UAC2_FU_INPUT_GAIN) {
++			cval->min = 0;
++			cval->max = 10 * 256;
++			cval->res = 256;
++			return true;
++		}
++		break;
++	}
++	return false;
++}
++
++/*
+  * retrieve the minimum and maximum values for the specified control
+  */
+ static int get_min_max_with_quirks(struct usb_mixer_elem_info *cval,
+@@ -1282,6 +1302,8 @@
+ 					break;
+ 				}
+ 		}
++		if (get_fixed_range_quirk(cval))
++			goto no_res_check;
+ 		if (get_ctl_value(cval, UAC_GET_MAX, (cval->control << 8) | minchn, &cval->max) < 0 ||
+ 		    get_ctl_value(cval, UAC_GET_MIN, (cval->control << 8) | minchn, &cval->min) < 0) {
+ 			usb_audio_err(cval->head.mixer->chip,

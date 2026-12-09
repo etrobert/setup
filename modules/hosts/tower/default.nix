@@ -38,6 +38,7 @@ in
       self.nixosModules.tower-storage
       self.nixosModules.samba
       self.nixosModules.immich
+      self.nixosModules.audient-id14
       self.nixosModules.llama-cpp
       self.nixosModules.whisper-server
       self.nixosModules.tailnet-services
