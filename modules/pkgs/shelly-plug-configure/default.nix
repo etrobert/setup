@@ -4,6 +4,9 @@ _: {
     {
       packages.shelly-plug-configure =
         self'.legacyPackages.writers.writeNuBin "shelly-plug-configure" { }
-          (builtins.readFile ./shelly-plug-configure.nu);
+          ''
+            const settings_path = "${./settings.jsonc}"
+            ${builtins.readFile ./shelly-plug-configure.nu}
+          '';
     };
 }
