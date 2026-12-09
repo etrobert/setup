@@ -75,7 +75,7 @@ in
       systemd.user.tmpfiles.rules = [ "d %h/.ssh 0700 - - -" ];
     };
 
-  flake.darwinModules.ssh = {
+  flake.darwinModules.ssh = _: {
     imports = [ commonModule ];
 
     # Keys only.
