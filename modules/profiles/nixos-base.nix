@@ -144,7 +144,16 @@
           KbdInteractiveAuthentication = false;
         };
       };
-      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
+      networking.firewall.interfaces.tailscale0 = {
+        allowedTCPPorts = [ 22 ];
+        # mosh-server's default range.
+        allowedUDPPortRanges = [
+          {
+            from = 60000;
+            to = 61000;
+          }
+        ];
+      };
 
       environment = {
         shells = [ zsh-wrapped ];
