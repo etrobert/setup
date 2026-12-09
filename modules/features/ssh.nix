@@ -21,6 +21,8 @@ let
           AddKeysToAgent yes
           # NixOS clients don't send it by default, so macOS sshd falls back to the C locale
           SendEnv LANG LC_*
+          # mosh's fixed TERM=xterm-256color hides truecolor; tmux reads this instead.
+          SendEnv COLORTERM
       '';
 
       programs.ssh.knownHosts = lib.mkMerge [
@@ -64,6 +66,8 @@ in
         settings = {
           PasswordAuthentication = false;
           KbdInteractiveAuthentication = false;
+
+          AcceptEnv = [ "COLORTERM" ];
         };
       };
       networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
@@ -82,6 +86,8 @@ in
     services.openssh.extraConfig = ''
       PasswordAuthentication no
       KbdInteractiveAuthentication no
+
+      AcceptEnv COLORTERM
     '';
   };
 }
