@@ -11,6 +11,14 @@ _: {
         # A bump on the button must not cut power
         PLUGS_UI.config.controls."switch:0".in_mode = "detached";
         Matter.config.enable = false;
+        # Below the router's DHCP pool (.50–.250), so the restart command can rely on it
+        WiFi.config.sta = {
+          ipv4mode = "static";
+          ip = "192.168.0.20";
+          netmask = "255.255.255.0";
+          gw = "192.168.0.1";
+          nameserver = "192.168.0.1";
+        };
       };
     in
     {
