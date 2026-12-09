@@ -32,6 +32,8 @@ _: {
           CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1";
           # The Bash tool otherwise runs the login shell, zsh, which breaks the bash Claude writes.
           CLAUDE_CODE_SHELL = "${pkgs.bash}/bin/bash";
+          # A pipeline's failure must not hide behind its last command, e.g. `gh pr checks --watch | tail`.
+          BASH_ENV = "${pkgs.writeText "bash-env" "set -o pipefail"}";
         };
         inheritPath = true;
         # Read-only store path: Claude Code loads a --plugin-dir plugin without
