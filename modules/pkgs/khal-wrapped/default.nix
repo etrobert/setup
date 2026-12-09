@@ -35,10 +35,6 @@ _: {
           package = pkgs.khal.overrideAttrs (old: {
             # Adds a {past} placeholder that dims events which have ended.
             patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/pimutils/khal;
-            # wrapPackage needs meta.mainProgram; NixOS/nixpkgs#595616 adds it upstream.
-            meta =
-              lib.throwIf (old.meta ? mainProgram) "nixpkgs' khal now sets meta.mainProgram: drop this override"
-                (old.meta // { mainProgram = "khal"; });
           });
           flags = [ "--config ${configFile}" ];
         };
