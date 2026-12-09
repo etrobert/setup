@@ -15,6 +15,7 @@ in
       self.nixosModules.tank-mount
       self.nixosModules.nix-index
       self.nixosModules.ankama-launcher
+      self.nixosModules.node-exporter
       agenix.nixosModules.default
       self.nixosModules.nixos-workstation
       self.nixosModules.workstation
