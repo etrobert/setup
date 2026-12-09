@@ -34,6 +34,7 @@
         mosh
         ntfy-failure-alerts
         ports
+        ssh
         tmux
       ];
 
@@ -126,40 +127,12 @@
         postgresql.package = pkgs.postgresql_18;
       };
 
-      services.openssh = {
-        # openFirewall defaults true, which opens 22 on every interface.
-        openFirewall = false;
-
-        # Only the key ssh_known_hosts pins; the default adds RSA and ML-DSA keys.
-        hostKeys = [
-          {
-            path = "/etc/ssh/ssh_host_ed25519_key";
-            type = "ed25519";
-          }
-        ];
-
-        # Keys only. Both default to true; the second is PAM's password prompt
-        # through keyboard-interactive.
-        settings = {
-          PasswordAuthentication = false;
-          KbdInteractiveAuthentication = false;
-        };
-      };
-      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
-
-      environment = {
-        shells = [ zsh-wrapped ];
-        # For SSH sessions from Ghostty, which set TERM=xterm-ghostty.
-        systemPackages = [ pkgs.ghostty.terminfo ];
-      };
+      environment.shells = [ zsh-wrapped ];
 
       security.sudo.wheelNeedsPassword = false;
 
       # Otherwise a failed mount enters emergency mode, which stops sshd and the network.
       systemd.enableEmergencyMode = false;
-
-      # ssh binds its ControlPath sockets here but won't create the directory.
-      systemd.user.tmpfiles.rules = [ "d %h/.ssh 0700 - - -" ];
 
       # npm never prunes its cache; a big install fills a RAM-backed home.
       environment.sessionVariables.npm_config_cache = "$HOME/.cache/npm";
