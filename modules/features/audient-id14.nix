@@ -19,7 +19,7 @@ _: {
         unpackPhase = "tar --extract --file $src --strip-components 1 --wildcards '*/sound/usb'";
 
         # Not yet upstream: the iD14 MkII stalls the range query of its working input gain control.
-        patches = [ ./input-gain.patch ];
+        patches = [ ../../patches/torvalds/linux/audient-id14-input-gain.patch ];
 
         makeFlags = kernel.commonMakeFlags ++ [
           "-C"
