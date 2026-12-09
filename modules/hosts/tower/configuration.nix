@@ -38,6 +38,14 @@
 
         # Runtime resume can wedge the RX 9070 XT's SMU and hang the machine.
         kernelParams = [ "amdgpu.runpm=0" ];
+
+        # Not yet upstream: the iD14 MkII stalls the range query of its working input gain control.
+        kernelPatches = [
+          {
+            name = "audient-id14-input-gain";
+            patch = ../../../patches/torvalds/linux/audient-id14-input-gain.patch;
+          }
+        ];
       };
 
       networking.hostName = "tower";
