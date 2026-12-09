@@ -30,6 +30,26 @@
         prometheus = {
           enable = true;
 
+          # Turns the Shelly plug's JSON status into metrics.
+          exporters.json = {
+            enable = true;
+            listenAddress = "127.0.0.1";
+            configFile = pkgs.writers.writeJSON "json-exporter.json" {
+              modules.default.metrics = [
+                {
+                  name = "shelly_power_watts";
+                  path = "{.apower}";
+                  valuetype = "gauge";
+                }
+                {
+                  name = "shelly_energy_watt_hours_total";
+                  path = "{.aenergy.total}";
+                  valuetype = "counter";
+                }
+              ];
+            };
+          };
+
           # Drive wear and disk-usage trends are the point of collecting this,
           # and both move over years. ~2 GB/year at the current 2.4k series.
           retentionTime = "5y";
@@ -52,6 +72,17 @@
               job_name = "smartctl";
               static_configs = [
                 { targets = [ "tower:${toString (exporters "tower").smartctl.port}" ]; }
+              ];
+            }
+            {
+              job_name = "shelly";
+              metrics_path = "/probe";
+              params.target = [ "http://192.168.0.20/rpc/Switch.GetStatus?id=0" ];
+              static_configs = [
+                {
+                  targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.json.port}" ];
+                  labels.plug = "tower";
+                }
               ];
             }
 
