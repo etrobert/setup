@@ -4,7 +4,7 @@ def rpc [host: string, method: string, params: record] {
 }
 
 def main [host: string] {
-    let settings = open --raw $settings_path | from json
+    let settings = open $settings_path
     for component in ($settings | columns) {
         let params = $settings | get $component
         rpc $host $"($component).SetConfig" $params
