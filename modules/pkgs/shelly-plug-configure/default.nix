@@ -1,15 +1,9 @@
 _: {
   perSystem =
-    { pkgs, ... }:
+    { self', ... }:
     {
-      packages.shelly-plug-configure = pkgs.writeShellApplication {
-        name = "shelly-plug-configure";
-        runtimeInputs = [
-          pkgs.curl
-          pkgs.jq
-        ];
-        inheritPath = false;
-        text = builtins.readFile ./shelly-plug-configure.sh;
-      };
+      packages.shelly-plug-configure =
+        self'.legacyPackages.writers.writeNuBin "shelly-plug-configure" { }
+          (builtins.readFile ./shelly-plug-configure.nu);
     };
 }
