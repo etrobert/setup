@@ -90,6 +90,13 @@ _: {
       # brightness backend needs to reach external monitors over DDC/CI.
       hardware.i2c.enable = true;
 
+      # wluma's ddc-i2c probes every bus it can open; the GPU's SMU buses reject its EDID read with a kernel error.
+      services.udev.packages = [
+        (pkgs.writeTextDir "etc/udev/rules.d/71-amdgpu-smu-i2c.rules" ''
+          SUBSYSTEM=="i2c-dev", ATTR{name}=="AMDGPU SMU*", TAG-="uaccess"
+        '')
+      ];
+
       security.rtkit.enable = true;
 
       systemd.user.tmpfiles.rules = [ "d %h/.local/share/contacts 0700 - - -" ];
