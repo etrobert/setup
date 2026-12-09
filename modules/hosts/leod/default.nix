@@ -15,7 +15,7 @@ in
       self.nixosModules.tank-mount
       self.nixosModules.nix-index
       self.nixosModules.ankama-launcher
-      self.nixosModules.node-exporter
+      self.nixosModules.backlight-metrics
       agenix.nixosModules.default
       self.nixosModules.nixos-workstation
       self.nixosModules.workstation
