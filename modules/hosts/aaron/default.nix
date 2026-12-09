@@ -36,6 +36,7 @@ in
       self.darwinModules.workstation
       self.darwinModules.base
       self.darwinModules.git
+      self.darwinModules.mosh
       self.darwinModules.tmux
       self.darwinModules.unfree
       self.darwinModules.nix-index

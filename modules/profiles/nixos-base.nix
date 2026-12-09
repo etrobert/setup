@@ -31,6 +31,7 @@
         auto-upgrade
         git
         gpu
+        mosh
         ntfy-failure-alerts
         ports
         tmux
@@ -144,16 +145,7 @@
           KbdInteractiveAuthentication = false;
         };
       };
-      networking.firewall.interfaces.tailscale0 = {
-        allowedTCPPorts = [ 22 ];
-        # mosh-server's default range.
-        allowedUDPPortRanges = [
-          {
-            from = 60000;
-            to = 61000;
-          }
-        ];
-      };
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
 
       environment = {
         shells = [ zsh-wrapped ];

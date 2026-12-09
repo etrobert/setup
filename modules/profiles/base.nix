@@ -51,7 +51,6 @@ _: {
             htop
             jq
             magic-wormhole
-            mosh
             ripgrep
             wget
             zoxide
