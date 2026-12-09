@@ -69,61 +69,22 @@ _: {
 
         age.secrets.tailscale-authkey.file = ../../secrets/tailscale-authkey.age;
 
-        programs = {
-          ssh.extraConfig = ''
-            # Only where we git push from an SSH session: a forwarded agent
-            # lets root on that host sign as us for as long as we're connected.
-            Host tower leod
-              ForwardAgent yes
+        programs.zsh = {
+          enable = true;
+          # Disable system compinit; we call compinit -u in .zshrc to skip
+          # insecure directory warnings caused by Nix store paths.
+          enableGlobalCompInit = false;
 
-            # Only interactive use gains from shared connections; a service's would outlive its job.
-            Match localuser soft
-              ControlMaster auto
-              ControlPersist 3600
-              ControlPath ~/.ssh/ctrl-%r@%h:%p
+          # Keep in sync with modules/pkgs/zsh-wrapped/zshrc: a shell that
+          # never reaches $ZDOTDIR/.zshrc would otherwise trim ~/.zsh_history
+          # to the 2000 default.
+          histSize = 999999999;
 
-            Host *
-              ServerAliveInterval 10
-              ServerAliveCountMax 3
-              AddKeysToAgent yes
-              # NixOS clients don't send it by default, so macOS sshd falls back to the C locale
-              SendEnv LANG LC_*
-          '';
-
-          ssh.knownHosts = lib.mkMerge [
-            (lib.mapAttrs (name: publicKey: {
-              inherit publicKey;
-              hostNames = [ name ];
-            }) (import ../../secrets/host-keys.nix))
-            {
-              # Reached by address, not by tailnet name.
-              daddy.hostNames = [ "51.91.29.38" ];
-              "github.com".publicKey =
-                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
-            }
-          ];
-
-          zsh = {
-            enable = true;
-            # Disable system compinit; we call compinit -u in .zshrc to skip
-            # insecure directory warnings caused by Nix store paths.
-            enableGlobalCompInit = false;
-
-            # Keep in sync with modules/pkgs/zsh-wrapped/zshrc: a shell that
-            # never reaches $ZDOTDIR/.zshrc would otherwise trim ~/.zsh_history
-            # to the 2000 default.
-            histSize = 999999999;
-
-            # Same hazard, worse outcome: /etc/zshrc sets SHARE_HISTORY, so any
-            # such shell rewrites ~/.zsh_history on exit — without
-            # EXTENDED_HISTORY that rewrite drops every timestamp.
-            interactiveShellInit = "setopt EXTENDED_HISTORY";
-          };
+          # Same hazard, worse outcome: /etc/zshrc sets SHARE_HISTORY, so any
+          # such shell rewrites ~/.zsh_history on exit — without
+          # EXTENDED_HISTORY that rewrite drops every timestamp.
+          interactiveShellInit = "setopt EXTENDED_HISTORY";
         };
-
-        services.openssh.enable = true;
-
-        users.users.soft.openssh.authorizedKeys.keys = self.lib.sshKeys.soft;
 
         # postActivation, not a custom name: nix-darwin only runs activation
         # scripts from a fixed list. Short flags for BSD ln.

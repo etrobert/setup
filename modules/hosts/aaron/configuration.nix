@@ -215,15 +215,7 @@ _: {
         '';
       };
 
-      services = {
-        tailscale.enable = true;
-
-        # Keys only, as nixos-base sets for the NixOS hosts.
-        openssh.extraConfig = ''
-          PasswordAuthentication no
-          KbdInteractiveAuthentication no
-        '';
-      };
+      services.tailscale.enable = true;
 
       # Enable Touch ID for sudo
       security.pam.services.sudo_local.touchIdAuth = true;

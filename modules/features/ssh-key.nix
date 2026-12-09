@@ -8,6 +8,9 @@ _: {
       };
 
       # Not linked into ~/.ssh: agenix would create the directory as root.
-      programs.ssh.extraConfig = "IdentityFile ${config.age.secrets.ssh-key.path}";
+      programs.ssh.extraConfig = ''
+        Host *
+          IdentityFile ${config.age.secrets.ssh-key.path}
+      '';
     };
 }
