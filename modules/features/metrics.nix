@@ -43,6 +43,7 @@
                   targets = map (host: "${host}:${toString (exporters host).node.port}") [
                     "tower"
                     "pi"
+                    "leod"
                   ];
                 }
               ];
