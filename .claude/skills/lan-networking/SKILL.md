@@ -19,10 +19,13 @@ Router rules (Internet → IPv6 Host Exposure, by MAC) only apply after toggling
 the router firewall off and on. The AAAA records at Namecheap are manual (its
 dynamic DNS can't update them), so they go stale if the IPv6 prefix changes.
 
-**Static LAN address:** `tower` (motherboard NIC, MAC `34:5a:60:e1:da:11`,
-static via NetworkManager in `modules/hosts/tower/configuration.nix`).
-
 **DHCP pool:** `.50`–`.250`; static addresses go below it.
+
+**Static LAN addresses:**
+
+- `.10` tower (motherboard NIC, MAC `34:5a:60:e1:da:11`, static via
+  NetworkManager in `modules/hosts/tower/configuration.nix`)
+- `.20` tower's Shelly plug (static via `shelly-plug-configure`)
 
 **Testing the public/external path:** run requests from daddy
 (`ssh 51.91.29.38`), which reaches tower from outside over IPv4 and IPv6.
