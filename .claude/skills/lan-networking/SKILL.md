@@ -1,11 +1,10 @@
 ---
 name: lan-networking
 description:
-  Home LAN, router and public reachability of the sites hosted on tower. Use
-  whenever a site on tower is unreachable from the LAN or from outside, or the
-  task involves NAT hairpin, port forwarding, IPv6 or AAAA records, the Vodafone
-  Station router's configuration or API, testing the external path, or giving a
-  device a static LAN address.
+  Home LAN and its Vodafone Station router: addresses, DHCP, port forwarding,
+  IPv6, and reachability of the sites on tower from the LAN or outside. Use for
+  any task touching a device's LAN address, the router, or why a site on tower
+  is or isn't reachable.
 ---
 
 # LAN Networking
