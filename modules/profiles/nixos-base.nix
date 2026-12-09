@@ -31,6 +31,7 @@
         auto-upgrade
         git
         gpu
+        mosh
         ntfy-failure-alerts
         ports
         tmux
