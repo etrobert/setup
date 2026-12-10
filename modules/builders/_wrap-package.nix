@@ -109,8 +109,6 @@ let
 
     ++ map (f: [ "--add-flags" f ]) flags
 
-    ++ map (r: [ "--run" r ]) run
-
     ++ (
       let
         path = lib.makeBinPath runtimeInputs;
@@ -127,6 +125,9 @@ let
         # security regression — so omit the arguments entirely instead.
         lib.optional (runtimeInputs != [ ]) [ "--prefix" "PATH" ":" path ]
     )
+
+    # After PATH, so the snippets find runtimeInputs.
+    ++ map (r: [ "--run" r ]) run
   );
 
   /*nixfmt:enable*/
