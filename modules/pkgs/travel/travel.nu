@@ -73,7 +73,7 @@ def main [search: string, --from: string, --early: int = 15] {
         open ($dir | path join home | path expand) | str trim
     }
     let plan = transitous "/api/v5/plan" {
-        fromPlace: (geocode $origin)
+        fromPlace: (if $origin == "here" { here } else { geocode $origin })
         toPlace: (geocode $event.location)
         time: (
             $event.start - ($early * 1min)
