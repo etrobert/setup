@@ -2,7 +2,7 @@ _: {
   perSystem =
     { pkgs, self', ... }:
     {
-      packages.claude-new = self'.legacyPackages.writers.writeNuBin "claude-new" {
+      packages.claude-new = pkgs.writers.writeNuBin "claude-new" {
         runtimeInputs = with self'.packages; [
           git-wrapped
           git-worktree-add

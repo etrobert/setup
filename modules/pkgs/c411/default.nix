@@ -1,13 +1,10 @@
 _: {
   perSystem =
+    { pkgs, ... }:
     {
-      pkgs,
-      self',
-      ...
-    }:
-    {
-      packages.c411 = self'.legacyPackages.writers.writeNuBin "c411" {
+      packages.c411 = pkgs.writers.writeNuBin "c411" {
         runtimeInputs = [ pkgs.transmission_4 ];
+        inheritPath = false;
       } (builtins.readFile ./c411.nu);
     };
 }
