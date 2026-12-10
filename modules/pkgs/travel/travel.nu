@@ -103,7 +103,7 @@ def main [search: string, --from: string, --early: int = 15] {
         []
     }
     (
-        khal new --calendar $event.calendar
+        khal new --calendar $event.calendar --alarms 15m
             ($choice.leave | format date "%d/%m/%y %H:%M")
             ($choice.arrive | format date "%d/%m/%y %H:%M")
             $"($choice.mode) to ($event.title)" ...$description
