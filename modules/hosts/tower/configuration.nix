@@ -52,8 +52,6 @@
 
       time.timeZone = "Europe/Berlin";
 
-      services.claude-warmup.enable = true;
-
       wrappers.noctalia.idleLock = false;
 
       networking.networkmanager = {

@@ -21,16 +21,11 @@
 # against the weekly cap.
 #
 # CAVEAT: this only *helps* while the weekly cap is slack. In a week where
-# weekly is the binding limit, the extra warmups are pure waste — disable then.
+# weekly is the binding limit, the extra warmups are pure waste — drop the import then.
 { self, ... }:
 {
   flake.nixosModules.claude-warmup =
-    {
-      config,
-      pkgs,
-      lib,
-      ...
-    }:
+    { pkgs, lib, ... }:
     let
       inherit (pkgs.stdenv.hostPlatform) system;
       claude = lib.getExe self.packages.${system}.claude-code-wrapped;
@@ -48,36 +43,32 @@
       onCalendar = "*-*-* 08,13,18:00:00";
     in
     {
-      options.services.claude-warmup.enable = lib.mkEnableOption "the Claude 5-hour session warmup timer";
-
-      config = lib.mkIf config.services.claude-warmup.enable {
-        systemd.services.claude-warmup = {
-          description = "Anchor a fresh Claude 5-hour usage session";
-          # git is referenced by the wrapped claude for repo context; a neutral
-          # working dir keeps it from scanning a large checkout.
-          path = [ pkgs.git ];
-          serviceConfig = {
-            Type = "oneshot";
-            User = user;
-            WorkingDirectory = "/home/${user}";
-            ExecStart = "${claude} --print --model ${model} hi";
-            # Network may be flaky / token refresh may blip; one retry is enough.
-            Restart = "on-failure";
-            RestartSec = 30;
-            # direct: the ntfy OnFailure= alert fires only once the retries run out.
-            RestartMode = "direct";
-          };
+      systemd.services.claude-warmup = {
+        description = "Anchor a fresh Claude 5-hour usage session";
+        # git is referenced by the wrapped claude for repo context; a neutral
+        # working dir keeps it from scanning a large checkout.
+        path = [ pkgs.git ];
+        serviceConfig = {
+          Type = "oneshot";
+          User = user;
+          WorkingDirectory = "/home/${user}";
+          ExecStart = "${claude} --print --model ${model} hi";
+          # Network may be flaky / token refresh may blip; one retry is enough.
+          Restart = "on-failure";
+          RestartSec = 30;
+          # direct: the ntfy OnFailure= alert fires only once the retries run out.
+          RestartMode = "direct";
         };
+      };
 
-        systemd.timers.claude-warmup = {
-          description = "Schedule the Claude 5-hour session warmup";
-          wantedBy = [ "timers.target" ];
-          timerConfig = {
-            OnCalendar = onCalendar;
-            # Catch up after downtime: fires once on boot if any slot was missed
-            # (systemd coalesces missed runs into a single catch-up trigger).
-            Persistent = true;
-          };
+      systemd.timers.claude-warmup = {
+        description = "Schedule the Claude 5-hour session warmup";
+        wantedBy = [ "timers.target" ];
+        timerConfig = {
+          OnCalendar = onCalendar;
+          # Catch up after downtime: fires once on boot if any slot was missed
+          # (systemd coalesces missed runs into a single catch-up trigger).
+          Persistent = true;
         };
       };
     };
