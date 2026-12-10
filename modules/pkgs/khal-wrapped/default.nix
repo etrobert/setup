@@ -55,6 +55,14 @@ _: {
             ''
           ];
           flags = [ ''--config "$config"'' ];
+          # ikhal is `khal interactive`; routing it through the khal wrapper gives it the same config.
+          postWrap = [
+            # bash
+            ''
+              rm $out/bin/ikhal
+              makeWrapper $out/bin/khal $out/bin/ikhal --add-flags interactive
+            ''
+          ];
         };
     };
 }
