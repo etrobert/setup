@@ -43,6 +43,7 @@ _: {
               ils
               jqp-wrapped
               btop-wrapped
+              yt-dlp-wrapped
             ];
 
             externalPackages = with pkgs; [
@@ -75,7 +76,6 @@ _: {
               telegram-desktop
               timg
               unzip
-              yt-dlp
             ];
           in
           customPackages ++ externalPackages;
