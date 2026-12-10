@@ -36,13 +36,33 @@
             '';
         in
         self'.legacyPackages.wrapPackage {
-          package = pkgs.khal.overrideAttrs (old: {
-            # A post-release, since setuptools-scm only accepts PEP 440 versions.
-            version = "${old.version}.post${inputs.khal.lastModifiedDate}";
-            src = inputs.khal;
-            # Adds a {past} placeholder that dims events which have ended.
-            patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/pimutils/khal;
-          });
+          package =
+            assert lib.assertMsg (lib.versionOlder pkgs.python3Packages.urwid.version "4.0.13")
+              "nixpkgs ships urwid ${pkgs.python3Packages.urwid.version}, which has faint text: drop khal's urwid override";
+            (pkgs.khal.override {
+              # Faint text, which ikhal's dimmed past events need, landed in urwid 4.0.13.
+              python3Packages =
+                (pkgs.python3.override {
+                  packageOverrides = _: super: {
+                    urwid = super.urwid.overridePythonAttrs {
+                      version = "4.1.1";
+                      src = pkgs.fetchFromGitHub {
+                        owner = "urwid";
+                        repo = "urwid";
+                        tag = "4.1.1";
+                        hash = "sha256-8j1jbgGDw/YAPWsJVRFH05RxOeWg5A8CIRUx5tGm0mI=";
+                      };
+                    };
+                  };
+                }).pkgs;
+            }).overrideAttrs
+              (old: {
+                # A post-release, since setuptools-scm only accepts PEP 440 versions.
+                version = "${old.version}.post${inputs.khal.lastModifiedDate}";
+                src = inputs.khal;
+                # Dims events which have ended, in khal list ({past}) and ikhal.
+                patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/pimutils/khal;
+              });
           # Consumes our own --desc flag, which khal does not know.
           run = [
             # bash
