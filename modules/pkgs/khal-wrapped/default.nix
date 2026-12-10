@@ -1,4 +1,5 @@
-_: {
+{ inputs, ... }:
+{
   perSystem =
     {
       lib,
@@ -36,6 +37,9 @@ _: {
         in
         self'.legacyPackages.wrapPackage {
           package = pkgs.khal.overrideAttrs (old: {
+            # A post-release, since setuptools-scm only accepts PEP 440 versions.
+            version = "${old.version}.post${inputs.khal.lastModifiedDate}";
+            src = inputs.khal;
             # Adds a {past} placeholder that dims events which have ended.
             patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/pimutils/khal;
           });

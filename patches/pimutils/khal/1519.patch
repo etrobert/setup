@@ -1,0 +1,131 @@
+From 9d3842d81405302f0eb9d3400a14e7fc9a2542ff Mon Sep 17 00:00:00 2001
+From: Etienne Robert <etiennerobert33@gmail.com>
+Date: Thu, 3 Dec 2026 16:27:40 +0100
+Subject: [PATCH] Keep all unmatched SGR codes on wrapped lines
+
+---
+ AUTHORS.txt         |  1 +
+ CHANGELOG.rst       |  2 ++
+ khal/utils.py       | 27 ++-------------------------
+ tests/utils_test.py | 26 ++++++++++++--------------
+ 4 files changed, 17 insertions(+), 39 deletions(-)
+
+diff --git a/AUTHORS.txt b/AUTHORS.txt
+index 62c937edd..565c9b9df 100644
+--- a/AUTHORS.txt
++++ b/AUTHORS.txt
+@@ -68,3 +68,4 @@ Ben Finney - ben+python [at] benfinney [dot] id [dot] au
+ Stefano Debenedetti - 44903077+demaledetti [at] users [dot] noreply [dot] github [dot] com
+ TheeCoderAhmed
+ lee3Q
++Etienne Robert
+diff --git a/CHANGELOG.rst b/CHANGELOG.rst
+index 12bb827f1..2a970e703 100644
+--- a/CHANGELOG.rst
++++ b/CHANGELOG.rst
+@@ -11,6 +11,8 @@ may want to subscribe to `GitHub's tag feed
+ ======
+ unreleased
+ * FIX search matches text across folded lines in iCalendar files
++* FIX wrapped lines of an event keep all of its styles, e.g. both
++  ``{calendar-color}`` and ``{bold}``, instead of only the last one
+ * FIX align weekday headings in ikhal for locales with single-letter weekday
+   abbreviations, such as Hungarian
+ * FIX place ``monthdisplay`` in the ``[view]`` section of the sample configuration
+diff --git a/khal/utils.py b/khal/utils.py
+index 46394d6b9..5b653d009 100644
+--- a/khal/utils.py
++++ b/khal/utils.py
+@@ -50,7 +50,6 @@ def generate_random_uid() -> str:
+ 
+ RESET = "\x1b[0m"
+ 
+-ansi_reset = re.compile(r"\x1b\[0m")
+ ansi_sgr = re.compile(
+     r"\x1b\["
+     "(?!0m)"  # negative lookahead, don't match 0m
+@@ -59,31 +58,9 @@ def generate_random_uid() -> str:
+ )
+ 
+ 
+-def find_last_reset(string: str) -> tuple[int, int, str]:
+-    last = None
+-    for m in re.finditer(ansi_reset, string):
+-        last = m
+-    if last is None:
+-        return -2, -1, ""
+-    return last.start(), last.end(), last.group(0)
+-
+-
+-def find_last_sgr(string: str) -> tuple[int, int, str]:
+-    last = None
+-    for m in re.finditer(ansi_sgr, string):
+-        last = m
+-    if last is None:
+-        return -2, -1, ""
+-    return last.start(), last.end(), last.group(0)
+-
+-
+ def find_unmatched_sgr(string: str) -> str | None:
+-    reset_pos, _, _ = find_last_reset(string)
+-    sgr_pos, _, sgr = find_last_sgr(string)
+-    if sgr_pos > reset_pos:
+-        return sgr
+-    else:
+-        return None
++    after_reset = string.rpartition(RESET)[2]
++    return "".join(m.group(0) for m in re.finditer(ansi_sgr, after_reset)) or None
+ 
+ 
+ def color_wrap(text: str, width: int = 70) -> list[str]:
+diff --git a/tests/utils_test.py b/tests/utils_test.py
+index 4989b2583..c28c54ba8 100644
+--- a/tests/utils_test.py
++++ b/tests/utils_test.py
+@@ -23,20 +23,6 @@ def test_relative_timedelta_str():
+ )
+ 
+ 
+-def test_last_reset():
+-    assert utils.find_last_reset(weekheader) == (31, 35, "\x1b[0m")
+-    assert utils.find_last_reset(today_line) == (13, 17, "\x1b[0m")
+-    assert utils.find_last_reset(calendarline) == (99, 103, "\x1b[0m")
+-    assert utils.find_last_reset("Hello World") == (-2, -1, "")
+-
+-
+-def test_last_sgr():
+-    assert utils.find_last_sgr(weekheader) == (0, 4, "\x1b[1m")
+-    assert utils.find_last_sgr(today_line) == (0, 4, "\x1b[1m")
+-    assert utils.find_last_sgr(calendarline) == (92, 97, "\x1b[32m")
+-    assert utils.find_last_sgr("Hello World") == (-2, -1, "")
+-
+-
+ def test_find_unmatched_sgr():
+     assert utils.find_unmatched_sgr(weekheader) is None
+     assert utils.find_unmatched_sgr(today_line) is None
+@@ -45,6 +31,8 @@ def test_find_unmatched_sgr():
+     assert utils.find_unmatched_sgr("\x1b[31mHello\x1b[0m \x1b[32mWorld") == "\x1b[32m"
+     assert utils.find_unmatched_sgr("foo\x1b[1;31mbar") == "\x1b[1;31m"
+     assert utils.find_unmatched_sgr("\x1b[0mfoo\x1b[1;31m") == "\x1b[1;31m"
++    assert utils.find_unmatched_sgr("\x1b[31m\x1b[1mfoo") == "\x1b[31m\x1b[1m"
++    assert utils.find_unmatched_sgr("\x1b[31mfoo\x1b[0m\x1b[1mbar") == "\x1b[1m"
+ 
+ 
+ def test_color_wrap():
+@@ -76,6 +64,16 @@ def test_color_wrap_256():
+     assert utils.color_wrap(text, 30) == expected
+ 
+ 
++def test_color_wrap_stacked_sgr():
++    text = "\x1b[38;2;17;255;0m\x1b[1mLorem ipsum dolor sit amet\x1b[0m"
++    expected = [
++        "\x1b[38;2;17;255;0m\x1b[1mLorem ipsum\x1b[0m",
++        "\x1b[38;2;17;255;0m\x1b[1mdolor sit amet\x1b[0m",
++    ]
++
++    assert utils.color_wrap(text, 35) == expected
++
++
+ def test_color_wrap_multiple_colors_and_tabs():
+     text = (
+         "\x1b[31m14:00-14:50    AST-1002-102 INTRO AST II/STAR GALAX (R) Classes",

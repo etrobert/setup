@@ -175,6 +175,22 @@
         "type": "github"
       }
     },
+    "khal": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795821554,
+        "narHash": "sha256-rcNdjVovRtSWblrvz56DVY1hSQ5KzWE+P1JRtWjRrkg=",
+        "owner": "pimutils",
+        "repo": "khal",
+        "rev": "5a7aaa1fbc1822ec491976cbf73dac5df34dda28",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pimutils",
+        "repo": "khal",
+        "type": "github"
+      }
+    },
     "neovim-nightly": {
       "inputs": {
         "flake-parts": [
@@ -462,6 +478,7 @@
         "dispatch": "dispatch",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
+        "khal": "khal",
         "neovim-nightly": "neovim-nightly",
         "nix-claude-code": "nix-claude-code",
         "nix-darwin": "nix-darwin",
