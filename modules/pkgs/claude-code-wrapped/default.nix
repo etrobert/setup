@@ -19,6 +19,7 @@ _: {
       };
       sessionHostScript = pkgs.callPackage ./_scripts/claude-session-host.nix { };
       trustWorktreeScript = pkgs.callPackage ./_scripts/claude-trust-worktree.nix { };
+      linkConfigScript = pkgs.callPackage ./_scripts/claude-link-config.nix { };
       urlSpaceScript = self'.legacyPackages.writers.writeNuBin "claude-url-space" {
         runtimeInputs = [ pkgs.coreutils ];
       } (builtins.readFile ./_scripts/claude-url-space.nu);
@@ -46,10 +47,9 @@ _: {
           "--plugin-dir ${./linear-mcp-plugin}"
         ];
         run = [
-          # Mutable path, not a store copy: Claude writes runtime state (sessions,
-          # credentials, project data) into CLAUDE_CONFIG_DIR, so it can't be read-only.
-          # An ambient value wins, so CI can point at its own checkout of this config.
-          ''export CLAUDE_CONFIG_DIR="''${CLAUDE_CONFIG_DIR:-$HOME/work/setup/main/modules/pkgs/claude-code-wrapped/config}"''
+          # Set rather than left to Claude's default, which keeps .claude.json in $HOME instead.
+          ''export CLAUDE_CONFIG_DIR="''${CLAUDE_CONFIG_DIR:-$HOME/.claude}"''
+          "${pkgs.lib.getExe linkConfigScript} ${./config}"
           (pkgs.lib.getExe trustWorktreeScript)
         ];
         runtimeInputs = [
