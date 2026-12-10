@@ -20,6 +20,8 @@ else
   read -r _ _ _ value max < <(ddcutil --sn "$serial" --skip-ddc-checks getvcp 10 --terse)
 fi
 
+wifi=$(nmcli --terse --fields NAME,TYPE connection show --active | sed --quiet 's/:802-11-wireless$//p')
+
 logger --journald <<EOF
 SYSLOG_IDENTIFIER=brightness
 MESSAGE=$name $model: $((value * 100 / max))%
@@ -28,4 +30,5 @@ MAX_BRIGHTNESS=$max
 OUTPUT=$name
 MODEL=$model
 SERIAL=$serial
+WIFI=$wifi
 EOF
