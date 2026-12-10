@@ -56,8 +56,9 @@ _: {
         owner = "soft";
       };
 
-      environment.systemPackages = [
-        self.packages.${pkgs.stdenv.hostPlatform.system}.himalaya-wrapped
+      environment.systemPackages = with self.packages.${pkgs.stdenv.hostPlatform.system}; [
+        himalaya-wrapped
+        mail-latest
       ];
     };
 }
