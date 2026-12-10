@@ -9,15 +9,27 @@ _: {
       writers.writeNuBin =
         name: args:
         pkgs.writers.writeNuBin name (
-          removeAttrs args [ "runtimeInputs" ]
+          removeAttrs args [
+            "runtimeInputs"
+            "inheritPath"
+          ]
           // {
             makeWrapperArgs =
-              lib.optionals (args ? runtimeInputs) [
-                "--prefix"
-                "PATH"
-                ":"
-                (lib.makeBinPath args.runtimeInputs)
-              ]
+              (
+                if args.inheritPath or true then
+                  lib.optionals (args ? runtimeInputs) [
+                    "--prefix"
+                    "PATH"
+                    ":"
+                    (lib.makeBinPath args.runtimeInputs)
+                  ]
+                else
+                  [
+                    "--set"
+                    "PATH"
+                    (lib.makeBinPath args.runtimeInputs or [ ])
+                  ]
+              )
               ++ args.makeWrapperArgs or [ ];
             check = pkgs.writeShellScript "nu-check" ''
               set -e
