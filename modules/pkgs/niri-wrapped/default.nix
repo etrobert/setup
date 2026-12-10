@@ -21,6 +21,7 @@
             prefix.XCURSOR_PATH = "${pkgs.bibata-cursors}/share/icons";
 
             runtimeInputs = [
+              self'.packages.brightness-step
               self'.packages.noctalia-wrapped
               self'.packages.ocr-region
               self'.packages.scale-floating-window
