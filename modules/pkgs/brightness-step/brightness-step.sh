@@ -23,7 +23,8 @@ fi
 logger --journald <<EOF
 SYSLOG_IDENTIFIER=brightness
 MESSAGE=$name $model: $((value * 100 / max))%
-BRIGHTNESS_PERCENT=$((value * 100 / max))
+BRIGHTNESS=$value
+MAX_BRIGHTNESS=$max
 OUTPUT=$name
 MODEL=$model
 SERIAL=$serial
