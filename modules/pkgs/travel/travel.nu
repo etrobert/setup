@@ -54,17 +54,6 @@ def to-option [route: record] {
     }
 }
 
-def ics-text [] {
-    str replace --all '\' '\\'
-    | str replace --all ';' '\;'
-    | str replace --all ',' '\,'
-    | str replace --all "\n" '\n'
-}
-
-def ics-time [] {
-    date to-timezone UTC | format date "%Y%m%dT%H%M%SZ"
-}
-
 def main [search: string, --from: string, --early: int = 15] {
     let events = upcoming-events $search
     if ($events | is-empty) {
@@ -106,25 +95,19 @@ def main [search: string, --from: string, --early: int = 15] {
     let choice = $options | get $n
     # A single leg only repeats the event's own times and ends.
     let description = if ($choice.legs | length) > 1 {
-        [$"DESCRIPTION:($choice.legs | str join "\n" | ics-text)"]
+        [
+            "::"
+            ($choice.legs | str join "\n")
+        ]
     } else {
         []
     }
-
-    [
-        "BEGIN:VCALENDAR"
-        "VERSION:2.0"
-        "PRODID:-//etrobert//travel//EN"
-        "BEGIN:VEVENT"
-        $"UID:(random uuid)"
-        $"DTSTAMP:(date now | ics-time)"
-        $"DTSTART:($choice.leave | ics-time)"
-        $"DTEND:($choice.arrive | ics-time)"
-        $"SUMMARY:($'($choice.mode) to ($event.title)' | ics-text)"
-        ...$description
-        "END:VEVENT"
-        "END:VCALENDAR"
-    ] | str join "\r\n" | khal import --batch --include-calendar $event.calendar
+    (
+        khal new --calendar $event.calendar
+            ($choice.leave | format date "%d/%m/%y %H:%M")
+            ($choice.arrive | format date "%d/%m/%y %H:%M")
+            $"($choice.mode) to ($event.title)" ...$description
+    )
 
     {
         logged_at: (date now)
