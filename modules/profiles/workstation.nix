@@ -58,6 +58,7 @@ _: {
               gnumake
               go
               hyperfine # Command-line benchmarking tool
+              jellyfin-desktop # Plays 4K HDR itself; Linux browsers make the server transcode it
               jnv # jq TUI with filter completion, which jqp lacks
               libnotify
               nodejs
