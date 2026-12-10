@@ -126,7 +126,7 @@ per host becomes a feature under `modules/features/`, alongside `darkman`:
   services or config like `darkman`. Everything else stays a plain
   `perSystem.packages.<name>` under `modules/pkgs/`; most do.
 - Host-facing knobs are options the feature declares:
-  `wrappers.git.genCommitMsg`, `wrappers.niri.liveConfig`. A knob read by more
+  `wrappers.git.genCommitMsg`, `wrappers.noctalia.idleLock`. A knob read by more
   than one feature becomes a declaration at the `modules/` root instead —
   `gpu.hasAv1Decode` serves firefox and zen.
 - A feature imported from a profile shared with darwin (`base.nix`) defines its
