@@ -15,12 +15,11 @@
           runtimeInputs = with pkgs; [
             coreutils
             ddcutil
-            gnused
             jq
-            networkmanager
             niri
             noctalia
             util-linux
+            wirelesstools
           ];
           inheritPath = false;
           text = builtins.readFile ./brightness-step.sh;

@@ -20,7 +20,8 @@ else
   read -r _ _ _ value max < <(ddcutil --sn "$serial" --skip-ddc-checks getvcp 10 --terse)
 fi
 
-wifi=$(nmcli --terse --fields NAME,TYPE connection show --active | sed --quiet 's/:802-11-wireless$//p')
+# iwgetid fails when no Wi-Fi is connected.
+wifi=$(iwgetid --raw || true)
 
 logger --journald <<EOF
 SYSLOG_IDENTIFIER=brightness
