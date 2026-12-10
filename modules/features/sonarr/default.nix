@@ -10,10 +10,10 @@
     let
       port = config.services.sonarr.settings.server.port;
 
-      sonarr-setup =
-        self.legacyPackages.${pkgs.stdenv.hostPlatform.system}.writers.writeNuBin "sonarr-setup"
-          { runtimeInputs = [ self.packages.${pkgs.stdenv.hostPlatform.system}.recyclarr-wrapped ]; }
-          (builtins.readFile ./setup.nu);
+      sonarr-setup = pkgs.writers.writeNuBin "sonarr-setup" {
+        runtimeInputs = [ self.packages.${pkgs.stdenv.hostPlatform.system}.recyclarr-wrapped ];
+        inheritPath = false;
+      } (builtins.readFile ./setup.nu);
     in
     {
       services = {

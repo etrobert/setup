@@ -10,10 +10,10 @@
     let
       port = config.services.radarr.settings.server.port;
 
-      radarr-setup =
-        self.legacyPackages.${pkgs.stdenv.hostPlatform.system}.writers.writeNuBin "radarr-setup"
-          { runtimeInputs = [ self.packages.${pkgs.stdenv.hostPlatform.system}.recyclarr-wrapped ]; }
-          (builtins.readFile ./setup.nu);
+      radarr-setup = pkgs.writers.writeNuBin "radarr-setup" {
+        runtimeInputs = [ self.packages.${pkgs.stdenv.hostPlatform.system}.recyclarr-wrapped ];
+        inheritPath = false;
+      } (builtins.readFile ./setup.nu);
     in
     {
       services = {

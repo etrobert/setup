@@ -1,6 +1,6 @@
 _: {
   perSystem =
-    { pkgs, self', ... }:
+    { pkgs, ... }:
     let
       settings = pkgs.writers.writeJSON "settings.json" {
         # Power returns after an outage, so the machine behind it can boot
@@ -23,7 +23,7 @@ _: {
     in
     {
       packages.shelly-plug-configure =
-        self'.legacyPackages.writers.writeNuBin "shelly-plug-configure" { }
+        pkgs.writers.writeNuBin "shelly-plug-configure" { inheritPath = false; }
           ''
             const settings_path = "${settings}"
             ${builtins.readFile ./shelly-plug-configure.nu}

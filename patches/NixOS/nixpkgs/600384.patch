@@ -1,0 +1,113 @@
+From 4eda95909e3db76a826dda9815b088b430e1d883 Mon Sep 17 00:00:00 2001
+From: Etienne Robert <etiennerobert33@gmail.com>
+Date: Thu, 10 Dec 2026 16:34:22 +0100
+Subject: [PATCH] writers.makeScriptWriter: add runtimeInputs and inheritPath
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ pkgs/build-support/writers/scripts.nix | 23 +++++++++++++++++++-
+ pkgs/build-support/writers/test.nix    | 30 ++++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 24673d2bd6ce42..6d5a724108362a 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -33,6 +33,10 @@ rec {
+       : the [interpreter](https://en.wikipedia.org/wiki/Shebang_(Unix)) to use for the script.
+     : `check` (String)
+       : A command to check the script. For example, this could be a linting check.
++    : `runtimeInputs` (Optional, [Derivation or String], Default: [])
++      : Inputs to add to the script's `$PATH` at runtime, as in [`lib.strings.makeBinPath`](#function-library-lib.strings.makeBinPath).
++    : `inheritPath` (Optional, Boolean, Default: true)
++      : Whether the script will inherit the `PATH` from its parent environment.
+     : `makeWrapperArgs` (Optional, [String], Default: [])
+       : Arguments forwarded to (`makeWrapper`)[#fun-makeWrapper].
+ 
+@@ -94,6 +98,8 @@ rec {
+     {
+       interpreter,
+       check ? "",
++      runtimeInputs ? [ ],
++      inheritPath ? true,
+       makeWrapperArgs ? [ ],
+     }:
+     nameOrPath: content:
+@@ -105,6 +111,21 @@ rec {
+       nameIsPath = types.path.check nameOrPath;
+       name = last (builtins.split "/" nameOrPath);
+       path = if nameIsPath then nameOrPath else "/bin/${name}";
++      pathWrapperArgs =
++        if inheritPath then
++          lib.optionals (runtimeInputs != [ ]) [
++            "--prefix"
++            "PATH"
++            ":"
++            (lib.makeBinPath runtimeInputs)
++          ]
++        else
++          [
++            "--set"
++            "PATH"
++            # An empty value would be lost when makeWrapperArgs is split into words.
++            (if runtimeInputs == [ ] then "${pkgs.emptyDirectory}" else lib.makeBinPath runtimeInputs)
++          ];
+       # The inner derivation which creates the executable under $out/bin (never at $out directly)
+       # This is required in order to support wrapping, as wrapped programs consist of
+       # at least two files: the executable and the wrapper.
+@@ -112,7 +133,7 @@ rec {
+         pkgs.runCommandLocal name
+           (
+             {
+-              inherit makeWrapperArgs;
++              makeWrapperArgs = pathWrapperArgs ++ makeWrapperArgs;
+               nativeBuildInputs = [ makeBinaryWrapper ];
+               meta.mainProgram = name;
+             }
+diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
+index 894be508c660f8..9d894bb778cd95 100644
+--- a/pkgs/build-support/writers/test.nix
++++ b/pkgs/build-support/writers/test.nix
+@@ -1,5 +1,6 @@
+ {
+   haskellPackages,
++  hello,
+   lib,
+   guile-lib,
+   akkuPackages,
+@@ -670,6 +671,35 @@ recurseIntoAttrs {
+         ''
+     );
+ 
++    runtime-inputs = expectSuccess (
++      writeBash "test-writers-wrapping-runtime-inputs" { runtimeInputs = [ hello ]; } ''
++        if command -v hello > /dev/null && command -v ls > /dev/null; then
++          echo "success"
++        fi
++      ''
++    );
++
++    no-inherit-path = expectSuccess (
++      writeBash "test-writers-wrapping-no-inherit-path"
++        {
++          runtimeInputs = [ hello ];
++          inheritPath = false;
++        }
++        ''
++          if command -v hello > /dev/null && ! command -v ls > /dev/null; then
++            echo "success"
++          fi
++        ''
++    );
++
++    no-inherit-path-no-runtime-inputs = expectSuccess (
++      writeBash "test-writers-wrapping-no-inherit-path-no-runtime-inputs" { inheritPath = false; } ''
++        if ! command -v ls > /dev/null; then
++          echo "success"
++        fi
++      ''
++    );
++
+     no-empty-wrapper =
+       let
+         bin = writeBashBin "bin" { makeWrapperArgs = [ ]; } "true";

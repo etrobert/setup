@@ -2,7 +2,7 @@
 # `legacyPackages.writers` a single raw value that only one module may define.
 # Declaring it as an attrset lets each writer under modules/builders/
 # contribute its own attribute. They sit under `writers` so that
-# `.#writers.writeNuBin` resolves the way `nixpkgs#writers.writeNuBin` does.
+# `.#writers.writeBunBin` resolves the way `nixpkgs#writers.writeNuBin` does.
 
 { flake-parts-lib, lib, ... }:
 {

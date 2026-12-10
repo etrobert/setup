@@ -19,8 +19,9 @@ _: {
       };
       sessionHostScript = pkgs.callPackage ./_scripts/claude-session-host.nix { };
       trustWorktreeScript = pkgs.callPackage ./_scripts/claude-trust-worktree.nix { };
-      urlSpaceScript = self'.legacyPackages.writers.writeNuBin "claude-url-space" {
+      urlSpaceScript = pkgs.writers.writeNuBin "claude-url-space" {
         runtimeInputs = [ pkgs.coreutils ];
+        inheritPath = false;
       } (builtins.readFile ./_scripts/claude-url-space.nu);
     in
     {

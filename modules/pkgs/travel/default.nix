@@ -7,11 +7,12 @@ _: {
       ...
     }:
     {
-      packages.travel = self'.legacyPackages.writers.writeNuBin "travel" {
+      packages.travel = pkgs.writers.writeNuBin "travel" {
         runtimeInputs = [
           self'.packages.khal-wrapped
         ]
         ++ lib.optional pkgs.stdenv.hostPlatform.isLinux self'.packages.here;
+        inheritPath = false;
       } (builtins.readFile ./travel.nu);
     };
 }
