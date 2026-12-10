@@ -36,9 +36,6 @@ in
   "secrets/umami-app-secret.age".publicKeys = [ daddy ];
   "secrets/nix-access-tokens.age".publicKeys = allWorkstations;
   "secrets/github-runner-token.age".publicKeys = allWorkstations;
-  # Fine-grained tokens carry one resource owner, so lafraise-pro/app cannot
-  # share the one above. Unused since the runner moved off tower; kept in case.
-  "secrets/lafraise-runner-token.age".publicKeys = [ tower ];
   "secrets/hass-token.age".publicKeys = allWorkstations;
   "secrets/gmail-app-password.age".publicKeys = allLinuxWorkstations;
   "secrets/c411-api-key.age".publicKeys = [ tower ];
