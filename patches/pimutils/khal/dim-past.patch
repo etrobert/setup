@@ -1,0 +1,79 @@
+diff --git a/khal/khalendar/event.py b/khal/khalendar/event.py
+index 8fda097e..81aa8fbb 100644
+--- a/khal/khalendar/event.py
++++ b/khal/khalendar/event.py
+@@ -327,6 +327,13 @@ class Event:
+         """self.end() localized to local timezone"""
+         return self.end
+ 
++    @property
++    def past(self) -> bool:
++        """whether this event has ended"""
++        if self.allday:
++            return self.end < dt.date.today()
++        return self.end_local < dt.datetime.now(dt.timezone.utc)
++
+     @property
+     def start(self) -> dt.datetime:
+         """this should return the start date(time) as saved in the event"""
+@@ -784,11 +791,12 @@ class Event:
+         if colors:
+             attributes["reset"] = style("", reset=True)
+             attributes["bold"] = style("", bold=True, reset=False)
++            attributes["past"] = style("", dim=True, reset=False) if self.past else ""
+             for c in ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]:
+                 attributes[c] = style("", reset=False, fg=c)
+                 attributes[c + "-bold"] = style("", reset=False, fg=c, bold=True)
+         else:
+-            attributes["reset"] = attributes["bold"] = ""
++            attributes["reset"] = attributes["bold"] = attributes["past"] = ""
+             for c in ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]:
+                 attributes[c] = attributes[c + "-bold"] = ""
+ 
+diff --git a/khal/ui/__init__.py b/khal/ui/__init__.py
+index ebe1b58f..73b51bf9 100644
+--- a/khal/ui/__init__.py
++++ b/khal/ui/__init__.py
+@@ -509,7 +509,7 @@ class DayWalker(urwid.SimpleFocusListWalker):
+                     U_Event(
+                         event, conf=self._conf, this_date=day, delete_status=self.delete_status
+                     ),
+-                    "calendar " + event.calendar,
++                    _event_attr(event),
+                     "reveal focus",
+                 )
+                 for event in self.events
+@@ -1222,7 +1222,7 @@ class ClassicView(Pane):
+                     U_Event(
+                         event, relative=False, conf=self._conf, delete_status=self.delete_status
+                     ),
+-                    "calendar " + event.calendar,
++                    _event_attr(event),
+                     "reveal focus",
+                 )
+                 for event in events
+@@ -1265,6 +1265,15 @@ class ClassicView(Pane):
+         self.eventscolumn.original_widget.new(date, end)
+ 
+ 
++def _event_attr(event) -> str:
++    return "calendar " + event.calendar + (" past" if event.past else "")
++
++
++def _faint(entry: tuple[str, ...]) -> tuple[str, ...]:
++    name, fg, bg, mono, fg_high, bg_high = entry
++    return (name + " past", f"{fg or 'default'},faint", bg, mono, f"{fg_high or fg or 'default'},faint", bg_high)
++
++
+ def _urwid_palette_entry(
+     name: str,
+     color: str,
+@@ -1516,6 +1525,8 @@ def start_pane(
+ 
+     overwrite = [(key, *values) for key, values in pane._conf["palette"].items()]
+     palette = merge_palettes(palette, overwrite)
++    calendars = {"calendar " + cal["name"] for cal in pane.collection.calendars}
++    palette += [_faint(e) for e in palette if e[0] in calendars]
+     loop = urwid.MainLoop(
+         widget=frame,
+         palette=palette,
