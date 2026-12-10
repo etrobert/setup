@@ -19,6 +19,7 @@
             niri
             noctalia
             util-linux
+            wirelesstools
           ];
           inheritPath = false;
           text = builtins.readFile ./brightness-step.sh;

@@ -20,6 +20,9 @@ else
   read -r _ _ _ value max < <(ddcutil --sn "$serial" --skip-ddc-checks getvcp 10 --terse)
 fi
 
+# iwgetid fails when no Wi-Fi is connected.
+wifi=$(iwgetid --raw || true)
+
 logger --journald <<EOF
 SYSLOG_IDENTIFIER=brightness
 MESSAGE=$name $model: $((value * 100 / max))%
@@ -28,4 +31,5 @@ MAX_BRIGHTNESS=$max
 OUTPUT=$name
 MODEL=$model
 SERIAL=$serial
+WIFI=$wifi
 EOF
