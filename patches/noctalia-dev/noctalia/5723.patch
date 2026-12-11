@@ -1,0 +1,70 @@
+From 5288b079a9c66c4b63435a959a17f90cd5cdcaa8 Mon Sep 17 00:00:00 2001
+From: Etienne Robert <etiennerobert33@gmail.com>
+Date: Wed, 9 Dec 2026 16:02:36 +0100
+Subject: [PATCH 1/2] fix(calendar): show reminder lead times in hours and days
+
+---
+ assets/translations/en.json                | 2 +-
+ src/calendar/calendar_reminder_monitor.cpp | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/assets/translations/en.json b/assets/translations/en.json
+index 8409a235c5..73402ba56e 100644
+--- a/assets/translations/en.json
++++ b/assets/translations/en.json
+@@ -978,7 +978,7 @@
+       "calendar-google-connect-timeout": "Google authorization timed out. Start the connection again when you are ready to sign in.",
+       "calendar-reminder-catchup-body": "{count} more events are starting soon.",
+       "calendar-reminder-catchup-title": "More upcoming events",
+-      "calendar-reminder-in": "Starts in {minutes} min · {time}",
++      "calendar-reminder-in-duration": "Starts in {duration} · {time}",
+       "calendar-reminder-now": "Starts now · {time}",
+       "calendar-reminder-open": "Open",
+       "calendar-reminder-untitled": "Untitled event",
+diff --git a/src/calendar/calendar_reminder_monitor.cpp b/src/calendar/calendar_reminder_monitor.cpp
+index c1a5545995..82f577713e 100644
+--- a/src/calendar/calendar_reminder_monitor.cpp
++++ b/src/calendar/calendar_reminder_monitor.cpp
+@@ -38,9 +38,10 @@ namespace {
+   constexpr std::size_t kMaxLiveCountdowns = 16;
+ 
+   std::string reminderBody(std::int64_t minutes, const std::string& timeText, const std::string& location) {
++    const std::string duration = formatDuration(std::chrono::minutes{minutes});
+     std::string when = minutes <= 0
+         ? i18n::tr("notifications.internal.calendar-reminder-now", "time", timeText)
+-        : i18n::tr("notifications.internal.calendar-reminder-in", "minutes", minutes, "time", timeText);
++        : i18n::tr("notifications.internal.calendar-reminder-in-duration", "duration", duration, "time", timeText);
+     if (!location.empty()) {
+       when = i18n::tr("notifications.internal.calendar-reminder-with-location", "when", when, "location", location);
+     }
+
+From 546ab4bd24d36eb4c3f8854bca692bf80a89b521 Mon Sep 17 00:00:00 2001
+From: Lemmy <lemmy@noctalia.dev>
+Date: Fri, 11 Dec 2026 10:14:54 -0500
+Subject: [PATCH 2/2] fix(calendar): format reminder duration only when
+ counting down
+
+---
+ src/calendar/calendar_reminder_monitor.cpp | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/src/calendar/calendar_reminder_monitor.cpp b/src/calendar/calendar_reminder_monitor.cpp
+index 82f577713e..585c64d39a 100644
+--- a/src/calendar/calendar_reminder_monitor.cpp
++++ b/src/calendar/calendar_reminder_monitor.cpp
+@@ -38,10 +38,11 @@ namespace {
+   constexpr std::size_t kMaxLiveCountdowns = 16;
+ 
+   std::string reminderBody(std::int64_t minutes, const std::string& timeText, const std::string& location) {
+-    const std::string duration = formatDuration(std::chrono::minutes{minutes});
+-    std::string when = minutes <= 0
+-        ? i18n::tr("notifications.internal.calendar-reminder-now", "time", timeText)
+-        : i18n::tr("notifications.internal.calendar-reminder-in-duration", "duration", duration, "time", timeText);
++    std::string when = minutes <= 0 ? i18n::tr("notifications.internal.calendar-reminder-now", "time", timeText)
++                                    : i18n::tr(
++                                          "notifications.internal.calendar-reminder-in-duration", "duration",
++                                          formatDuration(std::chrono::minutes{minutes}), "time", timeText
++                                      );
+     if (!location.empty()) {
+       when = i18n::tr("notifications.internal.calendar-reminder-with-location", "when", when, "location", location);
+     }
