@@ -69,9 +69,14 @@ let
         # ddcutil shells out to uname; wrapPackage otherwise leaves it an empty PATH.
         runtimeInputs = [ pkgs.coreutils ];
       };
+
+      noctalia = pkgs.noctalia.overrideAttrs (old: {
+        patches =
+          (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/noctalia-dev/noctalia;
+      });
     in
     wrapPackage {
-      package = pkgs.noctalia;
+      package = noctalia;
 
       env.NOCTALIA_CONFIG_HOME = configHome;
 
@@ -83,7 +88,7 @@ let
         pkgs.bitwarden-cli
       ];
 
-      checks = [ "${pkgs.noctalia}/bin/noctalia config validate ${configHome}/noctalia" ];
+      checks = [ "${noctalia}/bin/noctalia config validate ${configHome}/noctalia" ];
     };
 in
 {
