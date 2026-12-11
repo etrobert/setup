@@ -13,8 +13,6 @@ _: {
       "vm.page-cluster" = 0;
       # Wakes kswapd earlier so allocation bursts don't stall in direct reclaim.
       "vm.watermark_scale_factor" = 125;
-      # Fragmentation boosts would churn pages through zram.
-      "vm.watermark_boost_factor" = 0;
     };
   };
 }
