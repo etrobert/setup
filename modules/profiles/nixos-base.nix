@@ -26,6 +26,7 @@
         ssh
         tailscale
         tmux
+        zram
       ];
 
       i18n.defaultLocale = "en_US.UTF-8";
@@ -47,8 +48,6 @@
         dates = "daily";
         options = "--delete-older-than 10d";
       };
-
-      zramSwap.enable = true;
 
       # resolvconf's libc_restart hook bounces nscd on every resolv.conf write to
       # flush glibc nscd's hosts cache. nsncd has no cache and glibc reloads
