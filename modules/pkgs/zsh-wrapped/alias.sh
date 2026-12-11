@@ -1,8 +1,5 @@
 if [[ $(uname) == 'Linux' ]]; then
   alias open='xdg-open'
-
-  # (.om[1]) = plain files, sorted by mtime newest first, keep the first
-  alias lastshot='xdg-open ~/Pictures/Screenshots/*(.om[1])'
 fi
 
 alias grep='grep --color=auto'
@@ -14,35 +11,17 @@ alias cp='cp --interactive'
 # Create dirs recursively and verbosely
 alias mkdir='mkdir -pv'
 
-alias LS='ls'
 alias sl='ls'
-alias SL='ls'
 
 # Using GNU ls from coreutils on both Linux and Darwin
 alias ls='ls --classify=auto --human-readable --color=auto'
 
 alias watch='watch --color --interval=1'
 
-alias rscp='rsync -p --progress'
-
-alias only-unique='sort | uniq'
-
 # One-letter aliases for most used commands
 alias v="nvim"
 
-# tree="tree -CF --dirsfirst"
 alias tree="eza --tree --icons --group-directories-first --git-ignore"
-alias ltree="tree --icons=always --color=always | less --raw-control-chars"
-
-alias font="ghostty +show-face --string=Hello --style=regular"
-
-alias duf="du -sh * .* | sort -h"
-
-alias server="python3 -m http.server 8000"
-
-alias fhistory="history | sed -E 's/^ +[0-9]+ +//' | fzf --tac --no-sort"
-
-alias music-dl="yt-dlp --embed-thumbnail --extract-audio" # --embed-metadata
 
 # noglob: the request is unquoted, so a `*` or `?` must not be expanded by the shell.
 alias '??'='noglob aichat -e'
