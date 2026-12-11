@@ -5,10 +5,6 @@ if [[ $(uname) == 'Linux' ]]; then
   alias lastshot='xdg-open ~/Pictures/Screenshots/*(.om[1])'
 fi
 
-if [[ $(uname) == 'Darwin' ]]; then
-  alias bg="open \"/Volumes/T7/Applications/Baldur's Gate 3.app/Contents/MacOS/Baldur's Gate 3 GOG\""
-fi
-
 alias grep='grep --color=auto'
 
 # Ask for confirmation before overriding
@@ -25,7 +21,6 @@ alias SL='ls'
 # Using GNU ls from coreutils on both Linux and Darwin
 alias ls='ls --classify=auto --human-readable --color=auto'
 
-alias make='make -j8'
 alias watch='watch --color --interval=1'
 
 alias rscp='rsync -p --progress'
@@ -53,6 +48,3 @@ alias music-dl="yt-dlp --embed-thumbnail --extract-audio" # --embed-metadata
 alias '??'='noglob aichat -e'
 # Slower, but knows this project's CLAUDE.md.
 alias '???'='noglob aichat -e -m claude:haiku'
-
-alias pms-front="ALLOWED_DEV_ORIGINS=tower npm run start:dev -w @lafraise/pms-front"
-alias pms-back="LAFRAISE_PMS_BACK_FRONT_URL=http://tower:3200 npm run start:dev -w @lafraise/pms-back"
