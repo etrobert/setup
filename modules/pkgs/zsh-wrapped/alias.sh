@@ -1,5 +1,8 @@
 if [[ $(uname) == 'Linux' ]]; then
   alias open='xdg-open'
+
+  # (.om[1]) = plain files, sorted by mtime newest first, keep the first
+  alias lastshot='xdg-open ~/Pictures/Screenshots/*(.om[1])'
 fi
 
 alias grep='grep --color=auto'
@@ -22,6 +25,12 @@ alias watch='watch --color --interval=1'
 alias v="nvim"
 
 alias tree="eza --tree --icons --group-directories-first --git-ignore"
+
+alias duf="du -sh * .* | sort -h"
+
+alias server="python3 -m http.server 8000"
+
+alias music-dl="yt-dlp --embed-thumbnail --extract-audio" # --embed-metadata
 
 # noglob: the request is unquoted, so a `*` or `?` must not be expanded by the shell.
 alias '??'='noglob aichat -e'
