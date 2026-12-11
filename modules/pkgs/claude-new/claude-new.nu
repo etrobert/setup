@@ -9,11 +9,12 @@ def name-task [task: string, rejected: list<string> = []]: nothing -> string {
         "Reply with only a 2 to 4 word kebab-case name, different from every existing branch."
         "It may not contain slashes, even if existing branches do."
     ] | str join " "
+    let taken = if ($rejected | is-empty) { "" } else {
+        $"\nNames you already gave that are taken: ($rejected | str join ', ')\n"
+    }
     let message = $"Existing branches:
 ($branches | str join "\n")
-
-Names you already gave that are taken: ($rejected | str join ', ')
-
+($taken)
 <task>
 ($task)
 </task>"
