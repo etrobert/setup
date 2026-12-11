@@ -117,9 +117,26 @@
         {
           options.wrappers.git.genCommitMsg = lib.mkEnableOption "the `git sci` helper, which adds neovim-wrapped (~3.7 GiB) to git's closure";
 
-          config.environment.systemPackages = [
-            (if config.wrappers.git.genCommitMsg then git-wrapped-full else git-wrapped)
-          ];
+          config.environment = {
+            systemPackages = [
+              (if config.wrappers.git.genCommitMsg then git-wrapped-full else git-wrapped)
+            ];
+
+            shellAliases = {
+              g = "git";
+              gi = "git";
+              gti = "git";
+            };
+
+            interactiveShellInit = /* bash */ ''
+              # git worktree switch: cd into a worktree, fuzzy-picked or matched by arg
+              gws() {
+                local wt
+                wt=$(git worktree list | grep --invert-match '(bare)$' | fzf --query="''${1:-}" --select-1 --exit-0 | cut --delimiter=' ' --fields=1)
+                [ -n "$wt" ] && cd "$wt"
+              }
+            '';
+          };
         };
     in
     {

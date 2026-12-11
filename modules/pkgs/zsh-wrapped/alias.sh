@@ -27,16 +27,6 @@ alias SL='ls'
 # Using GNU ls from coreutils on both Linux and Darwin
 alias ls='ls --classify=auto --human-readable --color=auto'
 
-alias gti='git'
-alias gi='git'
-
-# git worktree switch: cd into a worktree, fuzzy-picked or matched by arg
-gws() {
-  local wt
-  wt=$(git worktree list | grep --invert-match '(bare)$' | fzf --query="${1:-}" --select-1 --exit-0 | cut --delimiter=' ' --fields=1)
-  [ -n "$wt" ] && cd "$wt"
-}
-
 alias make='make -j8'
 alias watch='watch --color --interval=1'
 
@@ -48,7 +38,6 @@ alias tmuxn='tmux new-session -A -s "$(basename "$(pwd)")" -e TMUX_SESSION_PATH=
 alias tcd='cd "$TMUX_SESSION_PATH"'
 
 # One-letter aliases for most used commands
-alias g="git"
 alias t="tmux"
 alias v="nvim"
 
