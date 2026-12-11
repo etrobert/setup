@@ -1,7 +1,7 @@
 # Start Claude in a new worktree of the current repository, named after the prompt.
 
-def name-task [task: string]: nothing -> string {
-    let branches = git for-each-ref "--format=%(refname:short)" refs/heads
+def name-task [task: string, rejected: list<string> = []]: nothing -> string {
+    let branches = git for-each-ref "--format=%(refname:short)" refs/heads | lines
     let key = open /run/agenix/openai-api-key | str trim
     let instructions = [
         "Name a git branch for the task between the <task> tags."
@@ -9,9 +9,12 @@ def name-task [task: string]: nothing -> string {
         "Reply with only a 2 to 4 word kebab-case name, different from every existing branch."
         "It may not contain slashes, even if existing branches do."
     ] | str join " "
+    let taken = if ($rejected | is-empty) { "" } else {
+        $"\nNames you already gave that are taken: ($rejected | str join ', ')\n"
+    }
     let message = $"Existing branches:
-($branches)
-
+($branches | str join "\n")
+($taken)
 <task>
 ($task)
 </task>"
@@ -31,7 +34,17 @@ def name-task [task: string]: nothing -> string {
             }
     )
 
-    $response.choices.0.message.content
+    let name = $response.choices.0.message.content
+
+    if $name not-in $branches {
+        return $name
+    }
+    if ($rejected | length) >= 2 {
+        error make --unspanned {
+            msg: $"The model kept naming taken branches: ($rejected | append $name | str join ', ')"
+        }
+    }
+    name-task $task ($rejected | append $name)
 }
 
 def state-dir []: nothing -> string {
