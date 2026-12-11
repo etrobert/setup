@@ -3,8 +3,6 @@ if [[ $(uname) == 'Linux' ]]; then
 
   # (.om[1]) = plain files, sorted by mtime newest first, keep the first
   alias lastshot='xdg-open ~/Pictures/Screenshots/*(.om[1])'
-
-  alias bt="bluetoothctl devices | fzf --with-nth=3.. | cut -d' ' -f2 | xargs bluetoothctl connect"
 fi
 
 if [[ $(uname) == 'Darwin' ]]; then
