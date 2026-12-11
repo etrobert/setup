@@ -21,6 +21,7 @@ _: {
         self.nixosModules.agenix
         self.nixosModules.pimsync
         self.nixosModules.himalaya
+        self.nixosModules.khal
         self.nixosModules.darkman
         self.nixosModules.clipboard-sync
         self.nixosModules.float-on-title
@@ -103,7 +104,6 @@ _: {
             linear
             ghostty-wrapped
             helium
-            khal-wrapped
             open-url
             travel
           ];
