@@ -35,7 +35,6 @@ Names you already gave that are taken: ($rejected | str join ', ')
 
     let name = $response.choices.0.message.content
 
-    # The model sometimes ignores the branch list.
     if $name not-in $branches {
         return $name
     }
