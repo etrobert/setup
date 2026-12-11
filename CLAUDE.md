@@ -149,7 +149,7 @@ whenever the "still needed?" condition can be expressed in Nix.
 ## Upstream patches
 
 A patch from an upstream PR is `patches/<owner>/<repo>/<number>.patch`,
-downloaded from `pull/<number>.patch`, even after it merges.
+downloaded from `pull/<number>.patch`.
 
 ## Notifications (ntfy)
 
