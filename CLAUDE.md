@@ -146,6 +146,11 @@ patch), pair it with a guard that fails the build once the workaround stops
 being load-bearing — don't rely on remembering to revisit it. Prefer this
 whenever the "still needed?" condition can be expressed in Nix.
 
+## Upstream patches
+
+A patch from an upstream PR is `patches/<owner>/<repo>/<number>.patch`,
+downloaded from `pull/<number>.patch`.
+
 ## Notifications (ntfy)
 
 `ntfy-wrapped` wraps the ntfy CLI with `NTFY_TOPIC=http://tower:2586/home`
