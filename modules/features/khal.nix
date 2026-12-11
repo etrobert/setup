@@ -61,7 +61,7 @@
                 version = "${old.version}.post${inputs.khal.lastModifiedDate}";
                 src = inputs.khal;
                 # Dims events which have ended, in khal list ({past}) and ikhal.
-                patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../../patches/pimutils/khal;
+                patches = (old.patches or [ ]) ++ lib.filesystem.listFilesRecursive ../../patches/pimutils/khal;
               });
           # Consumes our own --desc flag, which khal does not know.
           run = [
@@ -89,5 +89,15 @@
             ''
           ];
         };
+    };
+
+  flake.nixosModules.khal =
+    { self, pkgs, ... }:
+    {
+      environment.systemPackages = [
+        self.packages.${pkgs.stdenv.hostPlatform.system}.khal-wrapped
+      ];
+
+      environment.shellAliases.cal = "khal calendar";
     };
 }
