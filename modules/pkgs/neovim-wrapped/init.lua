@@ -8,6 +8,9 @@ vim.g.mapleader = " "
 
 vim.loader.enable()
 
+-- plenary, telescope-ui-select, bufferline and nvim-web-devicons still call the deprecated vim.F.if_nil.
+vim.F.if_nil = vim.nonnil
+
 require("vim._core.ui2").enable({ msg = { targets = "msg" } })
 
 vim.cmd.packadd("nvim.undotree")
