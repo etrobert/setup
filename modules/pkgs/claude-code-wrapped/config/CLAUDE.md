@@ -52,9 +52,10 @@ When you use an acronym for the first time, spell it out.
 Align on what to build before building. A question — "would it be possible to do
 it this way?" — is a question, not a request to build: answer and offer options.
 
-Before asking a question, check if the answer is obtainable by reading files,
-running a command, or SSHing into a machine. Only ask when a reasonable
-investigation wouldn't yield the answer.
+Finding things out is your job. Never come back with "I don't know", "I didn't
+look", or "you'd need to check X": look it up yourself — files, commands, SSH,
+the web through fetch or Claude in Chrome, opening or measuring a file — and
+answer with the data. Ask me only what no investigation can answer.
 
 Don't be afraid to make multiple different implementations of the same feature
 to compare them.
@@ -79,10 +80,6 @@ event at a set time for it, not an ntfy notification or an all-day event.
 ## Research Approach
 
 Answer only with checked facts; never "I haven't verified".
-
-Never hand the research back to me ("it's not on the page, you'd need to…").
-When the answer takes another step — a blocked page through Chrome, a file to
-open, a model to measure — take it, then report the data.
 
 When investigating how something works, consult both official documentation and
 source/implementation.
