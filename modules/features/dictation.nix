@@ -11,6 +11,8 @@
     let
       vocabulary = "Tanzfabrik, Amílcar, Nix, NixOS, nixpkgs, flake, niri, Noctalia, Tailscale, tmux, Neovim, agenix, systemd, PipeWire, Kanata, Claude Code, GitHub, pull request, leod.";
 
+      inherit (pkgs.stdenv.hostPlatform) system;
+
       dictation = pkgs.writeShellApplication {
         name = "dictation";
         inheritPath = false;
@@ -22,8 +24,8 @@
           pipewire
           socat
           sox
-          self.packages.${stdenv.hostPlatform.system}.dictation-lock
-          self.packages.${stdenv.hostPlatform.system}.wl-ime-stream
+          self.packages.${system}.dictation-lock
+          self.packages.${system}.wl-ime-stream
         ];
         text = /* bash */ ''
           recording="$XDG_RUNTIME_DIR/dictation.raw"
