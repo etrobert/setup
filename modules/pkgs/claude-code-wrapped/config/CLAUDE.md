@@ -80,6 +80,10 @@ event at a set time for it, not an ntfy notification or an all-day event.
 
 Answer only with checked facts; never "I haven't verified".
 
+Never hand the research back to me ("it's not on the page, you'd need to…").
+When the answer takes another step — a blocked page through Chrome, a file to
+open, a model to measure — take it, then report the data.
+
 When investigating how something works, consult both official documentation and
 source/implementation.
 
