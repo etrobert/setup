@@ -10,9 +10,10 @@
     {
       packages.khal-wrapped =
         let
+          configobj = pkgs.formats.configobj { };
           configFile =
             withDescriptions:
-            (pkgs.formats.configobj { }).generate "khal.conf" {
+            configobj.generate "khal.conf" {
               calendars.calendars = {
                 path = "~/.local/share/calendars/*";
                 type = "discover";
