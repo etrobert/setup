@@ -27,6 +27,7 @@ in
       self.nixosModules.server
       self.nixosModules.ntfy
       self.nixosModules.claude-warmup
+      self.nixosModules.claude-remote-control
       self.nixosModules.github-issue-watch
       self.nixosModules.docker
       self.nixosModules.gaming
