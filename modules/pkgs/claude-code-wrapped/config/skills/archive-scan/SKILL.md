@@ -47,6 +47,9 @@ Use judgment about **record value**, and explain the reasoning to Étienne:
 Once the scan is filed and verified (step 3), or Étienne agrees to discard it,
 delete it from the landing zone.
 
+Étienne keeps only digital copies where he can: for every document, state in
+bold whether he can trash the paper original, and why.
+
 ## 3. OCR + compress, then file
 
 Run OCR on `tower`, the fastest machine. If tower is down, fall back to
