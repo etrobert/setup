@@ -203,7 +203,8 @@ _: {
                 }
                 {
                   service = "light.turn_on";
-                  target.entity_id = "light.home";
+                  # Turning on the zone itself would also turn on its lamps that are off.
+                  target.entity_id = /* jinja */ "{{ state_attr('light.home', 'entity_id') | select('is_state', 'on') | list }}";
                   data = {
                     brightness = /* jinja */ ''
                       {% set time = now().hour + (now().minute / 60.0) %}
