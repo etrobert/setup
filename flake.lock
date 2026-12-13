@@ -520,11 +520,11 @@
     "trash-guides": {
       "flake": false,
       "locked": {
-        "lastModified": 1797119142,
-        "narHash": "sha256-hFvv91rdVllbmNapXuovQ1XXv01LPTRcs1GfZOiCfe0=",
+        "lastModified": 1797163788,
+        "narHash": "sha256-/t6wmUDHqyOCkt29jp8Z3Se63TRG/AZr9+L5nzGFIJ0=",
         "owner": "TRaSH-Guides",
         "repo": "Guides",
-        "rev": "1d88bbecadb10bc4fdf69a06ed0304c894e47398",
+        "rev": "6056d757c128dceb22449a9c002b53334798e7de",
         "type": "github"
       },
       "original": {
