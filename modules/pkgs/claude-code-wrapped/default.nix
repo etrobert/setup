@@ -37,15 +37,6 @@ _: {
           BASH_ENV = "${pkgs.writeText "bash-env" "set -o pipefail"}";
         };
         inheritPath = true;
-        # Read-only store path: Claude Code loads a --plugin-dir plugin without
-        # writing to it, so no marketplace install (gitignored cache) is needed.
-        flags = [
-          # Remote MCP servers, carried as plugins rather than --mcp-config, whose
-          # variadic argument would swallow the user's own arguments when the
-          # wrapper prepends it.
-          "--plugin-dir ${./railway-mcp-plugin}"
-          "--plugin-dir ${./linear-mcp-plugin}"
-        ];
         run = [
           # Mutable path, not a store copy: Claude writes runtime state (sessions,
           # credentials, project data) into CLAUDE_CONFIG_DIR, so it can't be read-only.
