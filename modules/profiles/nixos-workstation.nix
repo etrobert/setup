@@ -109,6 +109,8 @@ _: {
           ];
 
           externalPackages = with pkgs; [
+            # GTK apps' icons; GTK looks up Adwaita when no theme is set.
+            adwaita-icon-theme
             linuxPackages.cpupower
             ddcutil
             dmidecode
