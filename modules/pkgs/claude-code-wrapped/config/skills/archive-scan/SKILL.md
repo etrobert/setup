@@ -43,6 +43,8 @@ Use judgment about **record value**, and explain the reasoning to Étienne:
   insurance claim, anything with a case number that could resurface.
 - **Discard** (recommend, don't auto-delete) low-value items with no obligation
   or consequence — e.g. voluntary survey/study invitations, marketing.
+- **Delete without asking** a scan of a document already archived in
+  `~/sync/doc/`.
 
 Once the scan is filed and verified (step 3), or Étienne agrees to discard it,
 delete it from the landing zone.
