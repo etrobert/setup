@@ -1,5 +1,5 @@
 def db [] {
-    let path = "~/.local/share/capture.db" | path expand
+    let path = "/var/lib/capture/capture.db"
 
     # `open` cannot create a database, so build it in memory and save it.
     if not ($path | path exists) {

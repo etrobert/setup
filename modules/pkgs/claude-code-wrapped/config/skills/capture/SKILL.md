@@ -5,4 +5,4 @@ description:
   something, or to see or process his captures.
 ---
 
-The log is the SQLite database `~/.local/share/capture.db` on tower.
+The log is the SQLite database `/var/lib/capture/capture.db` on tower.
