@@ -72,10 +72,10 @@ it with `qrencode`, so I can scan it into my banking app.
 To offer meetings, use my cal.com: https://cal.com/etienne-robert
 
 My calendar is migrating from Google Calendar to Radicale, read and edited with
-`khal`. Check both when looking for an event.
+`khal`. Check both when looking for an event; create new events with `khal`.
 
-I time-box tasks: when I need to do something later, create a Google Calendar
-event at a set time for it, not an ntfy notification or an all-day event.
+I time-box tasks: when I need to do something later, create a calendar event at
+a set time for it, not an ntfy notification or an all-day event.
 
 ## Research Approach
 
