@@ -24,11 +24,11 @@ _: {
 
           case "''${1-}" in
             add)
-              # Reads stdin rather than arguments: `ssh tower capture` would re-split and unquote them.
-              text=$(</dev/stdin)
+              shift
+              text="$*"
 
               if [[ -z $text ]]; then
-                echo "capture: nothing on stdin" >&2
+                echo "capture: add takes the item text" >&2
                 exit 1
               fi
 
@@ -57,7 +57,7 @@ _: {
               ;;
 
             *)
-              echo "usage: capture add <<< 'text' | capture list | capture done <id>" >&2
+              echo "usage: capture add <text> | capture list | capture done <id>" >&2
               exit 1
               ;;
           esac
