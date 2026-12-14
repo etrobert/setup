@@ -1,9 +1,6 @@
 _: {
   flake.nixosModules.radicale =
     { config, ... }:
-    let
-      port = toString config.ports.radicale;
-    in
     {
       # Fixed, for a reverse proxy configured outside this flake.
       ports.radicale = 5232;
@@ -16,7 +13,7 @@ _: {
       services.radicale = {
         enable = true;
         settings = {
-          server.hosts = [ "0.0.0.0:${port}" ];
+          server.hosts = [ "0.0.0.0:${toString config.ports.radicale}" ];
           auth = {
             type = "htpasswd";
             htpasswd_filename = config.age.secrets.radicale-users.path;
@@ -24,13 +21,6 @@ _: {
             htpasswd_encryption = "plain";
           };
         };
-      };
-
-      # TLS: iOS sent no CalDAV credentials to the plaintext name.
-      services.tsnsrv.services.dav = {
-        toURL = "http://127.0.0.1:${port}";
-        plaintext = false;
-        listenAddr = ":443";
       };
     };
 }
