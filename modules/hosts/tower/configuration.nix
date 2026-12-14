@@ -13,7 +13,6 @@
       environment.systemPackages = with self.packages.${pkgs.stdenv.hostPlatform.system}; [
         beets-wrapped
         c411
-        capture
       ];
 
       age.secrets = {
