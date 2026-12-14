@@ -34,6 +34,7 @@ _: {
               agents
               claude-new
               hass-cli-wrapped
+              immich-cli-wrapped
               pm
               pdfshrink
               nixplatforms
@@ -109,6 +110,10 @@ _: {
           # query sensor data and call services over the LAN (http://tower:8123).
           hass-token = {
             file = ../../secrets/hass-token.age;
+            owner = "soft";
+          };
+          immich-api-key = {
+            file = ../../secrets/immich-api-key.age;
             owner = "soft";
           };
         };

@@ -37,6 +37,7 @@ in
   "secrets/nix-access-tokens.age".publicKeys = allWorkstations;
   "secrets/github-runner-token.age".publicKeys = allWorkstations;
   "secrets/hass-token.age".publicKeys = allWorkstations;
+  "secrets/immich-api-key.age".publicKeys = allWorkstations;
   "secrets/gmail-app-password.age".publicKeys = allLinuxWorkstations;
   "secrets/c411-api-key.age".publicKeys = [ tower ];
   "secrets/a1-access-code.age".publicKeys = [ tower ];
