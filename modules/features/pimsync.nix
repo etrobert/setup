@@ -32,7 +32,7 @@ _: {
 
             storage calendars_radicale {
               type caldav
-              url https://dav.tailcab4c0.ts.net
+              url https://dav.etiennerobert.com
               username soft
               interval 30
               password {
