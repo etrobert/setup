@@ -166,8 +166,8 @@ implement it.
 
 ## Reference configurations
 
-Other people's configs worth reading for examples. Clone into
-`~/.cache/explore/` when consulting them.
+Other people's configs worth reading for examples. Clone them when consulting
+them.
 
 - <https://github.com/etrobert/surma-nixenv> — private mirror of surma's
   `nixenv`, taken down upstream; the closest architectural twin:
