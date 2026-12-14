@@ -12,11 +12,13 @@
           "/run/wrappers"
           "/run/current-system/sw"
         ];
+        # Undocumented: spawned sessions otherwise lack the Artifact tools.
+        environment.CLAUDE_CODE_BRIDGE_CHILD_ARTIFACT = "1";
         serviceConfig = {
           WorkingDirectory = "%h/work/setup/main";
           ExecStart = "${
             lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.claude-code-wrapped
-          } remote-control --spawn worktree --permission-mode bypassPermissions";
+          } remote-control --spawn worktree --permission-mode bypassPermissions --chrome";
           Restart = "always";
           RestartSec = 30;
         };
