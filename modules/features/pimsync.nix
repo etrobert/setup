@@ -34,6 +34,7 @@ _: {
               type caldav
               url https://dav.tailcab4c0.ts.net
               username soft
+              interval 30
               password {
                 cmd sed --quiet s/^soft://p /run/agenix/radicale-users
               }
