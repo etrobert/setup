@@ -5,7 +5,7 @@
 Personal dotfiles and system configuration repository using Nix flakes for:
 
 - aaron: MacBook Pro M3 Pro 18GB RAM (macOS w/ nix-darwin)
-- tower: Desktop — home server and workstation (NixOS)
+- tower: Desktop — home server and workstation (NixOS, impermanent)
   - CPU: AMD Ryzen 9700X
   - GPU: Radeon RX 9070 XT, 16GB VRAM
   - RAM: 64GB DDR5-6400
