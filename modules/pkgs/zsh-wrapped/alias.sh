@@ -19,7 +19,8 @@ alias sl='ls'
 # Using GNU ls from coreutils on both Linux and Darwin
 alias ls='ls --classify=auto --human-readable --color=auto'
 
-alias watch='watch --color --interval=1'
+# The trailing space expands an alias in the watched command, as in `watch cal`.
+alias watch='watch --color --interval=1 '
 
 # One-letter aliases for most used commands
 alias v="nvim"
