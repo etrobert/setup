@@ -24,6 +24,7 @@
           pipewire
           socat
           sox
+          wireplumber
           self.packages.${system}.dictation-lock
           self.packages.${system}.wl-ime-stream
         ];
@@ -76,11 +77,17 @@
           }
 
           latched=false
+          recorder=""
 
           while read -r message; do
             case "$message" in
               *dictate-start*)
                 "$latched" && continue
+                # Without a default source pw-record exits at once, leaving an empty recording.
+                if ! wpctl inspect @DEFAULT_AUDIO_SOURCE@ >/dev/null; then
+                  notify-send Dictation "No microphone"
+                  continue
+                fi
                 pressed=''${EPOCHREALTIME/./}
                 pw-record --raw --rate 16000 --channels 1 --format s16 "$recording" &
                 recorder=$!
@@ -90,6 +97,7 @@
                 previewer=$!
                 ;;
               *dictate-stop*)
+                [ -n "$recorder" ] || continue
                 if ! "$latched" && ((''${EPOCHREALTIME/./} - pressed < 300000)); then
                   latched=true
                   notify-send --wait --expire-time 0 Dictation Listening &
@@ -108,6 +116,7 @@
                 wait "$previewer"
                 exec {typing}>&-
                 wait "$typer" || notify-send Dictation "No text field"
+                recorder=""
                 ;;
             esac
           done < <(socat -u TCP:127.0.0.1:${toString config.ports.kanata} -)
