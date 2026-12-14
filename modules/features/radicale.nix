@@ -23,6 +23,11 @@ _: {
             # Plain, so workstations can sync with the same secret.
             htpasswd_encryption = "plain";
           };
+          sharing = {
+            type = "csv";
+            collection_by_map = true;
+            permit_create_map = true;
+          };
         };
       };
 
