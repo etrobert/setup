@@ -22,6 +22,7 @@ _: {
         self.nixosModules.pimsync
         self.nixosModules.himalaya
         self.nixosModules.khal
+        self.nixosModules.gnome-calendar
         self.nixosModules.darkman
         self.nixosModules.clipboard-sync
         self.nixosModules.float-on-title
