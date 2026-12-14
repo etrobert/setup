@@ -89,8 +89,9 @@ command, `--help` output, web search result, documentation page (with URL), or
 file the information came from, rather than stating it unsourced.
 
 To understand how a tool or library works, you're encouraged to clone its repo
-and read the source — don't rely on docs alone. Clone into `~/.cache/explore/`
-(create it if needed).
+and read the source — don't rely on docs alone. Clone into
+`~/.cache/explore/<host>/<owner>/<repo>`, e.g.
+`~/.cache/explore/github.com/NixOS/nixpkgs`, reusing the clone if it exists.
 
 Before proposing anything, survey what others actually do.
 
