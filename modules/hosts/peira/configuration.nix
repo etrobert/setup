@@ -1,31 +1,35 @@
 _: {
-  flake.nixosModules.peira-configuration = _: {
-    boot.isNspawnContainer = true;
-    nixpkgs.hostPlatform = "x86_64-linux";
+  flake.nixosModules.peira-configuration =
+    { config, ... }:
+    {
+      boot.isNspawnContainer = true;
+      nixpkgs.hostPlatform = "x86_64-linux";
 
-    networking = {
-      hostName = "peira";
-      # The host configures the container's interface.
-      useDHCP = false;
-      # The host's resolv.conf, copied at start, is empty when it boots before its DHCP lease.
-      useHostResolvConf = false;
-      # Quad9 and Mullvad answer REFUSED to daddy's address.
-      nameservers = [
-        "1.1.1.1"
-        "1.0.0.1"
-      ];
+      networking = {
+        hostName = "peira";
+        # The host configures the container's interface.
+        useDHCP = false;
+        # The host's resolv.conf, copied at start, is empty when it boots before its DHCP lease.
+        useHostResolvConf = false;
+        # Quad9 and Mullvad answer REFUSED to daddy's address.
+        nameservers = [
+          "1.1.1.1"
+          "1.0.0.1"
+        ];
+        # The container's host serves Radicale publicly.
+        firewall.interfaces.eth0.allowedTCPPorts = [ config.ports.radicale ];
+      };
+
+      # The store is the host's, read-only here; nixpkgs sets NIX_REMOTE for shells only.
+      nix.settings.store = "daemon";
+
+      # The container's host runs the shared music services.
+      services.tsnsrv.services = {
+        lidarr.toURL = "http://10.233.1.1:8686";
+        soulseek.toURL = "http://10.233.1.1:5030";
+        torrents.toURL = "http://10.233.1.1:9091";
+      };
+
+      system.stateVersion = "26.11";
     };
-
-    # The store is the host's, read-only here; nixpkgs sets NIX_REMOTE for shells only.
-    nix.settings.store = "daemon";
-
-    # The container's host runs the shared music services.
-    services.tsnsrv.services = {
-      lidarr.toURL = "http://10.233.1.1:8686";
-      soulseek.toURL = "http://10.233.1.1:5030";
-      torrents.toURL = "http://10.233.1.1:9091";
-    };
-
-    system.stateVersion = "26.11";
-  };
 }
