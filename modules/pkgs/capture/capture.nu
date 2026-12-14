@@ -26,7 +26,9 @@ def "main add" [...words: string] {
 
 # List unprocessed items.
 def "main list" [] {
-    db | query db "select id, created_at, text from captures where processed_at is null order by id"
+    db | query db "select id, created_at, text from captures
+      where processed_at is null
+      order by created_at desc, id desc"
 }
 
 # Mark an item processed.
