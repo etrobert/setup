@@ -7,7 +7,6 @@
         self.nixosModules.ddclient
         self.nixosModules.filebrowser
         self.nixosModules.imgproxy
-        self.nixosModules.jitsi-meet
         inputs.rack.nixosModules.default
       ];
 
