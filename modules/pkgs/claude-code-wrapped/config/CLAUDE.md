@@ -93,7 +93,9 @@ and read the source — don't rely on docs alone. Clone into
 `~/.cache/explore/<host>/<owner>/<repo>`, e.g.
 `~/.cache/explore/github.com/NixOS/nixpkgs`, reusing the clone if it exists.
 
-Before proposing anything, survey what others actually do.
+Before proposing anything, even answering "is there a way to…", survey what
+exists and what others do (web, GitHub, nixpkgs; each candidate's activity and
+fit), and lead the answer with that survey.
 
 ## Running Packages
 
