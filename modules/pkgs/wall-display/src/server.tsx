@@ -1,9 +1,12 @@
+import { EventEmitter } from "node:events";
+import { watch } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import { jsxRenderer } from "hono/jsx-renderer";
+import { streamSSE } from "hono/streaming";
 import * as z from "zod";
 import { Calendar } from "./calendar.js";
 import { Clock } from "./clock.js";
@@ -19,6 +22,15 @@ const env = z
 
 const resolve = (specifier: string) =>
   fileURLToPath(import.meta.resolve(specifier));
+
+// A sync writes several files at once: tell the page once they settle.
+const changes = new EventEmitter();
+let settling: NodeJS.Timeout | undefined;
+for (const folder of [env.CALENDARS, env.CONTACTS])
+  watch(folder, { recursive: true }, () => {
+    clearTimeout(settling);
+    settling = setTimeout(() => changes.emit("change"), 500);
+  });
 
 const app = new Hono();
 
@@ -54,12 +66,22 @@ app.use(
       <html>
         <head>
           <link rel="stylesheet" href="/public/style.css" />
+          <script src="/public/live.js"></script>
         </head>
         <body>{children}</body>
       </html>
     ),
     { docType: true },
   ),
+);
+
+app.get("/changes", (c) =>
+  streamSSE(c, async (stream) => {
+    const send = () => stream.writeSSE({ data: "change" });
+    changes.on("change", send);
+    await new Promise<void>((resolve) => stream.onAbort(resolve));
+    changes.off("change", send);
+  }),
 );
 
 app.get("/", async (c) => {
