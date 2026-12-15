@@ -180,6 +180,6 @@ _: {
 
       # GNOME Calendar saves times as UTC under the store-path TZDIR:
       # https://github.com/NixOS/nixpkgs/issues/474452
-      systemd.user.services.niri.environment.TZDIR = "/etc/zoneinfo";
+      systemd.globalEnvironment.TZDIR = lib.mkForce "/etc/zoneinfo";
     };
 }
