@@ -13,6 +13,7 @@
       self.nixosModules.atuin-server
       self.nixosModules.radicale
       self.nixosModules.tailnet-services
+      self.nixosModules.tailscale-exit-node
       inputs.agenix.nixosModules.default
     ];
   };
