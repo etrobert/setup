@@ -66,6 +66,9 @@ over terminal text.
 Always spell out links, never `[the repo](https://github.com/etrobert/setup)`: I
 work over ssh, where clicking a link opens it on the wrong machine.
 
+Handle email with `himalaya`, not the Gmail connector. Send directly once I
+approve the text; never create drafts.
+
 Whenever I need to make a bank transfer, generate an EPC QR code (GiroCode) for
 it with `qrencode`, so I can scan it into my banking app.
 
