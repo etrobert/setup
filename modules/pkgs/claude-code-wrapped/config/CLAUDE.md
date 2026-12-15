@@ -130,6 +130,10 @@ it breaks; a fallback defers it into a wrong answer later. Never convert an
 existing `expect`/`panic!`, or any other deliberate hard failure, into a default
 value.
 
+Type CSS custom properties in React styles by declaring each one by name through
+csstype module augmentation, in the component that uses it. Never
+`as CSSProperties` or a `--${string}` index signature.
+
 ## File Edits
 
 Use the Write/Edit tools for source files rather than Bash heredocs or `sed -i`,
