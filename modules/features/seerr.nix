@@ -15,6 +15,11 @@
         };
 
         tsnsrv.services.seerr.toURL = "http://127.0.0.1:${toString config.ports.seerr}";
+
+        # Seerr's own login, with Jellyfin accounts, is the gate.
+        caddy.virtualHosts."seerr.etiennerobert.com".extraConfig = /* caddy */ ''
+          reverse_proxy 127.0.0.1:${toString config.ports.seerr}
+        '';
       };
 
       # The connections to Jellyfin, Radarr and Sonarr, and the requests.
@@ -28,7 +33,7 @@
       ];
 
       systemd.services.seerr = {
-        # Seerr defaults to all interfaces; only tsnsrv on loopback should reach it.
+        # Seerr defaults to all interfaces; only the proxies on loopback should reach it.
         environment.HOST = "127.0.0.1";
 
         # Started by a switch before that mount, Seerr loses the setup made in the meantime.
