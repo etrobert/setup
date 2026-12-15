@@ -123,24 +123,31 @@ in
         '';
       };
 
-      config.programs.noctalia = {
-        enable = true;
-        systemd.enable = true;
+      config = {
+        programs.noctalia = {
+          enable = true;
+          systemd.enable = true;
 
-        # The module's default package is v5, a native binary with niri support
-        # compiled in (compositors::niri::NiriRuntime, driven off NIRI_SOCKET).
-        package = makeNoctalia {
-          inherit pkgs lib;
-          vramWidget = config.gpu.hasVramStat;
-          idleLock = config.wrappers.noctalia.idleLock;
+          # The module's default package is v5, a native binary with niri
+          # support compiled in (compositors::niri::NiriRuntime, driven off
+          # NIRI_SOCKET).
+          package = makeNoctalia {
+            inherit pkgs lib;
+            vramWidget = config.gpu.hasVramStat;
+            idleLock = config.wrappers.noctalia.idleLock;
+          };
+
+          recommendedServices.enable = true;
         };
 
-        recommendedServices.enable = true;
-      };
+        # GNOME Calendar saves times as UTC under the store-path TZDIR:
+        # https://github.com/NixOS/nixpkgs/issues/474452
+        systemd.user.services.noctalia.environment.TZDIR = "/etc/zoneinfo";
 
-      # bitwarden-cli ships for the bitwarden plugin.
-      config.preservation.preserveAt."/persist".users.soft.directories = [
-        ".config/Bitwarden CLI" # Login.
-      ];
+        # bitwarden-cli ships for the bitwarden plugin.
+        preservation.preserveAt."/persist".users.soft.directories = [
+          ".config/Bitwarden CLI" # Login.
+        ];
+      };
     };
 }
