@@ -51,18 +51,9 @@ _: {
               collections all
             }
           '';
-
-          # iCloud lists its address book as `…/card`, which libdav fails to match against `…/card/`.
-          pimsync = pkgs.pimsync.overrideAttrs {
-            postPatch = ''
-              substituteInPlace "$cargoDepsCopy"/source-registry-0/libdav-0.11.1/src/dav/mod.rs \
-                --replace-fail 'if href == collection_href {' \
-                  "if href.trim_end_matches('/') == collection_href.trim_end_matches('/') {"
-            '';
-          };
         in
         self'.legacyPackages.wrapPackage {
-          package = pimsync;
+          package = pkgs.pimsync;
           flags = [ "-c ${configFile}" ];
           # `password { cmd … }` runs through execvp, so its tools must be on PATH.
           runtimeInputs = with pkgs; [
