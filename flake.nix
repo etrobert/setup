@@ -66,6 +66,11 @@
       url = "github:Palomia/nutricalc";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    diablerie = {
+      url = "github:etrobert/diablerie";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+    };
     trash-guides = {
       url = "github:TRaSH-Guides/Guides";
       flake = false;
