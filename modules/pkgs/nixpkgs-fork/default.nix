@@ -9,6 +9,7 @@ _: {
           gh
           gitMinimal
           gnupatch
+          patchutils
         ];
         inheritPath = false;
         text = builtins.readFile ./nixpkgs-fork.sh;
