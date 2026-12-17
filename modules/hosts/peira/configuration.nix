@@ -16,8 +16,11 @@ _: {
           "1.1.1.1"
           "1.0.0.1"
         ];
-        # The container's host serves Radicale publicly.
-        firewall.interfaces.eth0.allowedTCPPorts = [ config.ports.radicale ];
+        # The container's host serves these publicly.
+        firewall.interfaces.eth0.allowedTCPPorts = [
+          config.ports.radicale
+          config.ports.diablerie
+        ];
       };
 
       # The store is the host's, read-only here; nixpkgs sets NIX_REMOTE for shells only.

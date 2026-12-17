@@ -97,6 +97,29 @@
         "type": "github"
       }
     },
+    "diablerie": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797547079,
+        "narHash": "sha256-g/02139rLVAd5gE/OqPKkOe5xR4uATviZm+RfI1HJkY=",
+        "owner": "etrobert",
+        "repo": "diablerie",
+        "rev": "44cb7c96f56e755b125dce6669828cd76dceb68a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "etrobert",
+        "repo": "diablerie",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -474,6 +497,7 @@
         "aichat": "aichat",
         "countdown": "countdown",
         "creatures": "creatures",
+        "diablerie": "diablerie",
         "disko": "disko",
         "dispatch": "dispatch",
         "flake-parts": "flake-parts",
