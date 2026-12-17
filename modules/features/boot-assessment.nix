@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.boot-assessment = {
+  flake.nixosModules.boot-assessment = _: {
     # A new generation that never reaches boot-complete.target is skipped after three tries.
     boot.loader.systemd-boot.bootCounting.enable = true;
 
