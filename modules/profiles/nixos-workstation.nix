@@ -12,6 +12,7 @@ _: {
     {
       imports = [
         self.nixosModules.bluetooth
+        self.nixosModules.boot-assessment
         self.nixosModules.chromium
         self.nixosModules.flatpak
         self.nixosModules.firefox
