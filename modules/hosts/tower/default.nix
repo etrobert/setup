@@ -17,6 +17,7 @@ in
     modules = [
       self.nixosModules.tower-configuration
       self.nixosModules.impermanence
+      self.nixosModules.boot-assessment
       self.nixosModules.nix-index
       agenix.nixosModules.default
       self.nixosModules.nixos-workstation
