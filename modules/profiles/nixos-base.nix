@@ -18,6 +18,7 @@
         # Lets any module declare what it keeps; inert until a host enables it.
         inputs.preservation.nixosModules.default
         auto-upgrade
+        boot-assessment
         git
         gpu
         mosh

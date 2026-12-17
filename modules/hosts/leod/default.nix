@@ -12,7 +12,6 @@ in
     modules = [
       self.nixosModules.leod-configuration
       self.nixosModules.impermanence
-      self.nixosModules.boot-assessment
       self.nixosModules.tank-mount
       self.nixosModules.nix-index
       self.nixosModules.ankama-launcher
