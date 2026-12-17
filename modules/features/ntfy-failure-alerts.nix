@@ -22,7 +22,7 @@
             serviceConfig.ExecStart = "${pkgs.coreutils}/bin/false";
           };
         };
-        testScript = ''
+        testScript = /* python */ ''
           machine.wait_for_unit("multi-user.target", timeout=120)
           machine.wait_until_succeeds("test $(systemctl show --property=ExecMainStartTimestampMonotonic --value ntfy-failure@early-failure.service.service) != 0", timeout=60)
         '';
