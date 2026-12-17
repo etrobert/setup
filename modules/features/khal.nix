@@ -12,7 +12,7 @@
         let
           configobj = pkgs.formats.configobj { };
           configFile =
-            withDescriptions:
+            withDetails:
             configobj.generate "khal.conf" {
               calendars.calendars = {
                 path = "~/.local/share/calendars/*";
@@ -32,7 +32,7 @@
               };
               view = {
                 event_view_always_visible = true;
-                agenda_event_format = "{calendar-color}{past}{cancelled}{start-end-time-style} {title}{repeat-symbol}{alarm-symbol}${lib.optionalString withDescriptions "{description-separator}{description}"}{reset}";
+                agenda_event_format = "{calendar-color}{past}{cancelled}{start-end-time-style} {title}{repeat-symbol}{alarm-symbol}${lib.optionalString withDetails "{location-separator}{location}{description-separator}{description}"}{reset}";
               };
             };
         in
