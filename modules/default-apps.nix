@@ -6,6 +6,21 @@ _: {
       pkgs,
       ...
     }:
+    let
+      desktopFiles = map (app: "${app}/share/applications/*.desktop") config.defaultApps;
+
+      mimeappsList =
+        pkgs.runCommand "default-apps" { nativeBuildInputs = [ pkgs.desktop-file-utils ]; }
+          ''
+            cp ${toString desktopFiles} .
+            update-desktop-database .
+            mkdir --parents $out/etc/xdg
+            {
+              echo "[Default Applications]"
+              tail --lines=+2 mimeinfo.cache
+            } > $out/etc/xdg/mimeapps.list
+          '';
+    in
     {
       options.defaultApps = lib.mkOption {
         type = lib.types.listOf lib.types.package;
@@ -15,16 +30,6 @@ _: {
         '';
       };
 
-      config.environment.systemPackages = config.defaultApps ++ [
-        (pkgs.runCommand "default-apps" { nativeBuildInputs = [ pkgs.desktop-file-utils ]; } ''
-          cp ${lib.concatMapStringsSep " " (app: "${app}/share/applications/*.desktop") config.defaultApps} .
-          update-desktop-database .
-          mkdir --parents $out/etc/xdg
-          {
-            echo "[Default Applications]"
-            tail --lines=+2 mimeinfo.cache
-          } > $out/etc/xdg/mimeapps.list
-        '')
-      ];
+      config.environment.systemPackages = config.defaultApps ++ [ mimeappsList ];
     };
 }
