@@ -35,7 +35,11 @@ let
 
       # The directory of each id that config.toml enables from that source.
       official-plugins = pluginSource "noctalia-official-plugins" [ "bitwarden" ];
-      community-plugins = pluginSource "noctalia-community-plugins" [ "claude-sessions" ];
+      community-plugins = pkgs.applyPatches {
+        name = "noctalia-community-plugins";
+        src = pluginSource "noctalia-community-plugins" [ "claude-sessions" ];
+        patches = lib.filesystem.listFilesRecursive ../../../patches/noctalia-dev/community-plugins;
+      };
 
       wallpaper = ./saint-levant.jpg;
 

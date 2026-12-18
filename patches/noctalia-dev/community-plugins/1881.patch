@@ -1,0 +1,68 @@
+From 6ded1ff74903b906910ad39c3ab26efa26e1d1bd Mon Sep 17 00:00:00 2001
+From: Etienne Robert <etiennerobert33@gmail.com>
+Date: Fri, 18 Dec 2026 14:28:50 +0100
+Subject: [PATCH] fix(claude-sessions): ignore a ~/.claude that is not a config
+ dir (1.7.5)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ claude-sessions/README.md    |  2 +-
+ claude-sessions/plugin.toml  |  2 +-
+ claude-sessions/service.luau | 11 +++++++----
+ 3 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/claude-sessions/README.md b/claude-sessions/README.md
+index 2d30afdb0..f4c1a9485 100644
+--- a/claude-sessions/README.md
++++ b/claude-sessions/README.md
+@@ -252,7 +252,7 @@ list of Remote Control sessions on other machines.
+ 
+ | What | Where it comes from |
+ | --- | --- |
+-| Accounts | `~/.claude`, the `config_dirs` setting, config dirs inside the `workspace_dirs` folders, and the `CLAUDE_CONFIG_DIR` of running `claude` processes (or, in a separate mount namespace, the dir mounted over `~/.claude`, from `/proc/<pid>/mountinfo`), found by `running.sh` once a minute. The account email is read from `.claude.json`. |
++| Accounts | `~/.claude` if it has a `projects` or `sessions` folder, the `config_dirs` setting, config dirs inside the `workspace_dirs` folders, and the `CLAUDE_CONFIG_DIR` of running `claude` processes (or, in a separate mount namespace, the dir mounted over `~/.claude`, from `/proc/<pid>/mountinfo`), found by `running.sh` once a minute. The account email is read from `.claude.json`. |
+ | Live sessions | `<config dir>/sessions/*.json`, written by Claude Code and read every 2 seconds. Leftover files from crashed sessions are ignored by checking `/proc/<pid>`. |
+ | Session details | The session transcript in `<config dir>/projects/` and its subagent transcripts, read by `details.sh` only when they change and only from where the previous read stopped. |
+ | Recent sessions | Transcripts in `<config dir>/projects/`, plus whether `<config dir>/session-env/<session id>` exists and when it was created, to tell which account a session belongs to when config dirs share a `projects` dir. Read by `recent.sh` once a minute; a session is read again only when its transcript's mtime or size changes. |
+diff --git a/claude-sessions/plugin.toml b/claude-sessions/plugin.toml
+index 7a66f8fed..b2615526b 100644
+--- a/claude-sessions/plugin.toml
++++ b/claude-sessions/plugin.toml
+@@ -1,6 +1,6 @@
+ id = "lfdominguez/claude-sessions"
+ name = "Claude Sessions"
+-version = "1.7.4"
++version = "1.7.5"
+ plugin_api = 43
+ author = "lfdominguez"
+ icon = "brain"
+diff --git a/claude-sessions/service.luau b/claude-sessions/service.luau
+index ab16d3ac7..bbd56fd03 100644
+--- a/claude-sessions/service.luau
++++ b/claude-sessions/service.luau
+@@ -123,18 +123,21 @@ local function saveAccounts()
+   noctalia.writeFile(SAVED, noctalia.json.encode(dirs))
+ end
+ 
++local function isConfigDir(dir)
++  return noctalia.fileExists(dir .. "/projects") or noctalia.fileExists(dir .. "/sessions")
++end
++
+ -- Known accounts: the default dir, the `config_dirs` setting, config dirs inside the `workspace_dirs`
+ -- folders, dirs seen before, and (async, via running.sh) the config dirs of running claude processes.
+ local function discoverAccounts()
+-  local added = addAccount(DEFAULT_DIR)
++  -- `claude remote-control` creates ~/.claude for temporary files even when CLAUDE_CONFIG_DIR is set.
++  local added = isConfigDir(DEFAULT_DIR) and addAccount(DEFAULT_DIR)
+   for _, d in ipairs(cfg("config_dirs", {}) or {}) do added = addAccount(d) or added end
+   for _, root in ipairs(cfg("workspace_dirs", {}) or {}) do
+     root = normDir(root)
+     for _, name in ipairs(root and noctalia.listDir(root) or {}) do
+       local d = string.find(name, "/") and name or root .. "/" .. name
+-      if noctalia.fileExists(d .. "/projects") or noctalia.fileExists(d .. "/sessions") then
+-        added = addAccount(d) or added
+-      end
++      if isConfigDir(d) then added = addAccount(d) or added end
+     end
+   end
+   local saved = SAVED and noctalia.json.decode(noctalia.readFile(SAVED) or "")
