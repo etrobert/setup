@@ -128,8 +128,8 @@ _: {
             ddcutil
             dmidecode
             freerdp # provides wlfreerdp
-            geeqie
             kdePackages.okular
+            loupe # image viewer
             mpv
             orca-slicer
             pavucontrol
@@ -159,6 +159,17 @@ _: {
           x-scheme-handler/about=chromium-browser.desktop
           x-scheme-handler/unknown=chromium-browser.desktop
           application/pdf=chromium-browser.desktop
+          image/avif=org.gnome.Loupe.desktop
+          image/gif=org.gnome.Loupe.desktop
+          image/heic=org.gnome.Loupe.desktop
+          image/jpeg=org.gnome.Loupe.desktop
+          image/png=org.gnome.Loupe.desktop
+          image/svg+xml=org.gnome.Loupe.desktop
+          image/webp=org.gnome.Loupe.desktop
+          video/mp4=mpv.desktop
+          video/quicktime=mpv.desktop
+          video/webm=mpv.desktop
+          video/x-matroska=mpv.desktop
         '';
       };
 
