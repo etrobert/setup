@@ -1,0 +1,116 @@
+diff --git a/src/open-uri.c b/src/open-uri.c
+index b54ba88..8f3b297 100644
+--- a/src/open-uri.c
++++ b/src/open-uri.c
+@@ -503,6 +503,40 @@ should_use_default_app (const char *scheme,
+   return FALSE;
+ }
+ 
++/* g_app_info_get_default_for_type() falls back to any app that supports the
++ * type, so check that a mimeapps.list really names it as the default */
++static gboolean
++is_configured_default (const char *app_id,
++                       const char *content_type)
++{
++  g_autofree char *desktop_id = g_strconcat (app_id, ".desktop", NULL);
++  g_autoptr(GPtrArray) config_dirs = g_ptr_array_new ();
++  const char * const *system_dirs = g_get_system_config_dirs ();
++
++  g_ptr_array_add (config_dirs, (gpointer) g_get_user_config_dir ());
++  for (gsize i = 0; system_dirs[i] != NULL; i++)
++    g_ptr_array_add (config_dirs, (gpointer) system_dirs[i]);
++
++  for (guint i = 0; i < config_dirs->len; i++)
++    {
++      g_autofree char *path = g_build_filename (config_dirs->pdata[i], "mimeapps.list", NULL);
++      g_autoptr(GKeyFile) mimeapps = g_key_file_new ();
++      g_auto(GStrv) defaults = NULL;
++
++      if (!g_key_file_load_from_file (mimeapps, path, G_KEY_FILE_NONE, NULL))
++        continue;
++
++      defaults = g_key_file_get_string_list (mimeapps, "Default Applications", content_type, NULL, NULL);
++      if (defaults != NULL && g_strv_contains ((const char * const *) defaults, desktop_id))
++        {
++          g_debug ("%s sets %s as the default for %s", path, desktop_id, content_type);
++          return TRUE;
++        }
++    }
++
++  return FALSE;
++}
++
+ static void
+ find_recommended_choices (const char *scheme,
+                           const char *content_type,
+@@ -799,7 +833,8 @@ handle_open_in_thread_func (GTask *task,
+   g_assert (choices != NULL);
+   if (default_app != NULL && !app_exists (default_app))
+     g_clear_pointer (&default_app, g_free);
+-  use_default_app = should_use_default_app (scheme, content_type);
++  use_default_app = should_use_default_app (scheme, content_type) ||
++                    (default_app != NULL && is_configured_default (default_app, content_type));
+   get_latest_choice_info (app_id, content_type,
+                           &latest_id, &latest_count, &latest_threshold,
+                           &ask_for_content_type);
+@@ -823,14 +858,6 @@ handle_open_in_thread_func (GTask *task,
+       skip_app_chooser = TRUE;
+     }
+ 
+-  /* also skip if the user has made the same choice often enough */
+-  if (latest_id != NULL && latest_count >= latest_threshold)
+-    {
+-      if (!skip_app_chooser)
+-        reason = "Allowing to skip app chooser: above threshold";
+-      skip_app_chooser = TRUE;
+-    }
+-
+   /* respect the app choices */
+   if (ask)
+     {
+diff --git a/tests/test_openuri.py b/tests/test_openuri.py
+index 686df1b..578a02e 100644
+--- a/tests/test_openuri.py
++++ b/tests/test_openuri.py
+@@ -176,6 +176,41 @@ class TestOpenURI:
+         method_calls = mock_intf.GetMethodCalls("ChooseApplication")
+         assert len(method_calls) == 0
+ 
++    def count_choosers_for_text_file(self, dbus_con):
++        file_path = Path.home() / "openuri_mock_file"
++        file_path.write_text("openuri_mock_file")
++        fd = os.open(file_path.absolute().as_posix(), os.O_RDONLY)
++
++        request = xdp.Request(dbus_con, xdp.get_portal_iface(dbus_con, "OpenURI"))
++        response = request.call("OpenFile", parent_window="", fd=fd, options={})
++        os.close(fd)
++
++        assert response
++        assert response.response == 0
++
++        mock_intf = xdp.get_mock_iface(dbus_con)
++        return len(mock_intf.GetMethodCalls("ChooseApplication"))
++
++    def configure_default(self):
++        mimeapps = Path(os.environ["XDG_CONFIG_HOME"]) / "mimeapps.list"
++        mimeapps.write_text("[Default Applications]\ntext/plain=furrfix.desktop\n")
++
++    def test_file_configured_default(self, portals, dbus_con):
++        self.configure_default()
++        assert self.count_choosers_for_text_file(dbus_con) == 0
++
++    def test_file_configured_default_always_ask(self, portals, dbus_con):
++        self.configure_default()
++        self.enable_paranoid_mode(dbus_con, "text/plain")
++        assert self.count_choosers_for_text_file(dbus_con) == 1
++
++    def test_file_no_configured_default(self, portals, dbus_con):
++        assert self.count_choosers_for_text_file(dbus_con) == 1
++
++    def test_file_repeated_choice_still_asks(self, portals, dbus_con):
++        for i in range(1, 6):
++            assert self.count_choosers_for_text_file(dbus_con) == i
++
+     def test_file(self, portals, dbus_con, xdp_app_info):
+         app_id = xdp_app_info.app_id
+         openuri_intf = xdp.get_portal_iface(dbus_con, "OpenURI")
