@@ -13,6 +13,7 @@ enabled = [
   "etrobert/weekday",
   "lfdominguez/claude-sessions",
   "noctalia/bitwarden",
+  "raycursive/github-prs",
 ]
 
 [[plugins.source]]
@@ -34,6 +35,11 @@ location = "@community-plugins@"
 # It finds this by looking for processes named "claude", but nixpkgs' wrapper renames them.
 config_dirs = ["~/work/setup/main/modules/pkgs/claude-code-wrapped/config"]
 bar_limits = "7d"
+panel_placement = "floating"
+
+[plugin_settings."raycursive/github-prs"]
+# Each rule returns at most 50, so ask for the latest.
+rules = ["author:@me sort:updated-desc", "review-requested:@me"]
 panel_placement = "floating"
 
 [location]
@@ -102,6 +108,7 @@ end = [
   "power_profile",
   "etrobert/deploy-status:bar",
   "lfdominguez/claude-sessions:bar",
+  "raycursive/github-prs:bar",
   "control-center",
   "workspaces",
   "session",
