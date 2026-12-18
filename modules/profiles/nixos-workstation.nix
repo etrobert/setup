@@ -11,6 +11,7 @@ _: {
     in
     {
       imports = [
+        self.nixosModules.default-apps
         self.nixosModules.bluetooth
         self.nixosModules.boot-assessment
         self.nixosModules.chromium
@@ -30,7 +31,6 @@ _: {
         self.nixosModules.float-on-title
         self.nixosModules.ntfy-desktop
         self.nixosModules.file-manager
-        self.nixosModules.loupe
         self.nixosModules.kanata
         self.nixosModules.dictation
         self.nixosModules.syncthing
@@ -145,6 +145,8 @@ _: {
 
         in
         customPackages ++ externalPackages;
+
+      defaultApps = [ pkgs.loupe ];
 
       xdg.mime.defaultApplications = {
         # inode/* types describe filesystem objects rather than file
