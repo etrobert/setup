@@ -31,6 +31,7 @@ _: {
         self.nixosModules.float-on-title
         self.nixosModules.ntfy-desktop
         self.nixosModules.file-manager
+        self.nixosModules.ghostty
         self.nixosModules.kanata
         self.nixosModules.dictation
         self.nixosModules.syncthing
@@ -117,7 +118,6 @@ _: {
             audio-output-switcher
             birthdays
             lock-suspend
-            ghostty-wrapped
             helium
             open-url
             travel
