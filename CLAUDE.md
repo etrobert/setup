@@ -62,7 +62,8 @@ names, or its comments — since it can move to another host.
 rather than provide a capability, so importing one adds nothing to a host by
 itself. Flake-level: `darwinModules.nix` (darwin module class), `lib.nix`
 (`flake.lib`) and `writers.nix` (`legacyPackages.writers`). Host-level:
-`gpu.nix` (hardware traits) and `unfree.nix` (`allowedUnfreePackages`).
+`default-apps.nix` (`defaultApps`), `gpu.nix` (hardware traits) and `unfree.nix`
+(`allowedUnfreePackages`).
 
 **Builders** (`modules/builders/`) — functions that produce derivations, such as
 `wrapPackage` and our checked `writeNuBin`. A flake's `packages` output must be

@@ -11,6 +11,7 @@ _: {
     in
     {
       imports = [
+        self.nixosModules.default-apps
         self.nixosModules.bluetooth
         self.nixosModules.boot-assessment
         self.nixosModules.chromium
@@ -31,6 +32,7 @@ _: {
         self.nixosModules.ntfy-desktop
         self.nixosModules.file-manager
         self.nixosModules.loupe
+        self.nixosModules.mpv
         self.nixosModules.kanata
         self.nixosModules.dictation
         self.nixosModules.syncthing
@@ -131,7 +133,6 @@ _: {
             dmidecode
             freerdp # provides wlfreerdp
             kdePackages.okular
-            mpv
             orca-slicer
             pavucontrol
             snapshot # camera app
@@ -156,10 +157,6 @@ _: {
         "x-scheme-handler/about" = "chromium-browser.desktop";
         "x-scheme-handler/unknown" = "chromium-browser.desktop";
         "application/pdf" = "chromium-browser.desktop";
-        "video/mp4" = "mpv.desktop";
-        "video/quicktime" = "mpv.desktop";
-        "video/webm" = "mpv.desktop";
-        "video/x-matroska" = "mpv.desktop";
       };
 
       preservation.preserveAt."/persist".users.soft.directories = [
