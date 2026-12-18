@@ -79,6 +79,10 @@
       url = "github:noctalia-dev/official-plugins";
       flake = false;
     };
+    noctalia-community-plugins = {
+      url = "github:noctalia-dev/community-plugins";
+      flake = false;
+    };
     # Unreleased master, so patches from open upstream pull requests apply as is.
     khal = {
       url = "github:pimutils/khal";
