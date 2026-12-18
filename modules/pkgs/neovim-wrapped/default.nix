@@ -76,7 +76,7 @@
             ++ (lib.concatMap (plugin: plugin.extraPackages) cfg.plugins)
           );
         in
-        (pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
+        pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
           plugins = map (plugin: {
             inherit (plugin) plugin config;
             type = "lua";
@@ -88,16 +88,7 @@
             ":"
             (lib.toString path)
           ];
-        }).overrideAttrs
-          (old: {
-            # https://github.com/nix-community/neovim-nightly-overlay/pull/1491
-            # No --force, so the build fails once upstream stops shipping the duplicate entry.
-            postBuild =
-              old.postBuild
-              + lib.optionalString pkgs.stdenv.hostPlatform.isLinux /* bash */ ''
-                rm $out/share/applications/nvim.desktop
-              '';
-          });
+        };
     in
     {
       packages = {
