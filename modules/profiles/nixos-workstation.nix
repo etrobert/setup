@@ -25,6 +25,7 @@ _: {
         self.nixosModules.khal
         self.nixosModules.gnome-calendar
         self.nixosModules.darkman
+        self.nixosModules.desktop-portal
         self.nixosModules.clipboard-sync
         self.nixosModules.float-on-title
         self.nixosModules.ntfy-desktop
@@ -160,8 +161,6 @@ _: {
           application/pdf=chromium-browser.desktop
         '';
       };
-
-      xdg.portal.xdgOpenUsePortal = true;
 
       preservation.preserveAt."/persist".users.soft.directories = [
         "work" # Unpushed work, and Claude Code's config.
