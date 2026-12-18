@@ -237,7 +237,6 @@ network_speed_decimal_places = 0
 
 [widget.media]
 hide_when_no_media = true
-hide_when_idle = true
 
 [widget.battery]
 # The default, "auto", shows a wireless keyboard's charge when there is no system battery.
