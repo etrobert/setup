@@ -148,6 +148,12 @@ _: {
 
       defaultApps = [ pkgs.loupe ];
 
+      # GLib only finds a terminal for apps like Neovim through xdg-terminal-exec.
+      xdg.terminal-exec = {
+        enable = true;
+        settings.default = [ "com.mitchellh.ghostty.desktop" ];
+      };
+
       xdg.mime.defaultApplications = {
         "text/html" = "open-url.desktop";
         "x-scheme-handler/http" = "open-url.desktop";
