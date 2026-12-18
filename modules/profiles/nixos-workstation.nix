@@ -149,9 +149,6 @@ _: {
       defaultApps = [ pkgs.loupe ];
 
       xdg.mime.defaultApplications = {
-        # inode/* types describe filesystem objects rather than file
-        # contents; inode/directory is what opening a folder resolves to.
-        "inode/directory" = "org.gnome.Nautilus.desktop";
         "text/html" = "open-url.desktop";
         "x-scheme-handler/http" = "open-url.desktop";
         "x-scheme-handler/https" = "open-url.desktop";

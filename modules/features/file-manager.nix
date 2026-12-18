@@ -7,11 +7,12 @@ _: {
       # and gvfs-metadata, which stores per-file emblems and sort order.
       services.gvfs.enable = true;
 
+      defaultApps = [ pkgs.nautilus ];
+
       # Nautilus thumbnails come from gnome-desktop's factory, which runs the
       # .thumbnailer programs it finds on XDG_DATA_DIRS. niri has no desktop
       # environment to supply them, so each format needs its provider here.
       environment.systemPackages = with pkgs; [
-        nautilus
         ffmpegthumbnailer # video
         gdk-pixbuf # raster images
         librsvg # svg
