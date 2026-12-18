@@ -33,8 +33,6 @@ location = "@community-plugins@"
 [plugin_settings."lfdominguez/claude-sessions"]
 # It finds this by looking for processes named "claude", but nixpkgs' wrapper renames them.
 config_dirs = ["~/work/setup/main/modules/pkgs/claude-code-wrapped/config"]
-# The bar shows a name once ~/.claude exists too; the directory's own is wider than the bar.
-account_labels = { "~/work/setup/main/modules/pkgs/claude-code-wrapped/config" = "me" }
 bar_limits = "7d"
 panel_placement = "floating"
 
