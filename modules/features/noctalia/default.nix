@@ -37,7 +37,10 @@ let
       official-plugins = pluginSource "noctalia-official-plugins" [ "bitwarden" ];
       community-plugins = pkgs.applyPatches {
         name = "noctalia-community-plugins";
-        src = pluginSource "noctalia-community-plugins" [ "claude-sessions" ];
+        src = pluginSource "noctalia-community-plugins" [
+          "claude-sessions"
+          "github-prs"
+        ];
         patches = lib.filesystem.listFilesRecursive ../../../patches/noctalia-dev/community-plugins;
       };
 
