@@ -45,6 +45,7 @@ in
       self.darwinModules.ntfy-desktop
       self.darwinModules.github-runner
       self.darwinModules.atuin-login
+      self.darwinModules.signal
     ];
   };
 }
