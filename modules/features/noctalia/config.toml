@@ -11,6 +11,7 @@ enabled = [
   "etrobert/deploy-status",
   "etrobert/mouse-battery",
   "etrobert/weekday",
+  "lfdominguez/claude-sessions",
   "noctalia/bitwarden",
 ]
 
@@ -23,6 +24,19 @@ location = "@plugins@"
 kind = "path"
 name = "official"
 location = "@official-plugins@"
+
+[[plugins.source]]
+kind = "path"
+name = "community"
+location = "@community-plugins@"
+
+[plugin_settings."lfdominguez/claude-sessions"]
+# It finds this by looking for processes named "claude", but nixpkgs' wrapper renames them.
+config_dirs = ["~/work/setup/main/modules/pkgs/claude-code-wrapped/config"]
+# The bar shows a name once ~/.claude exists too; the directory's own is wider than the bar.
+account_labels = { "~/work/setup/main/modules/pkgs/claude-code-wrapped/config" = "me" }
+bar_limits = "7d"
+panel_placement = "floating"
 
 [location]
 address = "Berlin"
@@ -89,6 +103,7 @@ end = [
   "etrobert/mouse-battery:bar",
   "power_profile",
   "etrobert/deploy-status:bar",
+  "lfdominguez/claude-sessions:bar",
   "control-center",
   "workspaces",
   "session",
