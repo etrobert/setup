@@ -15,10 +15,8 @@ _: {
             cp ${toString desktopFiles} .
             update-desktop-database .
             mkdir --parents $out/etc/xdg
-            {
-              echo "[Default Applications]"
-              tail --lines=+2 mimeinfo.cache
-            } > $out/etc/xdg/mimeapps.list
+            substitute mimeinfo.cache $out/etc/xdg/mimeapps.list \
+              --replace-fail "MIME Cache" "Default Applications"
           '';
     in
     {
