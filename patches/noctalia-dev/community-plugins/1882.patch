@@ -1,0 +1,123 @@
+From 926421456043e94a3fa8eef61d6f738e81be3f98 Mon Sep 17 00:00:00 2001
+From: Etienne Robert <etiennerobert33@gmail.com>
+Date: Fri, 18 Dec 2026 15:21:44 +0100
+Subject: [PATCH] feat(claude-sessions): open the session when its notification
+ is clicked (1.8.0)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ claude-sessions/README.md    |  6 ++++--
+ claude-sessions/plugin.toml  |  4 ++--
+ claude-sessions/service.luau | 25 +++++++++++++++++++++----
+ claude-sessions/shared.luau  |  2 +-
+ 4 files changed, 28 insertions(+), 9 deletions(-)
+
+diff --git a/claude-sessions/README.md b/claude-sessions/README.md
+index 2d30afdb0..88ed13864 100644
+--- a/claude-sessions/README.md
++++ b/claude-sessions/README.md
+@@ -13,7 +13,8 @@ and jump to any session's terminal in one click, down to the exact kitty tab.
+ - ⚙️ **See what each session is doing.** The tool it's running (`Bash: npm test`, `Edit: src/app.ts`, …), its todo
+   progress, your last prompt, model, permission mode, context size and estimated cost.
+ - 📊 **Plan limits.** 5-hour, 7-day and per-model weekly usage (e.g. Fable) with reset countdowns.
+-- 🎯 **Jump to the terminal.** Click a session to focus its window; on kitty it lands on the exact tab or split.
++- 🎯 **Jump to the terminal.** Click a session or its notification to focus its window; on kitty it lands on the
++  exact tab or split.
+ - 📱 **Remote Control.** Sessions shared with `/remote-control` get a *remote* chip and open on claude.ai/code in
+   one click. Your Remote Control sessions on other machines show up under *Elsewhere* and notify you when they need
+   input. See [Remote Control](#remote-control).
+@@ -194,7 +195,8 @@ under **Elsewhere** at the end of that account's section:
+   mode and context use.
+ - Clicking a card opens the session on claude.ai/code. Its actions are **Open on claude.ai** and **Copy link**.
+ - Sessions waiting for you are sorted first, get a red border, turn the bar's bell red and send a
+-  *Claude needs you (elsewhere)* notification (if **Notify when a session needs you** is on).
++  *Claude needs you (elsewhere)* notification, which opens the session when clicked (if **Notify when a session
++  needs you** is on).
+ - They're in the bar tooltip and the `/cs` launcher too, but don't get dots on the bar.
+ 
+ The list is checked once a minute per account, and again whenever you open the panel, so it can lag a little behind
+diff --git a/claude-sessions/plugin.toml b/claude-sessions/plugin.toml
+index 7a66f8fed..04793c1f1 100644
+--- a/claude-sessions/plugin.toml
++++ b/claude-sessions/plugin.toml
+@@ -1,7 +1,7 @@
+ id = "lfdominguez/claude-sessions"
+ name = "Claude Sessions"
+-version = "1.7.4"
+-plugin_api = 43
++version = "1.8.0"
++plugin_api = 56
+ author = "lfdominguez"
+ icon = "brain"
+ license = "MIT"
+diff --git a/claude-sessions/service.luau b/claude-sessions/service.luau
+index ab16d3ac7..1ba1fb475 100644
+--- a/claude-sessions/service.luau
++++ b/claude-sessions/service.luau
+@@ -5,6 +5,7 @@
+ -- Sessions with Remote Control on also carry bridgeSessionId, their claude.ai/code session id.
+ -- Per-session details (title, current tool, cost, ...) come from the transcript via details.sh,
+ -- re-read only when the transcript's mtime changes. Recently closed sessions come from recent.sh.
++local shared = require("./shared.luau")
+ local PLUGIN = noctalia.pluginDir()
+ local HOME = noctalia.getenv("HOME") or ""
+ local DEFAULT_DIR = HOME .. "/.claude"
+@@ -45,6 +46,22 @@ local recentPending = false
+ local localBridges = {} -- claude.ai/code session ids of Remote Control sessions running on this machine
+ local remoteSeen = {} -- remote session id -> last status category (for notifications)
+ 
++-- Global because noctalia.notify names its handler. `target` is a local session's pid or a claude.ai URL.
++function onNotificationClick(_, target)
++  if type(target) == "string" then noctalia.runAsync({ "xdg-open", target }) return end
++  for _, s in ipairs(current) do
++    if s.pid == target then shared.focus(s) return end
++  end
++end
++
++local function notify(title, body, target)
++  noctalia.notify(title, body, {
++    actions = { { id = "default", label = "Open" } },
++    onAction = "onNotificationClick",
++    context = target,
++  })
++end
++
+ local function cfg(key, fallback)
+   local v = noctalia.getConfig(key)
+   if v == nil then return fallback end
+@@ -263,8 +280,8 @@ local function publishElsewhere()
+         local was = remoteSeen[r.id]
+         if was and was ~= "need_input" and r.category == "need_input" and cfg("notify_waiting", true) then
+           local multi = #accountList() > 1
+-          noctalia.notify("Claude needs you (elsewhere)",
+-            (multi and `[{a.label}] ` or "") .. r.title .. (r.needs ~= "" and (": " .. r.needs) or ""))
++          notify("Claude needs you (elsewhere)",
++            (multi and `[{a.label}] ` or "") .. r.title .. (r.needs ~= "" and (": " .. r.needs) or ""), r.url)
+         end
+         remoteSeen[r.id] = r.category or ""
+       end
+@@ -382,11 +399,11 @@ local function track(sessions)
+     local t = tracked[s.pid]
+     if t then
+       if t.status ~= "waiting" and s.status == "waiting" and cfg("notify_waiting", true) then
+-        noctalia.notify("Claude needs you", label(s) .. (s.waitingFor ~= "" and (": " .. s.waitingFor) or ""))
++        notify("Claude needs you", label(s) .. (s.waitingFor ~= "" and (": " .. s.waitingFor) or ""), s.pid)
+       elseif t.status == "busy" and s.status == "idle" and cfg("notify_finished", true) and t.busySince then
+         local took = s.since - t.busySince
+         if took >= (tonumber(cfg("finished_min_minutes", 2)) or 2) * 60000 then
+-          noctalia.notify("Claude finished", `{label(s)} · {dur(took)}`)
++          notify("Claude finished", `{label(s)} · {dur(took)}`, s.pid)
+         end
+       end
+     else
+diff --git a/claude-sessions/shared.luau b/claude-sessions/shared.luau
+index 8bb7e5455..8947037e3 100644
+--- a/claude-sessions/shared.luau
++++ b/claude-sessions/shared.luau
+@@ -1,5 +1,5 @@
+ --!nonstrict
+--- Helpers shared by the panel and the launcher provider.
++-- Helpers shared by the panel, the launcher provider and the service.
+ local M = {}
+ local PLUGIN = noctalia.pluginDir()
+ local HOME = noctalia.getenv("HOME") or ""
