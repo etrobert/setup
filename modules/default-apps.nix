@@ -11,7 +11,7 @@ _: {
 
       mimeappsList =
         pkgs.runCommand "default-apps" { nativeBuildInputs = [ pkgs.desktop-file-utils ]; }
-          ''
+          /* bash */ ''
             cp ${toString desktopFiles} .
             update-desktop-database .
             mkdir --parents $out/etc/xdg
