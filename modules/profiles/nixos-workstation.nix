@@ -30,6 +30,7 @@ _: {
         self.nixosModules.float-on-title
         self.nixosModules.ntfy-desktop
         self.nixosModules.file-manager
+        self.nixosModules.loupe
         self.nixosModules.kanata
         self.nixosModules.dictation
         self.nixosModules.syncthing
@@ -129,7 +130,6 @@ _: {
             dmidecode
             freerdp # provides wlfreerdp
             kdePackages.okular
-            loupe # image viewer
             mpv
             orca-slicer
             pavucontrol
@@ -145,32 +145,22 @@ _: {
         in
         customPackages ++ externalPackages;
 
-      environment = {
-        etc."xdg/mimeapps.list".text = /* ini */ ''
-          [Default Applications]
-          # inode/* types describe filesystem objects rather than file
-          # contents; inode/directory is what opening a folder resolves to.
-          inode/directory=org.gnome.Nautilus.desktop
-          x-scheme-handler/sgnl=signal.desktop
-          x-scheme-handler/signalcaptcha=signal.desktop
-          text/html=open-url.desktop
-          x-scheme-handler/http=open-url.desktop
-          x-scheme-handler/https=open-url.desktop
-          x-scheme-handler/about=chromium-browser.desktop
-          x-scheme-handler/unknown=chromium-browser.desktop
-          application/pdf=chromium-browser.desktop
-          image/avif=org.gnome.Loupe.desktop
-          image/gif=org.gnome.Loupe.desktop
-          image/heic=org.gnome.Loupe.desktop
-          image/jpeg=org.gnome.Loupe.desktop
-          image/png=org.gnome.Loupe.desktop
-          image/svg+xml=org.gnome.Loupe.desktop
-          image/webp=org.gnome.Loupe.desktop
-          video/mp4=mpv.desktop
-          video/quicktime=mpv.desktop
-          video/webm=mpv.desktop
-          video/x-matroska=mpv.desktop
-        '';
+      xdg.mime.defaultApplications = {
+        # inode/* types describe filesystem objects rather than file
+        # contents; inode/directory is what opening a folder resolves to.
+        "inode/directory" = "org.gnome.Nautilus.desktop";
+        "x-scheme-handler/sgnl" = "signal.desktop";
+        "x-scheme-handler/signalcaptcha" = "signal.desktop";
+        "text/html" = "open-url.desktop";
+        "x-scheme-handler/http" = "open-url.desktop";
+        "x-scheme-handler/https" = "open-url.desktop";
+        "x-scheme-handler/about" = "chromium-browser.desktop";
+        "x-scheme-handler/unknown" = "chromium-browser.desktop";
+        "application/pdf" = "chromium-browser.desktop";
+        "video/mp4" = "mpv.desktop";
+        "video/quicktime" = "mpv.desktop";
+        "video/webm" = "mpv.desktop";
+        "video/x-matroska" = "mpv.desktop";
       };
 
       preservation.preserveAt."/persist".users.soft.directories = [
