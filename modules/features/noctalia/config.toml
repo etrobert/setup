@@ -9,6 +9,7 @@ source = "custom"
 enabled = [
   "etrobert/birthdays",
   "etrobert/deploy-status",
+  "etrobert/mouse-battery",
   "etrobert/weekday",
   "noctalia/bitwarden",
 ]
@@ -85,6 +86,7 @@ end = [
   "volume",
   "brightness",
   "battery",
+  "etrobert/mouse-battery:bar",
   "power_profile",
   "etrobert/deploy-status:bar",
   "control-center",

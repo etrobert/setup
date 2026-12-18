@@ -81,6 +81,7 @@ let
       runtimeInputs = [
         fast-ddcutil
         pkgs.bitwarden-cli
+        pkgs.solaar
       ];
 
       checks = [ "${pkgs.noctalia}/bin/noctalia config validate ${configHome}/noctalia" ];
@@ -138,6 +139,9 @@ in
         # GNOME Calendar saves times as UTC under the store-path TZDIR:
         # https://github.com/NixOS/nixpkgs/issues/474452
         systemd.user.services.noctalia.environment.TZDIR = "/etc/zoneinfo";
+
+        # Lets solaar, run by the mouse-battery plugin, open the receiver.
+        services.udev.packages = [ pkgs.logitech-udev-rules ];
 
         # bitwarden-cli ships for the bitwarden plugin.
         preservation.preserveAt."/persist".users.soft.directories = [

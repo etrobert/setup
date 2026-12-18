@@ -1,0 +1,14 @@
+id = "etrobert/mouse-battery"
+name = "Mouse Battery"
+version = "1.0.0"
+plugin_api = 24
+author = "etrobert"
+license = "MIT"
+dependencies = ["solaar"]
+tags = ["hardware"]
+icon = "mouse"
+description = "Battery of a Logitech wireless mouse, shown once it is low."
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
