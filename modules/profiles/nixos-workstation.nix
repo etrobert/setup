@@ -159,7 +159,22 @@ _: {
         "video/quicktime" = "mpv.desktop";
         "video/webm" = "mpv.desktop";
         "video/x-matroska" = "mpv.desktop";
-      };
+      }
+      # No text/*, which would also claim text/html and text/calendar.
+      // lib.genAttrs [
+        "application/json"
+        "application/toml"
+        "application/xml"
+        "application/yaml"
+        "text/css"
+        "text/csv"
+        "text/javascript"
+        "text/markdown"
+        "text/plain"
+        "text/rust"
+        "text/vnd.trolltech.linguist" # .ts
+        "text/x-*"
+      ] (_: "org.neovim.nvim.desktop");
 
       preservation.preserveAt."/persist".users.soft.directories = [
         "work" # Unpushed work, and Claude Code's config.
