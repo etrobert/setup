@@ -114,7 +114,6 @@ _: {
             audio-output-switcher
             birthdays
             lock-suspend
-            linear
             ghostty-wrapped
             helium
             open-url
