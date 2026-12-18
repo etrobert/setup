@@ -38,6 +38,7 @@ _: {
         self.nixosModules.atuin-login
         self.nixosModules.cursor
         self.nixosModules.samsung-t7
+        self.nixosModules.signal
       ];
 
       documentation.doc.enable = false;
@@ -149,8 +150,6 @@ _: {
         # inode/* types describe filesystem objects rather than file
         # contents; inode/directory is what opening a folder resolves to.
         "inode/directory" = "org.gnome.Nautilus.desktop";
-        "x-scheme-handler/sgnl" = "signal.desktop";
-        "x-scheme-handler/signalcaptcha" = "signal.desktop";
         "text/html" = "open-url.desktop";
         "x-scheme-handler/http" = "open-url.desktop";
         "x-scheme-handler/https" = "open-url.desktop";
@@ -173,7 +172,6 @@ _: {
         ".local/state/nvim" # Undo history, marks and registers.
         ".local/state/wireplumber" # Volumes and default audio devices.
         ".config/net.imput.helium" # Browser logins, tabs and extensions.
-        ".config/Signal" # Re-linking drops this device's message history.
         ".config/whatsapp-electron" # Re-linking needs a phone QR scan.
         ".config/discord" # Login.
         ".config/spotify" # Login.

@@ -72,7 +72,6 @@ _: {
               pnpm
               python3
               shellcheck
-              signal-desktop
               sox # Voice for claude
               spotify
               telegram-desktop
