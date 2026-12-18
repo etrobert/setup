@@ -94,7 +94,18 @@ _: {
 
       security.rtkit.enable = true;
 
-      systemd.user.tmpfiles.rules = [ "d %h/.local/share/contacts 0700 - - -" ];
+      systemd.user.tmpfiles.rules =
+        let
+          userDirs = pkgs.writeText "user-dirs.dirs" ''
+            XDG_PICTURES_DIR="$HOME/Pictures"
+            XDG_VIDEOS_DIR="$HOME/Videos"
+          '';
+        in
+        [
+          "d %h/.local/share/contacts 0700 - - -"
+          # Snapshot fails to save when these folders are undeclared.
+          "L+ %h/.config/user-dirs.dirs - - - - ${userDirs}"
+        ];
 
       # NixOS workstation packages
       environment.systemPackages =
@@ -122,6 +133,7 @@ _: {
             mpv
             orca-slicer
             pavucontrol
+            snapshot # camera app
             supersonic # navidrome client
             usbutils # provides lsusb
             # Drag-and-drop monitor layout over wlr-output-management
