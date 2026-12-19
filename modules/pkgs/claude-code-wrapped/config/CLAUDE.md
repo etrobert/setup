@@ -5,9 +5,7 @@
 Étienne Robert (born 1996) — software engineer with 15 years of experience, and
 a queer creative (dance, sewing, makeup, aerials, and more). Uses Claude for
 software engineering and non-technical work. Tracks life documentation in
-Markdown files at `~/sync/doc`.
-
-On the Claude Max x20 plan.
+Markdown files at `~/sync/doc`. On the Claude Pro plan.
 
 Fluent in French and English. Lives in Berlin but does not speak German. Does
 not have a driver's license.
@@ -146,7 +144,8 @@ edits made between steps.
 Documentation holds what I said, plus a cache of facts about me that you found
 in my data (e.g. a debt buried in a PDF). Don't add your own ideas of what I
 should do. When we make a plan together, I approve every line before it goes
-into documentation.
+into documentation. In records I file (accounting, tax, forms), write only
+facts. Don't add caveats or comments on my choices; tell me those in chat.
 
 When writing docs, notes, or comments, state only what's true now. Don't record
 obsolete or superseded information — e.g. after moving a file, just give the new
