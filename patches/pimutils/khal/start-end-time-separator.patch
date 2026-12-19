@@ -1,0 +1,15 @@
+diff --git a/khal/khalendar/event.py b/khal/khalendar/event.py
+index 8fda097..32d9ad3 100644
+--- a/khal/khalendar/event.py
++++ b/khal/khalendar/event.py
+@@ -719,6 +719,10 @@ class Event:
+             else:
+                 attributes["start-end-time-style"] = ""
+ 
++        attributes["start-end-time-separator"] = ""
++        if attributes["start-end-time-style"]:
++            attributes["start-end-time-separator"] = " "
++
+         if allday:
+             attributes["end-necessary"] = ""
+             attributes["end-necessary-long"] = ""
