@@ -8,7 +8,6 @@
     specialArgs = { inherit self; };
     modules = [
       self.nixosModules.tower-configuration
-      self.nixosModules.impermanence
       self.nixosModules.nixos-workstation
       self.nixosModules.workstation
       self.nixosModules.nixos-base
