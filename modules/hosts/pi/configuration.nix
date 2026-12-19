@@ -2,7 +2,7 @@
 
 {
   flake.nixosModules.pi-configuration =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       imports = [
         self.nixosModules.pi-hardware
@@ -19,6 +19,9 @@
         # A 4K scanout buffer is ~33 MB; the default 64 MB pool fits too few.
         kernelParams = [ "cma=384M" ];
       };
+
+      # Checking every new file for duplicates is slow on the SD card.
+      nix.settings.auto-optimise-store = lib.mkForce false;
 
       networking.hostName = "pi";
 
