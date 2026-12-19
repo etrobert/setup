@@ -20,7 +20,6 @@ _: {
         self.nixosModules.zen-browser
         self.nixosModules.noctalia
         self.nixosModules.networkmanager
-        self.nixosModules.agenix
         self.nixosModules.pimsync
         self.nixosModules.himalaya
         self.nixosModules.khal
@@ -29,17 +28,14 @@ _: {
         self.nixosModules.desktop-portal
         self.nixosModules.clipboard-sync
         self.nixosModules.float-on-title
-        self.nixosModules.ntfy-desktop
         self.nixosModules.file-manager
         self.nixosModules.ghostty
         self.nixosModules.kanata
         self.nixosModules.dictation
         self.nixosModules.syncthing
         self.nixosModules.ssh-key
-        self.nixosModules.atuin-login
         self.nixosModules.cursor
         self.nixosModules.samsung-t7
-        self.nixosModules.signal
       ];
 
       documentation.doc.enable = false;

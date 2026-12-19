@@ -14,7 +14,6 @@
       self.nixosModules.radicale
       self.nixosModules.diablerie
       self.nixosModules.tailnet-services
-      inputs.agenix.nixosModules.default
     ];
   };
 }

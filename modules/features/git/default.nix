@@ -99,8 +99,7 @@
     };
 
   # Defined once and exported to both classes, as modules/unfree.nix does:
-  # flake-parts stamps a class on each, and git is imported by nixos-base and
-  # by aaron.
+  # flake-parts stamps a class on each.
   flake =
     let
       gitModule =

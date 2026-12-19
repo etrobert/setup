@@ -3,27 +3,16 @@
   inputs,
   ...
 }:
-let
-  inherit (inputs) agenix;
-in
 {
   flake.nixosConfigurations.tower = inputs.nixpkgs.lib.nixosSystem {
-    specialArgs = {
-      inherit
-        self
-        agenix
-        ;
-    };
+    specialArgs = { inherit self; };
     modules = [
       self.nixosModules.tower-configuration
       self.nixosModules.impermanence
-      self.nixosModules.nix-index
-      agenix.nixosModules.default
       self.nixosModules.nixos-workstation
       self.nixosModules.workstation
       self.nixosModules.nixos-base
       self.nixosModules.base
-      self.nixosModules.unfree
       self.nixosModules.server
       self.nixosModules.ntfy
       self.nixosModules.claude-warmup

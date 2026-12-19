@@ -8,7 +8,15 @@ _: {
         ...
       }:
       {
-        imports = [ self."${_class}Modules".neovim ];
+        imports = with self."${_class}Modules"; [
+          agenix
+          atuin-login
+          neovim
+          nix-index
+          ntfy-desktop
+          signal
+          unfree
+        ];
 
         # Workstations have neovim-wrapped anyway, so `git sci` costs them nothing.
         wrappers.git.genCommitMsg = true;

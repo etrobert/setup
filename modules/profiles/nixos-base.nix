@@ -19,14 +19,9 @@
         inputs.preservation.nixosModules.default
         auto-upgrade
         coredumpd-old-kernel
-        git
         gpu
-        mosh
         ntfy-failure-alerts
         ports
-        ssh
-        tailscale
-        tmux
       ];
 
       i18n.defaultLocale = "en_US.UTF-8";
