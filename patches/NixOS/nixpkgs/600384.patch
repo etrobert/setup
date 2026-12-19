@@ -1,16 +1,16 @@
-From 4eda95909e3db76a826dda9815b088b430e1d883 Mon Sep 17 00:00:00 2001
+From 01cb11af5697a6477cf5e855af60007e73c20e18 Mon Sep 17 00:00:00 2001
 From: Etienne Robert <etiennerobert33@gmail.com>
 Date: Thu, 10 Dec 2026 16:34:22 +0100
 Subject: [PATCH] writers.makeScriptWriter: add runtimeInputs and inheritPath
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/build-support/writers/scripts.nix | 23 +++++++++++++++++++-
- pkgs/build-support/writers/test.nix    | 30 ++++++++++++++++++++++++++
- 2 files changed, 52 insertions(+), 1 deletion(-)
+ pkgs/build-support/writers/scripts.nix | 63 +++++++++++++-------------
+ pkgs/build-support/writers/test.nix    | 42 +++++++++++++++++
+ 2 files changed, 74 insertions(+), 31 deletions(-)
 
 diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 24673d2bd6ce42..6d5a724108362a 100644
+index 24673d2bd6ce42..8f36ff1bfca9ac 100644
 --- a/pkgs/build-support/writers/scripts.nix
 +++ b/pkgs/build-support/writers/scripts.nix
 @@ -33,6 +33,10 @@ rec {
@@ -64,8 +64,118 @@ index 24673d2bd6ce42..6d5a724108362a 100644
                nativeBuildInputs = [ makeBinaryWrapper ];
                meta.mainProgram = name;
              }
+@@ -319,9 +340,7 @@ rec {
+     ```nix
+     writeBash "example"
+     {
+-      makeWrapperArgs = [
+-        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-      ];
++      runtimeInputs = [ pkgs.hello ];
+     }
+     ''
+       hello
+@@ -358,9 +377,7 @@ rec {
+     ```nix
+     writeBashBin "example"
+     {
+-      makeWrapperArgs = [
+-        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-      ];
++      runtimeInputs = [ pkgs.hello ];
+     }
+     ''
+       hello
+@@ -392,9 +409,7 @@ rec {
+     ```nix
+     writeDash "example"
+     {
+-      makeWrapperArgs = [
+-        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-      ];
++      runtimeInputs = [ pkgs.hello ];
+     }
+     ''
+       hello
+@@ -440,9 +455,7 @@ rec {
+     ```nix
+     writeDashBin "example"
+     {
+-      makeWrapperArgs = [
+-        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-      ];
++      runtimeInputs = [ pkgs.hello ];
+     }
+     ''
+       hello
+@@ -473,9 +486,7 @@ rec {
+     ```nix
+     writeFish "example"
+     {
+-      makeWrapperArgs = [
+-        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-      ];
++      runtimeInputs = [ pkgs.hello ];
+     }
+     ''
+       hello
+@@ -521,9 +532,7 @@ rec {
+     ```nix
+     writeFishBin "example"
+     {
+-      makeWrapperArgs = [
+-        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-      ];
++      runtimeInputs = [ pkgs.hello ];
+     }
+     ''
+       hello
+@@ -556,9 +565,7 @@ rec {
+     ```nix
+     writeBabashka "example"
+     {
+-      makeWrapperArgs = [
+-        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-      ];
++      runtimeInputs = [ pkgs.hello ];
+     }
+     ''
+       (require '[babashka.tasks :as tasks])
+@@ -876,9 +883,7 @@ rec {
+     ```nix
+     writeNu "example"
+       {
+-        makeWrapperArgs = [
+-          "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-        ];
++        runtimeInputs = [ pkgs.hello ];
+       }
+       ''
+         hello
+@@ -936,9 +941,7 @@ rec {
+     ```nix
+     writeNuBin "example"
+       {
+-        makeWrapperArgs = [
+-          "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-        ];
++        runtimeInputs = [ pkgs.hello ];
+       }
+       ''
+         hello
+@@ -1474,9 +1477,7 @@ rec {
+     ```nix
+     writeCosh "example"
+       {
+-        makeWrapperArgs = [
+-          "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
+-        ];
++        runtimeInputs = [ pkgs.hello ];
+       }
+       ''
+         hello exec; exit
 diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
-index 894be508c660f8..9d894bb778cd95 100644
+index 894be508c660f8..cc7d375901ace3 100644
 --- a/pkgs/build-support/writers/test.nix
 +++ b/pkgs/build-support/writers/test.nix
 @@ -1,5 +1,6 @@
@@ -75,7 +185,7 @@ index 894be508c660f8..9d894bb778cd95 100644
    lib,
    guile-lib,
    akkuPackages,
-@@ -670,6 +671,35 @@ recurseIntoAttrs {
+@@ -670,6 +671,47 @@ recurseIntoAttrs {
          ''
      );
  
@@ -106,6 +216,18 @@ index 894be508c660f8..9d894bb778cd95 100644
 +          echo "success"
 +        fi
 +      ''
++    );
++
++    no-inherit-path-nu = expectSuccess (
++      writeNu "test-writers-wrapping-no-inherit-path-nu"
++        {
++          runtimeInputs = [ hello ];
++          inheritPath = false;
++        }
++        ''
++          let externals = which --all hello ls | where type == external | get command
++          if $externals == [ hello ] { print "success" }
++        ''
 +    );
 +
      no-empty-wrapper =
