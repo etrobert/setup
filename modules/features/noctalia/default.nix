@@ -38,7 +38,13 @@ let
       community-plugins = pkgs.applyPatches {
         name = "noctalia-community-plugins";
         src = pluginSource "noctalia-community-plugins" [ "claude-sessions" ];
-        patches = lib.filesystem.listFilesRecursive ../../../patches/noctalia-dev/community-plugins;
+        # Every pull request bumps the version in plugin.toml, so two to the same plugin conflict there.
+        patches = map (
+          patch:
+          pkgs.runCommand (baseNameOf patch) { nativeBuildInputs = [ pkgs.patchutils ]; } ''
+            filterdiff --exclude='*/plugin.toml' ${patch} > $out
+          ''
+        ) (lib.filesystem.listFilesRecursive ../../../patches/noctalia-dev/community-plugins);
       };
 
       wallpaper = ./saint-levant.jpg;
