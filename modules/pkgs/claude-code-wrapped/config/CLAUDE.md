@@ -144,8 +144,7 @@ edits made between steps.
 Documentation holds what I said, plus a cache of facts about me that you found
 in my data (e.g. a debt buried in a PDF). Don't add your own ideas of what I
 should do. When we make a plan together, I approve every line before it goes
-into documentation. In records I file (accounting, tax, forms), write only
-facts. Don't add caveats or comments on my choices; tell me those in chat.
+into documentation.
 
 When writing docs, notes, or comments, state only what's true now. Don't record
 obsolete or superseded information — e.g. after moving a file, just give the new
