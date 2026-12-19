@@ -108,6 +108,8 @@ _: {
           "L+ %h/.config/user-dirs.dirs - - - - ${userDirs}"
         ];
 
+      allowedUnfreePackages = [ "spotify" ];
+
       # NixOS workstation packages
       environment.systemPackages =
         let
@@ -132,6 +134,7 @@ _: {
             orca-slicer
             pavucontrol
             snapshot # camera app
+            spotify
             supersonic # navidrome client
             usbutils # provides lsusb
             # Drag-and-drop monitor layout over wlr-output-management

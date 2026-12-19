@@ -27,7 +27,6 @@ _: {
           "discord-unwrapped"
           "github-copilot-cli"
           "notion-app"
-          "spotify"
         ];
 
         environment.systemPackages =
@@ -83,7 +82,6 @@ _: {
               python3
               shellcheck
               sox # Voice for claude
-              spotify
               telegram-desktop
               timg
               unzip
