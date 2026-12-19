@@ -30,8 +30,12 @@
         loader = {
           systemd-boot = {
             enable = true;
-            # The UEFI shell's name for the Windows ESP; `map -c` in the shell lists them.
-            windows."11".efiDeviceHandle = "FS1";
+            windows."11" = {
+              # The UEFI shell's name for the Windows ESP; `map -c` in the shell lists them.
+              efiDeviceHandle = "FS1";
+              # Sorts above the "nixos" entries.
+              sortKey = "a_windows";
+            };
           };
           efi.canTouchEfiVariables = true;
         };
