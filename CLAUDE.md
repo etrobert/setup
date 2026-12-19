@@ -43,9 +43,7 @@ agenix (secrets).
 
 **Profiles** (`modules/profiles/`) — composite modules describing what a host
 _is_: a baseline or a role. A profile bundles features and may import other
-profiles. `base` and `workstation` are shared with darwin, so they import
-features through `self."${_class}Modules"`; what exists on one platform only
-goes in `nixos-base` or `nixos-workstation`.
+profiles.
 
 **Features** (`modules/features/`) — one self-contained capability per file,
 exposing `flake.nixosModules.<name>`. Imported by a host directly, or by a
