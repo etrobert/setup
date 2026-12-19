@@ -37,7 +37,10 @@ let
       official-plugins = pluginSource "noctalia-official-plugins" [ "bitwarden" ];
       community-plugins = pkgs.applyPatches {
         name = "noctalia-community-plugins";
-        src = pluginSource "noctalia-community-plugins" [ "claude-sessions" ];
+        src = pluginSource "noctalia-community-plugins" [
+          "claude-sessions"
+          "github-prs"
+        ];
         # Every pull request bumps the version in plugin.toml, so two to the same plugin conflict there.
         patches = map (
           patch:
