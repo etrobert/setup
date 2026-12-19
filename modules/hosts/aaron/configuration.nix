@@ -169,6 +169,7 @@ _: {
           "helium-browser"
           "orcaslicer"
           "sonos"
+          "spotify"
           "vlc"
           "whatsapp"
           "zen"

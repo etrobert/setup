@@ -9,7 +9,7 @@
   }
   {
     name = "Spotify";
-    path = "/Applications/Nix Apps/Spotify.app";
+    path = "/Applications/Spotify.app";
   }
   {
     name = "System Settings";
