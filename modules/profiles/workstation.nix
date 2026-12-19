@@ -27,7 +27,6 @@ _: {
               aichat-wrapped
               claude-code-wrapped
               alacritty-wrapped
-              neovim-wrapped
               vscode-wrapped
               gen-commit-msg
               git-find-commit
