@@ -15,7 +15,6 @@
       self.nixosModules.syncthing
       self.nixosModules.atuin-login
       self.nixosModules.tailscale-exit-node
-      inputs.agenix.nixosModules.default
     ];
   };
 }

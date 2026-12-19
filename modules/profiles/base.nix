@@ -1,8 +1,10 @@
-_: {
+{ inputs, ... }:
+{
   flake = rec {
     nixosModules.base =
       {
         self,
+        _class,
         pkgs,
         lib,
         ...
@@ -13,6 +15,15 @@ _: {
         prettierrc = pkgs.writeText "prettierrc.json" (builtins.toJSON { proseWrap = "always"; });
       in
       {
+        imports = with self."${_class}Modules"; [
+          inputs.agenix."${_class}Modules".default
+          git
+          mosh
+          ssh
+          tailscale
+          tmux
+        ];
+
         nix.settings = {
           experimental-features = [
             "nix-command"
