@@ -32,7 +32,6 @@
       self.nixosModules.llama-cpp
       self.nixosModules.whisper-server
       self.nixosModules.tailnet-services
-      self.nixosModules.node-exporter
       self.nixosModules.smartctl-exporter
       self.nixosModules.metrics
       self.nixosModules.dispatch

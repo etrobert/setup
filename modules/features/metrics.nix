@@ -3,7 +3,12 @@
 { self, ... }:
 {
   flake.nixosModules.metrics =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       nodeExporterDashboard = pkgs.fetchurl {
         url = "https://grafana.com/api/dashboards/1860/revisions/45/download";
@@ -59,12 +64,9 @@
               job_name = "node";
               static_configs = [
                 {
-                  # Every host importing node-exporter.
-                  targets = map (host: "${host}:${toString (exporters host).node.port}") [
-                    "tower"
-                    "pi"
-                    "leod"
-                  ];
+                  targets = map (host: "${host}:${toString (exporters host).node.port}") (
+                    lib.attrNames self.nixosConfigurations
+                  );
                 }
               ];
             }

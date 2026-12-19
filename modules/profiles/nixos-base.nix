@@ -20,6 +20,7 @@
         auto-upgrade
         coredumpd-old-kernel
         gpu
+        node-exporter
         ntfy-failure-alerts
         ports
       ];
