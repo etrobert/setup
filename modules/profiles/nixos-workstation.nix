@@ -168,7 +168,6 @@ _: {
         ".local/share/keyrings"
         ".local/share/zoxide" # Directory history for z.
         ".local/share/direnv" # Allowed .envrc files.
-        ".local/state/nvim" # Undo history, marks and registers.
         ".local/state/wireplumber" # Volumes and default audio devices.
         ".config/net.imput.helium" # Browser logins, tabs and extensions.
         ".config/whatsapp-electron" # Re-linking needs a phone QR scan.
