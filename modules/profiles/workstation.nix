@@ -3,10 +3,13 @@ _: {
     nixosModules.workstation =
       {
         self,
+        _class,
         pkgs,
         ...
       }:
       {
+        imports = [ self."${_class}Modules".neovim ];
+
         # Workstations have neovim-wrapped anyway, so `git sci` costs them nothing.
         wrappers.git.genCommitMsg = true;
 

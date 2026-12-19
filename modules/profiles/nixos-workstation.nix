@@ -19,7 +19,6 @@ _: {
         self.nixosModules.firefox
         self.nixosModules.zen-browser
         self.nixosModules.noctalia
-        self.nixosModules.neovim
         self.nixosModules.networkmanager
         self.nixosModules.agenix
         self.nixosModules.pimsync
