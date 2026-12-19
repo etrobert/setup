@@ -164,6 +164,11 @@ _: {
 
       homebrew = {
         enable = true;
+        onActivation = {
+          # Without it, upgrade compares against a stale catalogue.
+          autoUpdate = true;
+          upgrade = true;
+        };
         casks = [
           "claude"
           "helium-browser"
