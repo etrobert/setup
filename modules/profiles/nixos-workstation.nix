@@ -12,6 +12,7 @@ _: {
     {
       imports = [
         self.nixosModules.default-apps
+        self.nixosModules.impermanence
         self.nixosModules.bluetooth
         self.nixosModules.boot-assessment
         self.nixosModules.chromium

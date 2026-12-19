@@ -8,7 +8,6 @@
     specialArgs = { inherit self; };
     modules = [
       self.nixosModules.leod-configuration
-      self.nixosModules.impermanence
       self.nixosModules.tank-mount
       self.nixosModules.ankama-launcher
       self.nixosModules.node-exporter
