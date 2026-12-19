@@ -7,8 +7,6 @@ a queer creative (dance, sewing, makeup, aerials, and more). Uses Claude for
 software engineering and non-technical work. Tracks life documentation in
 Markdown files at `~/sync/doc`.
 
-On the Claude Max x20 plan.
-
 Fluent in French and English. Lives in Berlin but does not speak German. Does
 not have a driver's license.
 
