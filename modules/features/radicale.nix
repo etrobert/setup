@@ -1,6 +1,12 @@
 _: {
   flake.nixosModules.radicale =
     { config, pkgs, ... }:
+    let
+      gitignore = pkgs.writeText "radicale-gitignore" ''
+        .Radicale.*
+        !.Radicale.props
+      '';
+    in
     {
       # Fixed, for a reverse proxy configured outside this flake.
       ports.radicale = 5232;
@@ -25,7 +31,7 @@ _: {
             collection_by_map = true;
             permit_create_map = true;
           };
-          storage.hook = "git add --all && (git diff --cached --quiet || git -c user.name=%(actor)s -c user.email= commit --quiet --message %(request)s)";
+          storage.hook = "git add --all && (git diff --cached --quiet || git -c user.name=%(actor)s -c user.email= commit --message %(request)s)";
         };
       };
 
@@ -34,7 +40,7 @@ _: {
         preStart = /* bash */ ''
           cd /var/lib/radicale/collections
           git init --quiet
-          printf '%s\n' '.Radicale.*' '!.Radicale.props' > .gitignore
+          install --mode=640 ${gitignore} .gitignore
         '';
       };
     };
