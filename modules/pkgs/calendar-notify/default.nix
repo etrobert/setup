@@ -1,4 +1,5 @@
-_: {
+{ self, ... }:
+{
   perSystem =
     {
       pkgs,
@@ -21,7 +22,7 @@ _: {
           pkgs.coreutils
           pkgs.diffutils
           pkgs.git
-          (pkgs.writeShellScriptBin "ntfy" ''printf '%s\n' "''${@: -3:1}" "''${@: -1}"'')
+          (pkgs.writeShellScriptBin "ntfy" ''printf '%s\n' "$NTFY_TOPIC" "''${@: -3:1}" "''${@: -1}"'')
         ];
         text = builtins.readFile ./test.sh;
       };
@@ -33,6 +34,7 @@ _: {
           pkgs.git
           self'.packages.ntfy-wrapped
         ];
+        env.NTFY_URL = self.lib.ntfyUrl;
         # Runs inside Radicale's service, whose user cannot read the login ntfy-wrapped uses.
         run = [
           ''NTFY_USER="soft:$(< "$CREDENTIALS_DIRECTORY/ntfy-password")"''

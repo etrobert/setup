@@ -1,5 +1,6 @@
-"""Notify about Amilcar's changes to Famille in the last commit of Radicale's history."""
+"""Notify the other person about changes to Famille in the last commit of Radicale's history."""
 
+import os
 import subprocess
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -8,6 +9,8 @@ import icalendar
 
 FAMILLE = "collection-root/soft/famille/*.ics"
 BERLIN = ZoneInfo("Europe/Berlin")
+# Each author's name, and the ntfy topic of the other person.
+AUTHORS = {"soft": ("Étienne", "amilcar"), "amilcar": ("Amílcar", "home")}
 
 
 def git(*args):
@@ -52,19 +55,20 @@ def changes(old, new):
 
 
 def notify(verb, event, lines):
-    title = f"Amilcar {verb} an event"
+    author = git("log", "-1", "--format=%an").strip()
+    name, topic = AUTHORS[author]
+    title = f"{name} {verb} an event"
     message = "\n".join([event.get("SUMMARY", "Untitled"), *lines])
     subprocess.run(
         ["ntfy", "publish", "--quiet", "--tags=calendar", f"--title={title}", "--", message],
         check=True,
+        env=os.environ | {"NTFY_TOPIC": f"{os.environ['NTFY_URL']}/{topic}"},
         # Radicale blocks every calendar request until this returns.
         timeout=10,
     )
 
 
 def main():
-    if git("log", "-1", "--format=%an").strip() != "amilcar":
-        return
     diff = git("diff", "--name-status", "--no-renames", "HEAD~", "HEAD", "--", FAMILLE)
     for line in diff.splitlines():
         status, path = line.split("\t")
