@@ -40,7 +40,7 @@ _: {
         preStart = /* bash */ ''
           cd /var/lib/radicale/collections
           git init --quiet
-          install --mode=640 ${gitignore} .gitignore
+          cat ${gitignore} > .gitignore
         '';
       };
     };
