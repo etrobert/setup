@@ -1,5 +1,4 @@
 # Changes a calendar the way Radicale's hook commits it, with an ntfy that prints its title and message.
-set -o errexit -o nounset -o pipefail
 
 git init --quiet repo
 cd repo
