@@ -29,7 +29,7 @@ later=("DTSTART;TZID=Europe/Berlin:20261224T200000" "DTEND;TZID=Europe/Berlin:20
 echo "added, in Berlin time"
 calendar "$(event SUMMARY:Dîner "${utc[@]}")"
 expect amilcar << 'EOF'
---title=Famille: Amilcar added an event
+--title=Amilcar added an event
 Dîner
 Thu 24 Dec, 19:00–23:00
 EOF
@@ -37,7 +37,7 @@ EOF
 echo "moved to a later time"
 calendar "$(event SUMMARY:Dîner "${later[@]}")"
 expect amilcar << 'EOF'
---title=Famille: Amilcar changed an event
+--title=Amilcar changed an event
 Dîner
 Thu 24 Dec, 19:00–23:00 → Thu 24 Dec, 20:00–23:00
 EOF
@@ -57,7 +57,7 @@ expect soft < /dev/null
 calendar "$(event "${weekly[@]}")" \
   "$(event SUMMARY:Danse RECURRENCE-ID:20261208T170000Z DTSTART:20261208T190000Z DTEND:20261208T200000Z)"
 expect amilcar << 'EOF'
---title=Famille: Amilcar changed an event
+--title=Amilcar changed an event
 Danse
 Tue 8 Dec, 20:00–21:00
 EOF
@@ -67,7 +67,7 @@ calendar "$(event "SUMMARY:Les chats" "DTSTART;VALUE=DATE:20261211" "DTEND;VALUE
 expect soft < /dev/null
 rm $famille/1.ics
 expect amilcar << 'EOF'
---title=Famille: Amilcar deleted an event
+--title=Amilcar deleted an event
 Les chats
 Fri 11 Dec – Wed 16 Dec
 EOF
