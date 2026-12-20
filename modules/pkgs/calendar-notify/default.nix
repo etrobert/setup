@@ -2,7 +2,6 @@ _: {
   perSystem =
     {
       pkgs,
-      lib,
       self',
       ...
     }:
@@ -17,7 +16,6 @@ _: {
           pkgs.git
           self'.packages.ntfy-wrapped
         ];
-        platforms = lib.platforms.all;
       };
     };
 }
