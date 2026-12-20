@@ -1,4 +1,5 @@
-_: {
+{ self, ... }:
+{
   flake.nixosModules.radicale =
     { config, pkgs, ... }:
     let
@@ -31,12 +32,15 @@ _: {
             collection_by_map = true;
             permit_create_map = true;
           };
-          storage.hook = "git add --all && (git diff --cached --quiet || git -c user.name=%(actor)s -c user.email= commit --message %(request)s)";
+          storage.hook = "git add --all && if ! git diff --cached --quiet; then git -c user.name=%(actor)s -c user.email= commit --message %(request)s && calendar-notify; fi";
         };
       };
 
       systemd.services.radicale = {
-        path = [ pkgs.git ];
+        path = [
+          pkgs.git
+          self.packages.${pkgs.stdenv.hostPlatform.system}.calendar-notify
+        ];
         preStart = /* bash */ ''
           cd /var/lib/radicale/collections
           git init --quiet
