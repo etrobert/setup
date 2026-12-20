@@ -36,7 +36,7 @@ echo "added, in Berlin time"
 calendar "$(event SUMMARY:Dîner "${utc[@]}")"
 expect amilcar << 'EOF'
 test/home
---title=Amilcar added an event
+--title=Amílcar added an event
 Dîner
 Thu 24 Dec, 19:00–23:00
 EOF
@@ -45,7 +45,7 @@ echo "moved to a later time"
 calendar "$(event SUMMARY:Dîner "${later[@]}")"
 expect amilcar << 'EOF'
 test/home
---title=Amilcar changed an event
+--title=Amílcar changed an event
 Dîner
 Thu 24 Dec, 19:00–23:00 → Thu 24 Dec, 20:00–23:00
 EOF
@@ -71,7 +71,7 @@ calendar "$(event "${weekly[@]}")" \
   "$(event SUMMARY:Danse RECURRENCE-ID:20261208T170000Z DTSTART:20261208T190000Z DTEND:20261208T200000Z)"
 expect amilcar << 'EOF'
 test/home
---title=Amilcar changed an event
+--title=Amílcar changed an event
 Danse
 Tue 8 Dec, 20:00–21:00
 EOF
@@ -82,7 +82,7 @@ commit soft
 rm $famille/1.ics
 expect amilcar << 'EOF'
 test/home
---title=Amilcar deleted an event
+--title=Amílcar deleted an event
 Les chats
 Fri 11 Dec – Wed 16 Dec
 EOF

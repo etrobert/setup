@@ -10,7 +10,7 @@ import icalendar
 FAMILLE = "collection-root/soft/famille/*.ics"
 BERLIN = ZoneInfo("Europe/Berlin")
 # Each author's name, and the ntfy topic of the other person.
-AUTHORS = {"soft": ("Étienne", "amilcar"), "amilcar": ("Amilcar", "home")}
+AUTHORS = {"soft": ("Étienne", "amilcar"), "amilcar": ("Amílcar", "home")}
 
 
 def git(*args):
