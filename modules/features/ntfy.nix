@@ -4,14 +4,14 @@
 #   flake; every topic needs a login.
 # - `ntfy-client`: the ntfy CLI, with the topic and login pre-set.
 # - `ntfy-desktop` (subscriber): a Linux user service that subscribes to the
-#   topic and surfaces each message as a desktop notification.
+#   topics and surfaces each message as a desktop notification.
 #
 # No Home Assistant wiring here — this is just the transport. Test with:
 #   ntfy publish "hello"
 { self, ... }:
 let
   host = "peira";
-  topic = "home";
+  topics = "home,famille";
   url = self.nixosConfigurations.${host}.config.services.ntfy-sh.settings.base-url;
 
   ntfyClient =
@@ -49,8 +49,12 @@ in
               behind-proxy = true;
 
               auth-default-access = "deny-all";
-              # The hash of a long random password, safe to publish.
-              auth-users = [ "soft:$2a$10$TVUfVrwfXR64UjJ2nhDVQ.3FN2b.7mOFt6/oqn9hh270Ax.MgnMdq:admin" ];
+              # Hashes of long random passwords, safe to publish.
+              auth-users = [
+                "soft:$2a$10$TVUfVrwfXR64UjJ2nhDVQ.3FN2b.7mOFt6/oqn9hh270Ax.MgnMdq:admin"
+                "amilcar:$2a$10$NuvNdBVaNlURX87yfL48U.l/2QtdDsC8AOWdOM6V7beD1/E7JgUcm:user"
+              ];
+              auth-access = [ "amilcar:famille:read-write" ];
 
               # iOS forbids the long-lived background connection ntfy uses on
               # Android, so the only way to wake the iOS app is Apple's push service
@@ -155,7 +159,7 @@ in
             partOf = [ "graphical-session.target" ];
             wantedBy = [ "graphical-session.target" ];
             serviceConfig = {
-              ExecStart = "${lib.getExe ntfy-wrapped} subscribe ${url}/${topic} ${lib.getExe ntfyNotify}";
+              ExecStart = "${lib.getExe ntfy-wrapped} subscribe ${url}/${topics} ${lib.getExe ntfyNotify}";
               Restart = "always";
               RestartSec = 10;
             };
@@ -168,7 +172,7 @@ in
       ntfy-client = ntfyClient;
 
       # macOS counterpart of ntfy-desktop: a launchd user agent that subscribes to
-      # the same topic and posts each message to Notification Center via osascript
+      # the same topics and posts each message to Notification Center via osascript
       # (matching modules/pkgs/claude-code-wrapped/_scripts/claude-rate-limit-notify.nix).
       ntfy-desktop =
         { lib, pkgs, ... }:
@@ -191,7 +195,7 @@ in
               ProgramArguments = [
                 (lib.getExe ntfy-wrapped)
                 "subscribe"
-                "${url}/${topic}"
+                "${url}/${topics}"
                 "${ntfyNotify}"
               ];
               KeepAlive = true;
