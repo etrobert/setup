@@ -31,6 +31,8 @@
             type = "csv";
             collection_by_map = true;
             permit_create_map = true;
+            # Lets each user pick their own name and color for a calendar shared with them.
+            permit_properties_overlay = true;
           };
           storage.hook = "git add --all && if ! git diff --cached --quiet; then git -c user.name=%(actor)s -c user.email= commit --message %(request)s && calendar-notify; fi";
         };
