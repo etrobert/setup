@@ -46,6 +46,7 @@ def main [
     url: string
     c411_key: path
     ntfy_url: string
+    ntfy_password: path
     transmission_port: int
     recyclarr_config: path
 ] {
@@ -125,6 +126,11 @@ def main [
         onManualInteractionRequired: true
         fields: [
             {name: serverUrl, value: $ntfy_url}
+            {name: userName, value: machines}
+            {
+                name: password
+                value: (open --raw $ntfy_password)
+            }
             {
                 name: topics
                 value: [home]

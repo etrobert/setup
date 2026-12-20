@@ -24,6 +24,12 @@
           tmux
         ];
 
+        # For ntfy-wrapped.
+        age.secrets.ntfy-password = {
+          file = ../../secrets/ntfy-password.age;
+          owner = "soft";
+        };
+
         nix.settings = {
           experimental-features = [
             "nix-command"

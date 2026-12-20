@@ -1,7 +1,7 @@
 # Self-hosted ntfy notification bus.
 #
-# - `ntfy` (server): reachable only over Tailscale (the port is opened on
-#   tailscale0 only — never the LAN or WAN).
+# - `ntfy` (server): public, through a reverse proxy configured outside this
+#   flake; every topic needs a login.
 # - `ntfy-desktop` (subscriber): a Linux user service that subscribes to the
 #   topic and surfaces each message as a desktop notification.
 #
@@ -23,30 +23,35 @@ in
         port = config.ports.ntfy;
       in
       {
-        # Fixed: the phone subscribes to the base URL, port included.
+        # Fixed, for a reverse proxy configured outside this flake.
         ports.ntfy = 2586;
 
         services.ntfy-sh = {
           enable = true;
           settings = {
-            base-url = "http://${host}:${toString port}";
+            base-url = "https://ntfy.etiennerobert.com";
             listen-http = ":${toString port}";
+            behind-proxy = true;
+
+            auth-default-access = "deny-all";
+            # Hashes of long random passwords, safe to publish.
+            auth-users = [
+              "soft:$2a$10$TVUfVrwfXR64UjJ2nhDVQ.3FN2b.7mOFt6/oqn9hh270Ax.MgnMdq:admin"
+              "machines:$2a$10$HIQDMfpQe0Hsofh3DNPTbebpPFkbI/RKGx6.5a2P6Va68QkHHpnNa:user"
+            ];
+            auth-access = [ "machines:${topic}:read-write" ];
 
             # iOS forbids the long-lived background connection ntfy uses on
             # Android, so the only way to wake the iOS app is Apple's push service
             # (APNs) — which only ntfy.sh's infrastructure can reach. Forward a
             # content-free poll request to ntfy.sh so it relays an APNs wake to the
-            # phone, which then fetches the real message from us over Tailscale.
+            # phone, which then fetches the real message from us.
             # The upstream sees only a SHA-256 of the topic URL and the message ID
             # (body is a generic "New message") — never our titles, bodies, or
             # attachments. Free tier (~250 msg/day) is ample for personal use.
             upstream-base-url = "https://ntfy.sh";
           };
         };
-
-        # Expose ntfy to the tailnet only. Within the tailnet topics are open
-        # (no auth), which is acceptable for personal use.
-        networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ port ];
       };
 
     nixosModules.ntfy-desktop =
@@ -57,6 +62,8 @@ in
         ...
       }:
       let
+        inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) ntfy-wrapped;
+
         # Turn an ntfy message into a desktop notification. ntfy passes the
         # message fields in via the environment when it runs this per message,
         # but only as title/message/priority/tags — an action's URL is
@@ -140,7 +147,7 @@ in
           partOf = [ "graphical-session.target" ];
           wantedBy = [ "graphical-session.target" ];
           serviceConfig = {
-            ExecStart = "${lib.getExe pkgs.ntfy-sh} subscribe ${url}/${topic} ${lib.getExe ntfyNotify}";
+            ExecStart = "${lib.getExe ntfy-wrapped} subscribe ${url}/${topic} ${lib.getExe ntfyNotify}";
             Restart = "always";
             RestartSec = 10;
           };
@@ -153,6 +160,8 @@ in
     darwinModules.ntfy-desktop =
       { lib, pkgs, ... }:
       let
+        inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) ntfy-wrapped;
+
         ntfyNotify = pkgs.writeShellScript "ntfy-notify" ''
           # Pass title/body as argv so quotes/backslashes/newlines in the ntfy
           # message can't break or inject into the AppleScript.
@@ -170,7 +179,7 @@ in
         launchd.user.agents.ntfy-notify = {
           serviceConfig = {
             ProgramArguments = [
-              (lib.getExe pkgs.ntfy-sh)
+              (lib.getExe ntfy-wrapped)
               "subscribe"
               "${url}/${topic}"
               "${ntfyNotify}"

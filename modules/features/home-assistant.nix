@@ -266,6 +266,8 @@
               platform = "rest";
               name = "ntfy_home";
               resource = self.lib.ntfyUrl;
+              username = "machines";
+              password = "!include /run/credentials/home-assistant.service/ntfy-password";
               method = "POST_JSON";
               message_param_name = "message";
               title_param_name = "title";
@@ -298,6 +300,9 @@
           };
         };
       };
+
+      systemd.services.home-assistant.serviceConfig.LoadCredential =
+        "ntfy-password:${config.age.secrets.ntfy-password.path}";
 
       services.tsnsrv.services.home.toURL = "http://127.0.0.1:${toString port}";
     };

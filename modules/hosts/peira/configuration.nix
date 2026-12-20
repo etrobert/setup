@@ -20,6 +20,7 @@ _: {
         firewall.interfaces.eth0.allowedTCPPorts = [
           config.ports.radicale
           config.ports.diablerie
+          config.ports.ntfy
         ];
       };
 
