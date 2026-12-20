@@ -711,7 +711,7 @@ binds {
     Mod+P { screenshot; }
     Mod+Ctrl+P hotkey-overlay-title="Copy Text from Screen Region: ocr-region" { spawn "ocr-region"; }
     Mod+Alt+P { spawn "window-screenshot"; }
-    Mod+Shift+S hotkey-overlay-title="Annotate a Screen Region: noctalia" { spawn "noctalia" "msg" "screenshot-region" "--annotate"; }
+    Mod+Shift+P hotkey-overlay-title="Annotate a Screen Region: noctalia" { spawn "noctalia" "msg" "screenshot-region" "--annotate"; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -729,5 +729,5 @@ binds {
 
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
-    Mod+Shift+P { power-off-monitors; }
+    Mod+Alt+O { power-off-monitors; }
 }
