@@ -49,9 +49,6 @@
 #                                         #   .app bundle symlink at the new wrapper binary)
 #     passthru       ? {};                 # forwarded to the derivation's passthru
 #                                         #   (e.g. niri's providedSessions)
-#     platforms      ? package.meta.platforms; # meta.platforms of the wrapper;
-#                                         #   for a package that declares none,
-#                                         #   such as a writers.* script
 #   }
 #
 # The surface grows one conversion at a time: each new wrapped package adds only
@@ -85,7 +82,6 @@
   checks ? [ ],
   postWrap ? [ ],
   passthru ? { },
-  platforms ? package.meta.platforms,
 }:
 let
   mainProgram = package.meta.mainProgram;
@@ -176,8 +172,9 @@ symlinkJoin {
   # A wrapper runs wherever what it wraps runs, and the flake filters its
   # package list on this.
   meta = {
-    inherit mainProgram platforms;
-  };
+    inherit mainProgram;
+  }
+  // lib.optionalAttrs (package.meta ? platforms) { inherit (package.meta) platforms; };
   inherit passthru;
   postBuild = ''
     ${checkScript}
