@@ -2,10 +2,12 @@
 
 import subprocess
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import icalendar
 
 FAMILLE = "collection-root/soft/famille/*.ics"
+BERLIN = ZoneInfo("Europe/Berlin")
 
 
 def git(*args):
@@ -26,6 +28,7 @@ def when(event):
         # An all-day event's end is the day after its last one.
         last = end - timedelta(days=1)
         return f"{start:%a %d %b}" + (f" – {last:%a %d %b}" if last > start else "")
+    start, end = start.astimezone(BERLIN), end.astimezone(BERLIN)
     if start.date() == end.date():
         return f"{start:%a %d %b, %H:%M}–{end:%H:%M}"
     return f"{start:%a %d %b, %H:%M} – {end:%a %d %b, %H:%M}"
