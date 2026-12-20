@@ -50,7 +50,7 @@
 #     passthru       ? {};                 # forwarded to the derivation's passthru
 #                                         #   (e.g. niri's providedSessions)
 #     platforms      ? package.meta.platforms; # meta.platforms of the wrapper;
-#                                         #   for a package that declares none,
+#                                         #   all platforms when it declares none,
 #                                         #   such as a writers.* script
 #   }
 #
@@ -85,7 +85,7 @@
   checks ? [ ],
   postWrap ? [ ],
   passthru ? { },
-  platforms ? package.meta.platforms,
+  platforms ? package.meta.platforms or lib.platforms.all,
 }:
 let
   mainProgram = package.meta.mainProgram;
