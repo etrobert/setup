@@ -1,4 +1,4 @@
-# Changes a calendar the way Radicale's hook commits it, with an ntfy that prints its topic, title and message.
+# Changes a calendar the way Radicale's hook commits it, with an ntfy that prints its topic, link, title and message.
 
 export NTFY_URL=test
 
@@ -36,6 +36,7 @@ echo "added, in Berlin time"
 calendar "$(event SUMMARY:Dîner "${utc[@]}")"
 expect amilcar << 'EOF'
 test/home
+--click=calshow:819828000
 --title=Amílcar added an event
 Dîner
 Thu 24 Dec, 19:00–23:00
@@ -45,6 +46,7 @@ echo "moved to a later time"
 calendar "$(event SUMMARY:Dîner "${later[@]}")"
 expect amilcar << 'EOF'
 test/home
+--click=calshow:819831600
 --title=Amílcar changed an event
 Dîner
 Thu 24 Dec, 19:00–23:00 → Thu 24 Dec, 20:00–23:00
@@ -58,6 +60,7 @@ echo "renamed by the other person"
 calendar "$(event SUMMARY:Apéro "${later[@]}")"
 expect soft << 'EOF'
 test/amilcar
+--click=calshow:819831600
 --title=Étienne changed an event
 Apéro
 Was called Dîner
@@ -71,6 +74,7 @@ calendar "$(event "${weekly[@]}")" \
   "$(event SUMMARY:Danse RECURRENCE-ID:20261208T170000Z DTSTART:20261208T190000Z DTEND:20261208T200000Z)"
 expect amilcar << 'EOF'
 test/home
+--click=calshow:818449200
 --title=Amílcar changed an event
 Danse
 Tue 8 Dec, 20:00–21:00
@@ -82,6 +86,7 @@ commit soft
 rm $famille/1.ics
 expect amilcar << 'EOF'
 test/home
+--click=calshow:818636400
 --title=Amílcar deleted an event
 Les chats
 Fri 11 Dec – Wed 16 Dec
