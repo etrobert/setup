@@ -1,4 +1,6 @@
-# Changes a calendar the way Radicale's hook commits it, with an ntfy that prints its title and message.
+# Changes a calendar the way Radicale's hook commits it, with an ntfy that prints its topic, title and message.
+
+export NTFY_URL=test
 
 git init --quiet repo
 cd repo
@@ -33,6 +35,7 @@ later=("DTSTART;TZID=Europe/Berlin:20261224T200000" "DTEND;TZID=Europe/Berlin:20
 echo "added, in Berlin time"
 calendar "$(event SUMMARY:Dîner "${utc[@]}")"
 expect amilcar << 'EOF'
+test/home
 --title=Amilcar added an event
 Dîner
 Thu 24 Dec, 19:00–23:00
@@ -41,6 +44,7 @@ EOF
 echo "moved to a later time"
 calendar "$(event SUMMARY:Dîner "${later[@]}")"
 expect amilcar << 'EOF'
+test/home
 --title=Amilcar changed an event
 Dîner
 Thu 24 Dec, 19:00–23:00 → Thu 24 Dec, 20:00–23:00
@@ -53,6 +57,7 @@ expect amilcar < /dev/null
 echo "renamed by the other person"
 calendar "$(event SUMMARY:Apéro "${later[@]}")"
 expect soft << 'EOF'
+test/amilcar
 --title=Étienne changed an event
 Apéro
 Was called Dîner
@@ -65,6 +70,7 @@ commit soft
 calendar "$(event "${weekly[@]}")" \
   "$(event SUMMARY:Danse RECURRENCE-ID:20261208T170000Z DTSTART:20261208T190000Z DTEND:20261208T200000Z)"
 expect amilcar << 'EOF'
+test/home
 --title=Amilcar changed an event
 Danse
 Tue 8 Dec, 20:00–21:00
@@ -75,6 +81,7 @@ calendar "$(event "SUMMARY:Les chats" "DTSTART;VALUE=DATE:20261211" "DTEND;VALUE
 commit soft
 rm $famille/1.ics
 expect amilcar << 'EOF'
+test/home
 --title=Amilcar deleted an event
 Les chats
 Fri 11 Dec – Wed 16 Dec

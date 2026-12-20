@@ -54,7 +54,10 @@ in
                 "soft:$2a$10$TVUfVrwfXR64UjJ2nhDVQ.3FN2b.7mOFt6/oqn9hh270Ax.MgnMdq:admin"
                 "amilcar:$2a$10$NuvNdBVaNlURX87yfL48U.l/2QtdDsC8AOWdOM6V7beD1/E7JgUcm:user"
               ];
-              auth-access = [ "amilcar:famille:read-write" ];
+              auth-access = [
+                "amilcar:famille:read-write"
+                "amilcar:amilcar:read-only"
+              ];
 
               # iOS forbids the long-lived background connection ntfy uses on
               # Android, so the only way to wake the iOS app is Apple's push service

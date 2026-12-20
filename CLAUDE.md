@@ -160,6 +160,9 @@ downloaded from `pull/<number>.patch`.
 `--delay 10m` (or `--at 8:30am`) to schedule delivery server-side rather than
 sleeping locally.
 
+Topics are named after who they reach: `home` for Étienne, `amilcar` for Amilcar,
+`famille` for both.
+
 ## Planning future work
 
 Plans are tracked as GitHub issues on `etrobert/setup`, not as local `.md`
