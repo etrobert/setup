@@ -14,6 +14,7 @@
       self.nixosModules.radicale
       self.nixosModules.diablerie
       self.nixosModules.tailnet-services
+      self.nixosModules.ntfy
     ];
   };
 }

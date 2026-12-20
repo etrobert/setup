@@ -13,7 +13,6 @@
       self.nixosModules.nixos-base
       self.nixosModules.base
       self.nixosModules.server
-      self.nixosModules.ntfy
       self.nixosModules.claude-warmup
       self.nixosModules.claude-remote-control
       self.nixosModules.capture

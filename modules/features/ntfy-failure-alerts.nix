@@ -31,7 +31,7 @@ _: {
           # (systemd.unit(5): dependencies cannot be reset to an empty
           # list), but a same-named drop-in in the more specific directory
           # masks the service.d/ one — so alert instances get no OnFailure
-          # and a failed alert (e.g. tower unreachable) cannot trigger
+          # and a failed alert (e.g. server unreachable) cannot trigger
           # itself.
           "etc/systemd/system/ntfy-failure@.service.d/10-ntfy-failure.conf" =
             pkgs.writeText "10-ntfy-failure-mask.conf" ''

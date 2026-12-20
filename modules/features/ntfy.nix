@@ -1,7 +1,7 @@
 # Self-hosted ntfy notification bus.
 #
-# - `ntfy` (server): runs ntfy on tower, reachable only over Tailscale (the
-#   port is opened on tailscale0 only — never the LAN or WAN).
+# - `ntfy` (server): reachable only over Tailscale (the port is opened on
+#   tailscale0 only — never the LAN or WAN).
 # - `ntfy-desktop` (subscriber): a Linux user service that subscribes to the
 #   topic and surfaces each message as a desktop notification.
 #
@@ -9,12 +9,14 @@
 #   ntfy publish "hello"
 { self, ... }:
 let
-  host = "tower";
+  host = "peira";
   topic = "home";
   url = self.nixosConfigurations.${host}.config.services.ntfy-sh.settings.base-url;
 in
 {
   flake = {
+    lib.ntfyUrl = url;
+
     nixosModules.ntfy =
       { config, ... }:
       let
@@ -45,8 +47,6 @@ in
         # Expose ntfy to the tailnet only. Within the tailnet topics are open
         # (no auth), which is acceptable for personal use.
         networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ port ];
-
-        services.tsnsrv.services.ntfy.toURL = "http://127.0.0.1:${toString port}";
       };
 
     nixosModules.ntfy-desktop =
