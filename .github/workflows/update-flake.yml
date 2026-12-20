@@ -15,8 +15,7 @@ concurrency: update-flake
 jobs:
   update:
     name: Update flake.lock
-    # Self-hosted (tower): nix is preinstalled and ntfy is only reachable from
-    # the tailnet.
+    # Self-hosted (tower): nix is preinstalled.
     runs-on: [self-hosted, Linux]
     permissions:
       contents: read

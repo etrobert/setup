@@ -84,10 +84,11 @@
               "http://127.0.0.1:${toString port}"
               config.age.secrets.c411-api-key.path
               self.lib.ntfyUrl
+              config.age.secrets.ntfy-password.path
               (toString config.ports.transmission)
               ./recyclarr.yml
             ];
-            # soft owns the c411 key.
+            # soft owns the secrets.
             User = "soft";
             # Oneshots have no start timeout by default; the wait loops would hang silently.
             TimeoutStartSec = "5min";

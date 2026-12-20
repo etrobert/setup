@@ -58,6 +58,7 @@ in
   "secrets/leod-disk-passphrase.age".publicKeys = [ leod ];
   "secrets/leod-tpm-pin.age".publicKeys = [ leod ];
   "secrets/radicale-users.age".publicKeys = allLinuxWorkstations ++ [ peira ];
+  "secrets/ntfy-password.age".publicKeys = allMachines;
   "secrets/smb-credentials.age".publicKeys = [
     tower
     leod

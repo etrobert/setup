@@ -19,6 +19,7 @@
           inputs.agenix."${_class}Modules".default
           git
           mosh
+          ntfy-client
           ssh
           tailscale
           tmux
@@ -45,7 +46,6 @@
             bash-wrapped
             fzf-wrapped
             git-worktree-add
-            ntfy-wrapped
             nushell-wrapped
             send-file
             tmux-sessionizer
