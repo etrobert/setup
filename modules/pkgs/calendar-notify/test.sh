@@ -13,15 +13,19 @@ calendar() {
   printf '%s\n' BEGIN:VCALENDAR VERSION:2.0 PRODID:test "$@" END:VCALENDAR > $famille/1.ics
 }
 
-# Commits as $1 and expects the notification on stdin.
-expect() {
+commit() {
   git add --all
   git -c user.name="$1" -c user.email= commit --quiet --allow-empty --message test
+}
+
+# Commits as $1 and expects the notification on stdin.
+expect() {
+  commit "$1"
   calendar-notify > ../sent
   diff - ../sent
 }
 
-git -c user.name=test -c user.email= commit --quiet --allow-empty --message start
+commit soft
 
 utc=(DTSTART:20261224T180000Z DTEND:20261224T220000Z)
 later=("DTSTART;TZID=Europe/Berlin:20261224T200000" "DTEND;TZID=Europe/Berlin:20261224T230000")
@@ -46,14 +50,18 @@ echo "only an alarm added"
 calendar "$(event SUMMARY:Dîner "${later[@]}" BEGIN:VALARM ACTION:DISPLAY DESCRIPTION:r TRIGGER:-PT1H END:VALARM)"
 expect amilcar < /dev/null
 
-echo "changed by someone else"
+echo "renamed by the other person"
 calendar "$(event SUMMARY:Apéro "${later[@]}")"
-expect soft < /dev/null
+expect soft << 'EOF'
+--title=Étienne changed an event
+Apéro
+Was called Dîner
+EOF
 
 echo "one occurrence moved"
 weekly=(SUMMARY:Danse RRULE:FREQ=WEEKLY DTSTART:20261201T170000Z DTEND:20261201T180000Z)
 calendar "$(event "${weekly[@]}")"
-expect soft < /dev/null
+commit soft
 calendar "$(event "${weekly[@]}")" \
   "$(event SUMMARY:Danse RECURRENCE-ID:20261208T170000Z DTSTART:20261208T190000Z DTEND:20261208T200000Z)"
 expect amilcar << 'EOF'
@@ -64,7 +72,7 @@ EOF
 
 echo "several days deleted"
 calendar "$(event "SUMMARY:Les chats" "DTSTART;VALUE=DATE:20261211" "DTEND;VALUE=DATE:20261217")"
-expect soft < /dev/null
+commit soft
 rm $famille/1.ics
 expect amilcar << 'EOF'
 --title=Amilcar deleted an event

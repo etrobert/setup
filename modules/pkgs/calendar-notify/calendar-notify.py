@@ -1,4 +1,4 @@
-"""Notify about Amilcar's changes to Famille in the last commit of Radicale's history."""
+"""Notify about changes to Famille in the last commit of Radicale's history."""
 
 import subprocess
 from datetime import datetime, timedelta
@@ -8,6 +8,7 @@ import icalendar
 
 FAMILLE = "collection-root/soft/famille/*.ics"
 BERLIN = ZoneInfo("Europe/Berlin")
+NAMES = {"soft": "Étienne", "amilcar": "Amilcar"}
 
 
 def git(*args):
@@ -52,7 +53,8 @@ def changes(old, new):
 
 
 def notify(verb, event, lines):
-    title = f"Amilcar {verb} an event"
+    author = git("log", "-1", "--format=%an").strip()
+    title = f"{NAMES[author]} {verb} an event"
     message = "\n".join([event.get("SUMMARY", "Untitled"), *lines])
     subprocess.run(
         ["ntfy", "publish", "--quiet", "--tags=calendar", f"--title={title}", "--", message],
@@ -63,8 +65,6 @@ def notify(verb, event, lines):
 
 
 def main():
-    if git("log", "-1", "--format=%an").strip() != "amilcar":
-        return
     diff = git("diff", "--name-status", "--no-renames", "HEAD~", "HEAD", "--", FAMILLE)
     for line in diff.splitlines():
         status, path = line.split("\t")

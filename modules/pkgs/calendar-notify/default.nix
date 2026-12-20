@@ -1,4 +1,5 @@
-_: {
+{ self, ... }:
+{
   perSystem =
     {
       pkgs,
@@ -33,6 +34,7 @@ _: {
           pkgs.git
           self'.packages.ntfy-wrapped
         ];
+        env.NTFY_TOPIC = "${self.lib.ntfyUrl}/famille";
         # Runs inside Radicale's service, whose user cannot read the login ntfy-wrapped uses.
         run = [
           ''NTFY_USER="soft:$(< "$CREDENTIALS_DIRECTORY/ntfy-password")"''
