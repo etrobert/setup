@@ -27,11 +27,11 @@ def when(event):
     if not isinstance(start, datetime):
         # An all-day event's end is the day after its last one.
         last = end - timedelta(days=1)
-        return f"{start:%a %d %b}" + (f" – {last:%a %d %b}" if last > start else "")
+        return f"{start:%a %-d %b}" + (f" – {last:%a %-d %b}" if last > start else "")
     start, end = start.astimezone(BERLIN), end.astimezone(BERLIN)
     if start.date() == end.date():
-        return f"{start:%a %d %b, %H:%M}–{end:%H:%M}"
-    return f"{start:%a %d %b, %H:%M} – {end:%a %d %b, %H:%M}"
+        return f"{start:%a %-d %b, %H:%M}–{end:%H:%M}"
+    return f"{start:%a %-d %b, %H:%M} – {end:%a %-d %b, %H:%M}"
 
 
 def changes(old, new):
