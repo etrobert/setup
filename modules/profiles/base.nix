@@ -19,16 +19,11 @@
           inputs.agenix."${_class}Modules".default
           git
           mosh
+          ntfy-client
           ssh
           tailscale
           tmux
         ];
-
-        # For ntfy-wrapped.
-        age.secrets.ntfy-password = {
-          file = ../../secrets/ntfy-password.age;
-          owner = "soft";
-        };
 
         nix.settings = {
           experimental-features = [
@@ -51,7 +46,6 @@
             bash-wrapped
             fzf-wrapped
             git-worktree-add
-            ntfy-wrapped
             nushell-wrapped
             send-file
             tmux-sessionizer

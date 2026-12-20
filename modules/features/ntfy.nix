@@ -2,6 +2,7 @@
 #
 # - `ntfy` (server): public, through a reverse proxy configured outside this
 #   flake; every topic needs a login.
+# - `ntfy-client`: the ntfy CLI, with the topic and login pre-set.
 # - `ntfy-desktop` (subscriber): a Linux user service that subscribes to the
 #   topic and surfaces each message as a desktop notification.
 #
@@ -12,10 +13,24 @@ let
   host = "peira";
   topic = "home";
   url = self.nixosConfigurations.${host}.config.services.ntfy-sh.settings.base-url;
+
+  ntfyClient =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.ntfy-wrapped ];
+
+      age.secrets.ntfy-password = {
+        file = ../../secrets/ntfy-password.age;
+        owner = "soft";
+      };
+    };
 in
 {
   flake = {
     lib.ntfyUrl = url;
+
+    nixosModules.ntfy-client = ntfyClient;
+    darwinModules.ntfy-client = ntfyClient;
 
     nixosModules.ntfy =
       { config, ... }:
@@ -129,9 +144,6 @@ in
         };
       in
       {
-        # The interactive ntfy CLI (with endpoint pre-set) comes from
-        # ntfy-wrapped in base.nix — not installed here to avoid a collision.
-
         systemd.user.services.ntfy-notify = {
           description = "Desktop notifications from ntfy";
 
@@ -169,9 +181,6 @@ in
         '';
       in
       {
-        # The interactive ntfy CLI (with endpoint pre-set) comes from
-        # ntfy-wrapped in base.nix — not installed here to avoid a collision.
-
         launchd.user.agents.ntfy-notify = {
           serviceConfig = {
             ProgramArguments = [
