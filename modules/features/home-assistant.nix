@@ -266,7 +266,7 @@
               platform = "rest";
               name = "ntfy_home";
               resource = self.lib.ntfyUrl;
-              username = "machines";
+              username = "soft";
               password = "!include /run/credentials/home-assistant.service/ntfy-password";
               method = "POST_JSON";
               message_param_name = "message";

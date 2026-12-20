@@ -126,7 +126,7 @@ def main [
         onManualInteractionRequired: true
         fields: [
             {name: serverUrl, value: $ntfy_url}
-            {name: userName, value: machines}
+            {name: userName, value: soft}
             {
                 name: password
                 value: (open --raw $ntfy_password)

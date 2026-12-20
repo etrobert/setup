@@ -34,12 +34,8 @@ in
             behind-proxy = true;
 
             auth-default-access = "deny-all";
-            # Hashes of long random passwords, safe to publish.
-            auth-users = [
-              "soft:$2a$10$TVUfVrwfXR64UjJ2nhDVQ.3FN2b.7mOFt6/oqn9hh270Ax.MgnMdq:admin"
-              "machines:$2a$10$HIQDMfpQe0Hsofh3DNPTbebpPFkbI/RKGx6.5a2P6Va68QkHHpnNa:user"
-            ];
-            auth-access = [ "machines:${topic}:read-write" ];
+            # The hash of a long random password, safe to publish.
+            auth-users = [ "soft:$2a$10$TVUfVrwfXR64UjJ2nhDVQ.3FN2b.7mOFt6/oqn9hh270Ax.MgnMdq:admin" ];
 
             # iOS forbids the long-lived background connection ntfy uses on
             # Android, so the only way to wake the iOS app is Apple's push service
