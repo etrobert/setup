@@ -1,6 +1,6 @@
 # Self-hosted ntfy notification bus.
 #
-# - `ntfy` (server): public, through a reverse proxy configured outside this
+# - `ntfy-server`: public, through a reverse proxy configured outside this
 #   flake; every topic needs a login.
 # - `ntfy-client`: the ntfy CLI, with the topic and login pre-set.
 # - `ntfy-desktop` (subscriber): a Linux user service that subscribes to the
@@ -32,7 +32,7 @@ in
     nixosModules = {
       ntfy-client = ntfyClient;
 
-      ntfy =
+      ntfy-server =
         { config, ... }:
         let
           port = config.ports.ntfy;
