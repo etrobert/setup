@@ -83,7 +83,7 @@
               (lib.getExe sonarr-setup)
               "http://127.0.0.1:${toString port}"
               config.age.secrets.c411-api-key.path
-              "http://127.0.0.1${config.services.ntfy-sh.settings.listen-http}"
+              self.lib.ntfyUrl
               (toString config.ports.transmission)
               ./recyclarr.yml
             ];

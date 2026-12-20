@@ -1,4 +1,5 @@
-_: {
+{ self, ... }:
+{
   flake.nixosModules.home-assistant =
     { config, ... }:
     let
@@ -264,7 +265,7 @@ _: {
               # POST_JSON to the ntfy root URL sends `{message, title, topic}`, ntfy's JSON publish format.
               platform = "rest";
               name = "ntfy_home";
-              resource = "http://localhost${config.services.ntfy-sh.settings.listen-http}";
+              resource = self.lib.ntfyUrl;
               method = "POST_JSON";
               message_param_name = "message";
               title_param_name = "title";
