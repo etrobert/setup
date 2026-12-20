@@ -52,7 +52,7 @@ def changes(old, new):
 
 
 def notify(verb, event, lines):
-    title = f"Famille: Amilcar {verb} an event"
+    title = f"Amilcar {verb} an event"
     message = "\n".join([event.get("SUMMARY", "Untitled"), *lines])
     subprocess.run(
         ["ntfy", "publish", "--quiet", "--tags=calendar", f"--title={title}", "--", message],
