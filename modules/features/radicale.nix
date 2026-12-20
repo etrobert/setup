@@ -41,6 +41,7 @@
           pkgs.git
           self.packages.${pkgs.stdenv.hostPlatform.system}.calendar-notify
         ];
+        serviceConfig.LoadCredential = "ntfy-password:${config.age.secrets.ntfy-password.path}";
         preStart = /* bash */ ''
           cd /var/lib/radicale/collections
           git init --quiet
