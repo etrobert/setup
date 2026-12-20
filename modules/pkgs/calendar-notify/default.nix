@@ -22,7 +22,7 @@
           pkgs.coreutils
           pkgs.diffutils
           pkgs.git
-          (pkgs.writeShellScriptBin "ntfy" ''printf '%s\n' "$NTFY_TOPIC" "''${@: -3:1}" "''${@: -1}"'')
+          (pkgs.writeShellScriptBin "ntfy" ''printf '%s\n' "$NTFY_TOPIC" "''${@: -4:2}" "''${@: -1}"'')
         ];
         text = builtins.readFile ./test.sh;
       };
