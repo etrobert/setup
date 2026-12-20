@@ -33,6 +33,11 @@ _: {
           pkgs.git
           self'.packages.ntfy-wrapped
         ];
+        # Runs inside Radicale's service, whose user cannot read the login ntfy-wrapped uses.
+        run = [
+          ''NTFY_USER="soft:$(< "$CREDENTIALS_DIRECTORY/ntfy-password")"''
+          "export NTFY_USER"
+        ];
       };
 
       checks.calendar-notify =
