@@ -7,6 +7,8 @@ _: {
 
       networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ config.ports.llama-cpp ];
 
+      systemd.services.llama-cpp.environment.MESA_VK_DEVICE_SELECT = "${config.gpu.computeDevice}!";
+
       services.llama-cpp = {
         enable = true;
         package = pkgs.llama-cpp-vulkan;
@@ -17,8 +19,6 @@ _: {
           };
           host = "0.0.0.0";
           port = config.ports.llama-cpp;
-          # Vulkan1 is the integrated GPU, which llama.cpp would otherwise split layers onto.
-          device = "Vulkan0";
           ctx-size = 16384;
           cache-reuse = 256;
           # The default 8 GiB host prompt cache grew by 3 GiB over 60 completions.

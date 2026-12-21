@@ -25,6 +25,16 @@ _: {
             permanently empty — noctalia has no hide-when-unavailable option.
           '';
         };
+
+        computeDevice = lib.mkOption {
+          type = lib.types.str;
+          example = "1002:7550";
+          description = ''
+            PCI vendor:device ID of the GPU that compute services run on. Vulkan
+            enumerates GPUs in an order that changes between boots, so a
+            device index can land on the integrated GPU.
+          '';
+        };
       };
     };
 }

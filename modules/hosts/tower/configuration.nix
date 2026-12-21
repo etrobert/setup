@@ -59,6 +59,9 @@
 
       wrappers.noctalia.idleLock = false;
 
+      # The RX 9070 XT.
+      gpu.computeDevice = "1002:7550";
+
       networking.networkmanager = {
         # Keep tower single-homed on the motherboard NIC; a second IP on the same
         # /24 intermittently broke Home Assistant's zeroconf startup. See #281.
