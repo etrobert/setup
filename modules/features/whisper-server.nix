@@ -26,7 +26,10 @@ _: {
 
       systemd.services.whisper-server = {
         wantedBy = [ "multi-user.target" ];
-        environment.XDG_CACHE_HOME = "/var/cache/whisper-server";
+        environment = {
+          XDG_CACHE_HOME = "/var/cache/whisper-server";
+          MESA_VK_DEVICE_SELECT = "${config.gpu.computeDevice}!";
+        };
         serviceConfig = {
           # Started before the GPU is ready, whisper-server silently falls back to the CPU.
           ExecStartPre = lib.getExe (
