@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.steam = {
+  flake.nixosModules.steam = _: {
     programs.steam.enable = true;
 
     preservation.preserveAt."/persist".users.soft.directories = [
