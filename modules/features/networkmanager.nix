@@ -11,6 +11,7 @@
         "soft"
         "iPhone de Zeus"
         "Vodafone-150C" # Vinni's
+        "Freebox-4516DC"
       ];
       pskVariable = ssid: "WIFI_PSK_" + self.lib.toScreamingSnakeCase ssid;
     in
