@@ -44,6 +44,7 @@
         ".config/zaap" # Ankama login and the launcher's game list.
         # The launcher copies its 358M AppImage here; on a tmpfs it'd take RAM.
         ".local/share/ankama-launcher"
+        ".config/unity3d" # Dofus settings.
       ];
     };
 }
