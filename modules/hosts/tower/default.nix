@@ -18,7 +18,9 @@
       self.nixosModules.capture
       self.nixosModules.github-issue-watch
       self.nixosModules.docker
-      self.nixosModules.gaming
+      self.nixosModules.ankama-launcher
+      self.nixosModules.heroic
+      self.nixosModules.steam
       self.nixosModules.fn-keys-on-focus
       self.nixosModules.screen-watch
       self.nixosModules.github-runner
