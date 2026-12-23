@@ -10,6 +10,7 @@
       self.nixosModules.leod-configuration
       self.nixosModules.tank-mount
       self.nixosModules.ankama-launcher
+      self.nixosModules.heroic
       self.nixosModules.steam
       self.nixosModules.nixos-workstation
       self.nixosModules.workstation
