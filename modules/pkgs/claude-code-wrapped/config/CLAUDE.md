@@ -24,8 +24,8 @@ tenant-law advice is available for rental disputes.
 Git repos are bare cloned at `~/work/*` with `git-project-clone`.
 
 All machines are on Tailscale; SSH in by name (`ssh tower`, `ssh leod`). Run
-builds on tower, the fastest machine. From leod, any build over a minute, even a
-mere check, runs `nix build --store ssh-ng://tower --eval-store auto --no-link`.
+builds on tower, the fastest machine. From leod, every build, even a mere check,
+runs `nix build --store ssh-ng://tower --eval-store auto --no-link`.
 
 ## Simplicity First
 
