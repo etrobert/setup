@@ -107,11 +107,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798111952,
-        "narHash": "sha256-tyTXjenZGdjN4wvEJ+9XxS163hIACFEzDjTlZcnLD80=",
+        "lastModified": 1798112110,
+        "narHash": "sha256-by11JY0VwFUAbSj4y2NfGt/7pld3q0/USUZJ/T93EwA=",
         "owner": "etrobert",
         "repo": "diablerie",
-        "rev": "8f0f988541a80278fe5e0099a42679897a9d67d6",
+        "rev": "245130a13f23c1f6031a36b5fad6fd6738adf4d8",
         "type": "github"
       },
       "original": {
