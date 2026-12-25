@@ -1,5 +1,5 @@
 # Points etrobert/nixpkgs's patched branch at the given nixpkgs commit with
-# patches/NixOS/nixpkgs/*.patch applied as commits. Run from the flake root.
+# patches/NixOS/nixpkgs/*.patch applied. Run from the flake root.
 
 fork=https://github.com/etrobert/nixpkgs.git
 branch=patched
@@ -25,23 +25,25 @@ git checkout --quiet --detach FETCH_HEAD
 for file in "${patches[@]}"; do
   filterdiff --exclude='*/nixos/doc/manual/release-notes/*' "$file" |
     patch --strip=1 --fuzz=0 --no-backup-if-mismatch
-  git add --all
-  git commit --quiet --message "$(basename "$file")"
 done
+git add --all
 
 previous=$(git ls-remote "$fork" "refs/heads/$branch" | cut --fields=1)
-if [ -n "$previous" ]; then
-  git fetch --quiet --depth 1 "$fork" "$previous"
-  if git diff --quiet "$previous" HEAD; then
-    echo "$branch already has nixpkgs $rev with these patches"
-    exit 0
-  fi
-  # The previous head as a second parent keeps the commits older locks name
-  # reachable, without a force push.
-  head=$(git commit-tree -p HEAD -p "$previous" -m "nixpkgs $rev with patches" "HEAD^{tree}")
-else
-  head=$(git rev-parse HEAD)
+git fetch --quiet --depth 1 "$fork" "$previous"
+
+# GitHub rejects pushes that change workflow files from a token without the workflow scope.
+git rm -r --quiet --cached .github
+git read-tree --prefix=.github/ "$previous:.github"
+
+tree=$(git write-tree)
+if git diff --quiet "$previous" "$tree"; then
+  echo "$branch already has nixpkgs $rev with these patches"
+  exit 0
 fi
+
+# The previous head as parent keeps the commits older locks name reachable, without a force push.
+# nixpkgs' commit is not a parent: pushing it would push its workflow files too.
+head=$(git commit-tree -p "$previous" -m "nixpkgs $rev with patches" "$tree")
 
 git push --quiet "$fork" "$head:refs/heads/$branch"
 echo "$branch is now $head"
