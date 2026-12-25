@@ -176,7 +176,8 @@ jobs:
     name: deploy
     needs: build
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    # Reads the store paths the build job left in /var/lib/ci-roots
+    runs-on: [self-hosted, Linux]
     permissions:
       contents: write
     steps:
@@ -185,5 +186,18 @@ jobs:
           # Full history so git can verify the push is a fast-forward
           fetch-depth: 0
 
-      - name: Fast-forward deploy ref
-        run: git push origin HEAD:deploy
+      # pi downloads this path instead of evaluating the flake.
+      - name: Commit pi's store path
+        run: |
+          git switch --orphan deploy-prebuilt
+          readlink /var/lib/ci-roots/pi > pi
+          git add pi
+          git -c user.name=github-actions \
+            -c user.email=github-actions@github.com \
+            commit --message "$GITHUB_SHA"
+
+      - name: Push deploy refs
+        run: >-
+          git push --atomic origin
+          "$GITHUB_SHA:refs/heads/deploy"
+          +deploy-prebuilt

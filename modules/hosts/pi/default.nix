@@ -11,6 +11,7 @@
       self.nixosModules.nixos-base
       self.nixosModules.base
       self.nixosModules.wall-display
+      self.nixosModules.prebuilt-upgrade
       self.nixosModules.syncthing
       self.nixosModules.atuin-login
       self.nixosModules.tailscale-exit-node
