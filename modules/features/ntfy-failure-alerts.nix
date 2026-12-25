@@ -4,7 +4,31 @@
 # ntfy-wrapped). Delivery is best-effort — no rate limiting and no retry; an
 # undelivered alert only leaves a failed ntfy-failure@ instance
 # (systemctl --failed).
-_: {
+{ self, ... }:
+{
+  perSystem =
+    { pkgs, ... }:
+    {
+      # An early-boot unit that fails must neither stop the boot nor go unreported.
+      checks.ntfy-failure-alerts = pkgs.testers.runNixOSTest {
+        name = "ntfy-failure-alerts";
+        node.specialArgs = { inherit self; };
+        nodes.machine = {
+          imports = [ self.nixosModules.ntfy-failure-alerts ];
+          systemd.services.early-failure = {
+            wantedBy = [ "sysinit.target" ];
+            before = [ "sysinit.target" ];
+            unitConfig.DefaultDependencies = false;
+            serviceConfig.ExecStart = "${pkgs.coreutils}/bin/false";
+          };
+        };
+        testScript = /* python */ ''
+          machine.wait_for_unit("multi-user.target", timeout=120)
+          machine.wait_until_succeeds("test $(systemctl show --property=ExecMainStartTimestampMonotonic --value ntfy-failure@early-failure.service.service) != 0", timeout=60)
+        '';
+      };
+    };
+
   flake.nixosModules.ntfy-failure-alerts =
     {
       self,
@@ -43,10 +67,14 @@ _: {
       systemd.services."ntfy-failure@" = {
         description = "ntfy alert for failed unit %i";
 
-        # A unit failing before the network is up would otherwise alert into a
-        # server that is not listening yet, failing the alert too.
-        after = [ "network-online.target" ];
-        wants = [ "network-online.target" ];
+        # Only ordered: pulling in sysinit.target, directly or through network-online.target, restarts the failed early-boot unit, in a loop.
+        unitConfig.DefaultDependencies = false;
+        after = [
+          "basic.target"
+          "network-online.target"
+        ];
+        before = [ "shutdown.target" ];
+        conflicts = [ "shutdown.target" ];
 
         scriptArgs = "%i";
         path = [ ntfy-wrapped ];
