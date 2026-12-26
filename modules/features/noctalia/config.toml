@@ -107,7 +107,7 @@ end = [
   "etrobert/mouse-battery:bar",
   "power_profile",
   "etrobert/deploy-status:bar",
-  "lfdominguez/claude-sessions:bar",
+  @claude-widget@
   "raycursive/github-prs:bar",
   "control-center",
   "workspaces",
