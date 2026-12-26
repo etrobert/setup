@@ -23,9 +23,6 @@
 
       networking.hostName = "leod"; # Define your hostname.
 
-      # The bar overflows this screen and clips the clock.
-      wrappers.noctalia.claudeWidget = false;
-
       # Intel UHD 620 (i915).
       gpu = {
         hasAv1Decode = false;

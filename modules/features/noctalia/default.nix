@@ -5,7 +5,6 @@ let
       pkgs,
       lib,
       vramWidget,
-      claudeWidget,
       idleLock,
     }:
     let
@@ -68,7 +67,6 @@ let
           --replace-fail '@community-plugins@' '${community-plugins}' \
           --replace-fail '@wallpaper@' '${wallpaper}' \
           --replace-fail '@vram-widget@' '${lib.optionalString vramWidget ''"vram",''}' \
-          --replace-fail '@claude-widget@' '${lib.optionalString claudeWidget ''"lfdominguez/claude-sessions:bar",''}' \
           --replace-fail '@idle-lock@' '${lib.optionalString idleLock ''
             [idle.behavior.lock]
             enabled = true
@@ -112,7 +110,6 @@ in
         noctalia-wrapped = makeNoctalia {
           inherit pkgs lib;
           vramWidget = true;
-          claudeWidget = true;
           idleLock = true;
         };
       };
@@ -127,12 +124,6 @@ in
       ...
     }:
     {
-      options.wrappers.noctalia.claudeWidget = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = "Whether the bar shows the Claude sessions widget.";
-      };
-
       options.wrappers.noctalia.idleLock = lib.mkOption {
         type = lib.types.bool;
         default = true;
@@ -154,7 +145,6 @@ in
           package = makeNoctalia {
             inherit pkgs lib;
             vramWidget = config.gpu.hasVramStat;
-            claudeWidget = config.wrappers.noctalia.claudeWidget;
             idleLock = config.wrappers.noctalia.idleLock;
           };
 
