@@ -114,6 +114,30 @@ end = [
   "session",
 ]
 
+# A laptop screen is too short for the full list, and overflow clips the clock.
+[bar.main.monitor.eDP-1]
+end = [
+  "temp",
+  "cpu",
+  "ram",
+  "download",
+  "media",
+  "tray",
+  "notifications",
+  "network",
+  "bluetooth",
+  "volume",
+  "brightness",
+  "battery",
+  "etrobert/mouse-battery:bar",
+  "power_profile",
+  "etrobert/deploy-status:bar",
+  "raycursive/github-prs:bar",
+  "control-center",
+  "workspaces",
+  "session",
+]
+
 # Every idle behavior ships disabled, so hosts that do not lock get nothing
 # here. No idle suspend to pair with the lock either: leod suspends on lid
 # close.
