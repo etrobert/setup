@@ -7,6 +7,7 @@ _: {
           git-wrapped
           git-worktree-add
           neovim-wrapped
+          pkgs.curl
           pkgs.tmux
         ];
       } (builtins.readFile ./claude-new.nu);
