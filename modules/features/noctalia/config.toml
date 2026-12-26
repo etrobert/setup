@@ -132,7 +132,6 @@ end = [
   "etrobert/mouse-battery:bar",
   "power_profile",
   "etrobert/deploy-status:bar",
-  "raycursive/github-prs:bar",
   "control-center",
   "workspaces",
   "session",
