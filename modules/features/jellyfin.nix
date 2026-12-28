@@ -71,6 +71,13 @@ _: {
           printf '%s' '${path}' > '${dir}/${baseNameOf path}.mblink'
           cp --no-preserve=mode '${options}' '${dir}/options.xml'
         '';
+
+      # The transcode logs are the only record of the quality people watch in.
+      keepLogs = /* bash */ ''
+        sed --in-place 's|<LogFileRetentionDays>.*<|<LogFileRetentionDays>90<|' '${config.services.jellyfin.configDir}/system.xml'
+        # sed succeeds without a match.
+        grep --quiet '<LogFileRetentionDays>90<' '${config.services.jellyfin.configDir}/system.xml'
+      '';
     in
     {
       services = {
@@ -126,12 +133,16 @@ _: {
         serviceConfig.DeviceAllow = [ "/dev/kfd rw" ];
 
         # preStart, not tmpfiles: Jellyfin caches options.xml, so a change must restart it.
-        preStart = lib.concatLines (
-          [
-            removeUndeclared
-            writeEnhanced
-          ]
-          ++ lib.mapAttrsToList writeLibrary libraries
+        # mkBefore: the module's own preStart exits early when encoding.xml is unchanged.
+        preStart = lib.mkBefore (
+          lib.concatLines (
+            [
+              removeUndeclared
+              writeEnhanced
+              keepLogs
+            ]
+            ++ lib.mapAttrsToList writeLibrary libraries
+          )
         );
       };
     };
