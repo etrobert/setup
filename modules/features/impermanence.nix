@@ -28,7 +28,10 @@ _: {
     };
 
     # agenix decrypts before preservation links /etc/ssh (https://github.com/ryantm/agenix/issues/219).
-    age.identityPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
+    age.identityPaths = [
+      "/persist/etc/ssh/ssh_host_ed25519_key"
+      "/persist/etc/agenix/key.txt"
+    ];
 
     # Fails on a bind-mounted /etc/machine-id (preservation's examples.md).
     systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];

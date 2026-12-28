@@ -29,7 +29,10 @@ in
 {
   "secrets/openai-api-key.age".publicKeys = allWorkstations;
   "secrets/gemini-api-key.age".publicKeys = allWorkstations;
-  "secrets/wifi.age".publicKeys = [ ageKeys.leod ];
+  "secrets/wifi.age".publicKeys = [
+    ageKeys.leod
+    ageKeys.tower
+  ];
   "secrets/tailscale-authkey.age".publicKeys = allMachines;
   "secrets/apple-pimsync-password.age".publicKeys = allLinuxWorkstations;
   "secrets/soft-password.age".publicKeys = allLinux;

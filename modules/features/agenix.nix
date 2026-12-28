@@ -24,7 +24,6 @@
                 identities=$(mktemp --directory)
                 trap 'rm --recursive --force "$identities"' EXIT
                 args=()
-                # shellcheck disable=SC2043
                 for path in ${lib.escapeShellArgs config.age.identityPaths}; do
                   identity="$identities/$(basename "$path")"
                   touch "$identity"

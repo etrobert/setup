@@ -29,12 +29,9 @@
         hasVramStat = false;
       };
 
-      age = {
-        identityPaths = [ "/persist/etc/agenix/key.txt" ];
-        secrets = {
-          disk-passphrase.file = ../../../secrets/leod-disk-passphrase.age;
-          tpm-pin.file = ../../../secrets/leod-tpm-pin.age;
-        };
+      age.secrets = {
+        disk-passphrase.file = ../../../secrets/leod-disk-passphrase.age;
+        tpm-pin.file = ../../../secrets/leod-tpm-pin.age;
       };
 
       preservation.preserveAt."/persist".directories = [
