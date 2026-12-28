@@ -71,6 +71,11 @@ _: {
           printf '%s' '${path}' > '${dir}/${baseNameOf path}.mblink'
           cp --no-preserve=mode '${options}' '${dir}/options.xml'
         '';
+
+      # The transcode logs are the only record of the quality people watch in.
+      keepLogs = /* bash */ ''
+        sed --in-place 's|<LogFileRetentionDays>.*<|<LogFileRetentionDays>90<|' '${config.services.jellyfin.configDir}/system.xml'
+      '';
     in
     {
       services = {
@@ -130,6 +135,7 @@ _: {
           [
             removeUndeclared
             writeEnhanced
+            keepLogs
           ]
           ++ lib.mapAttrsToList writeLibrary libraries
         );
