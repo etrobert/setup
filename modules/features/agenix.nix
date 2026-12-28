@@ -4,9 +4,14 @@
     let
       agenixModule =
         sudo:
-        { pkgs, ... }:
         {
-          # agenix decrypts with this host's key, copied out so the CLI runs as the user.
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
+        {
+          # agenix decrypts with this host's keys, copied out so the CLI runs as the user.
           environment.systemPackages = [
             (pkgs.writeShellApplication {
               name = "agenix";
@@ -16,10 +21,16 @@
                 pkgs.coreutils
               ];
               text = ''
-                identity=$(mktemp)
-                trap 'rm -f "$identity"' EXIT
-                ${sudo} cp /etc/ssh/ssh_host_ed25519_key "$identity"
-                agenix --identity "$identity" "$@"
+                identities=$(mktemp --directory)
+                trap 'rm --recursive --force "$identities"' EXIT
+                args=()
+                for path in ${lib.escapeShellArgs config.age.identityPaths}; do
+                  identity="$identities/$(basename "$path")"
+                  touch "$identity"
+                  ${sudo} cp "$path" "$identity"
+                  args+=(--identity "$identity")
+                done
+                agenix "''${args[@]}" "$@"
               '';
             })
           ];
