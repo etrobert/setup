@@ -37,7 +37,6 @@ _: {
               aichat-wrapped
               claude-code-wrapped
               alacritty-wrapped
-              vscode-wrapped
               gen-commit-msg
               git-find-commit
               agents
