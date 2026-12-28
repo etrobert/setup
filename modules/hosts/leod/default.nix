@@ -9,6 +9,7 @@
     modules = [
       self.nixosModules.leod-configuration
       self.nixosModules.tank-mount
+      self.nixosModules.wifi-networks
       self.nixosModules.ankama-launcher
       self.nixosModules.heroic
       self.nixosModules.steam
