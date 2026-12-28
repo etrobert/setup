@@ -15,6 +15,7 @@ allow=(
   nix-dead-packages     # .github/workflows/checks.yml
   nixpkgs-fork          # .github/workflows/update-flake.yml and update-patches.yml
   shelly-plug-configure # by hand, once per plug
+  vscode-wrapped        # by hand, when working with others
 )
 
 scratch=$(mktemp --directory)
