@@ -58,6 +58,37 @@ let
         hash = "sha256-nvuXhDoz8mIZWl81eksOZLWE4kqXJ3IJfarmkLYnwYA=";
       };
 
+      endWidgets = [
+        "temp"
+        "cpu"
+        "ram"
+      ]
+      ++ lib.optional vramWidget "vram"
+      ++ [
+        "download"
+        "media"
+        "tray"
+        "notifications"
+        "network"
+        "bluetooth"
+        "volume"
+        "brightness"
+        "battery"
+        "etrobert/mouse-battery:bar"
+        "power_profile"
+        "etrobert/deploy-status:bar"
+        "lfdominguez/claude-sessions:bar"
+        "raycursive/github-prs:bar"
+        "control-center"
+        "workspaces"
+        "session"
+      ];
+
+      laptopEndWidgets = lib.subtractLists [
+        "lfdominguez/claude-sessions:bar"
+        "raycursive/github-prs:bar"
+      ] endWidgets;
+
       configHome = pkgs.runCommand "noctalia-config-home" { } ''
         mkdir -p $out/noctalia/palettes
         cp ${palette} $out/noctalia/palettes/catppuccin-macchiato-blue.json
@@ -66,7 +97,8 @@ let
           --replace-fail '@official-plugins@' '${official-plugins}' \
           --replace-fail '@community-plugins@' '${community-plugins}' \
           --replace-fail '@wallpaper@' '${wallpaper}' \
-          --replace-fail '@vram-widget@' '${lib.optionalString vramWidget ''"vram",''}' \
+          --replace-fail '@end-widgets@' '${builtins.toJSON endWidgets}' \
+          --replace-fail '@laptop-end-widgets@' '${builtins.toJSON laptopEndWidgets}' \
           --replace-fail '@idle-lock@' '${lib.optionalString idleLock ''
             [idle.behavior.lock]
             enabled = true
