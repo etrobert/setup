@@ -61,7 +61,9 @@ to compare them.
 When presenting data, options or plans, prefer a visual, interactive artifact
 over terminal text.
 
-Before starting a long task, tell me how long it will take.
+Never leave me guessing how long you'll be busy: before any task or command
+longer than 10 seconds, say roughly how long it will take (30s, 5min, 15min). If
+it overruns, give me a new estimate.
 
 Always spell out links, never `[the repo](https://github.com/etrobert/setup)`: I
 work over ssh, where clicking a link opens it on the wrong machine.
@@ -104,13 +106,7 @@ rather than skipping the step.
 
 ## Nix Style
 
-Prefer flake-native Nix over legacy invocations. Examples:
-
-- `nix run nixpkgs#foo` over `nix-shell -p foo --run` or `nix-env -iA`
-- `nix eval nixpkgs#attr --apply <fn>` over
-  `nix eval --impure --expr 'with import <nixpkgs> {}; ...'`
-- `nix shell nixpkgs#foo` over `nix-shell -p foo`
-- `nix build .#pkg` over `nix-build`
+Prefer flake-native Nix over legacy invocations.
 
 Avoid overlays. Expose packages and modules as flake outputs with flake-parts,
 and reference them through `self.` (e.g. `self.nixosModules.foo`) or `self'.`
