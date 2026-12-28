@@ -39,7 +39,10 @@ in
   "secrets/hass-token.age".publicKeys = allWorkstations;
   "secrets/immich-api-key.age".publicKeys = allWorkstations;
   "secrets/gmail-app-password.age".publicKeys = allLinuxWorkstations;
-  "secrets/c411-api-key.age".publicKeys = [ tower ];
+  "secrets/c411-api-key.age".publicKeys = [
+    tower
+    peira
+  ];
   "secrets/a1-access-code.age".publicKeys = [ tower ];
   "secrets/atuin-key.age".publicKeys = allMachines;
   "secrets/atuin-password.age".publicKeys = allMachines;
