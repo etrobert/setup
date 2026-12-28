@@ -44,6 +44,13 @@ _: {
         torrents.toURL = "http://10.233.1.1:9091";
       };
 
+      # Their names still belong to the old host.
+      systemd.services = {
+        tsnsrv-radarr.enable = false;
+        tsnsrv-sonarr.enable = false;
+        tsnsrv-seerr.enable = false;
+      };
+
       system.stateVersion = "26.11";
     };
 }
