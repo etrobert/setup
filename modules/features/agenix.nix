@@ -24,7 +24,8 @@
                 identities=$(mktemp --directory)
                 trap 'rm --recursive --force "$identities"' EXIT
                 args=()
-                for path in ${lib.escapeShellArgs config.age.identityPaths}; do
+                paths=(${lib.escapeShellArgs config.age.identityPaths})
+                for path in "''${paths[@]}"; do
                   identity="$identities/$(basename "$path")"
                   touch "$identity"
                   ${sudo} cp "$path" "$identity"
