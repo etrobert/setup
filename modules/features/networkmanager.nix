@@ -13,6 +13,7 @@
         "Vodafone-150C" # Vinni's
         "Freebox-4516DC" # Parents'
         "SFR_6408" # Romain's tattoo shop
+        "Bbox-10B789E3" # Palo's place in Paris
       ];
       pskVariable = ssid: "WIFI_PSK_" + self.lib.toScreamingSnakeCase ssid;
     in
