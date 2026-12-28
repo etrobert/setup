@@ -15,7 +15,7 @@ _: {
       };
 
       fileSystems."/mnt/downloads" = {
-        device = "soft@51.91.29.38:/storage/downloads";
+        device = "soft@51.91.29.38:/storage/data/torrents";
         fsType = "sshfs";
         options = [
           # Mounted on first access, so a boot never waits on the link.
