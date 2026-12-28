@@ -1,19 +1,20 @@
-_:
-let
-  mosh =
-    pkgs:
-    pkgs.mosh.overrideAttrs (old: {
-      # Faint (SGR 2) text: https://github.com/mobile-shell/mosh/pull/1404 rebased onto 1.4.0.
-      patches = old.patches or [ ] ++ [ ./faint.patch ];
-    });
-in
+{ self, ... }:
 {
+  perSystem =
+    { pkgs, ... }:
+    {
+      packages.mosh = pkgs.mosh.overrideAttrs (old: {
+        # Faint (SGR 2) text: https://github.com/mobile-shell/mosh/pull/1404 rebased onto 1.4.0.
+        patches = old.patches or [ ] ++ [ ./faint.patch ];
+      });
+    };
+
   flake.nixosModules.mosh =
     { pkgs, ... }:
     {
       programs.mosh = {
         enable = true;
-        package = mosh pkgs;
+        package = self.packages.${pkgs.stdenv.hostPlatform.system}.mosh;
         # Its default opens the range on every interface.
         openFirewall = false;
       };
@@ -30,6 +31,6 @@ in
   flake.darwinModules.mosh =
     { pkgs, ... }:
     {
-      environment.systemPackages = [ (mosh pkgs) ];
+      environment.systemPackages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.mosh ];
     };
 }
