@@ -32,7 +32,7 @@
               };
               view = {
                 event_view_always_visible = true;
-                agenda_event_format = "{calendar-color}{past}{cancelled}{start-end-time-style} {title}{repeat-symbol}{alarm-symbol}${lib.optionalString withDetails "{location-separator}{location}{description-separator}{description}"}{reset}";
+                agenda_event_format = "{calendar-color}{past}{cancelled}{start-end-time-style}{start-end-time-separator}{title}{repeat-symbol}{alarm-symbol}${lib.optionalString withDetails "{location-separator}{location}{description-separator}{description}"}{reset}";
               };
             };
         in
