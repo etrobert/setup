@@ -15,6 +15,10 @@
       self.nixosModules.diablerie
       self.nixosModules.tailnet-services
       self.nixosModules.ntfy-server
+      self.nixosModules.radarr
+      self.nixosModules.sonarr
+      self.nixosModules.seerr
+      self.nixosModules.jellyfin
     ];
   };
 }

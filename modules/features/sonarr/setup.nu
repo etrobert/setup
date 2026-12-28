@@ -47,7 +47,6 @@ def main [
     c411_key: path
     ntfy_url: string
     ntfy_password: path
-    transmission_port: int
     recyclarr_config: path
 ] {
     $env.SONARR_URL = $url
@@ -64,16 +63,10 @@ def main [
         priority: 1
         removeCompletedDownloads: false
         fields: [
-            {name: host, value: 127.0.0.1}
-            {name: port, value: $transmission_port}
+            {name: host, value: torrents}
+            {name: port, value: 9091}
         ]
     }
-
-    (ensure remotepathmapping host {
-        host: 127.0.0.1
-        remotePath: /storage/data/torrents/
-        localPath: /mnt/downloads/
-    })
 
     # c411 files series under 5000 and animated series under 5070.
     # A French tracker's MULTi is the French dub plus the original audio: -2 Original, 2 French.
@@ -103,8 +96,8 @@ def main [
         ]
     }
 
-    mkdir /tank/media/tv
-    ensure rootfolder path {path: /tank/media/tv}
+    mkdir /storage/data/media/tv
+    ensure rootfolder path {path: /storage/data/media/tv}
 
     ^recyclarr sync --config $recyclarr_config
 

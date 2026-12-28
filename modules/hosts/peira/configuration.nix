@@ -16,12 +16,22 @@ _: {
           "1.1.1.1"
           "1.0.0.1"
         ];
+        # The container's host runs the torrent client.
+        hosts."10.233.1.1" = [ "torrents" ];
         # The container's host serves these publicly.
         firewall.interfaces.eth0.allowedTCPPorts = [
           config.ports.radicale
           config.ports.diablerie
           config.ports.ntfy
+          config.ports.seerr
+          8096 # Jellyfin
         ];
+      };
+
+      # Radarr and Sonarr search it.
+      age.secrets.c411-api-key = {
+        file = ../../../secrets/c411-api-key.age;
+        owner = "soft";
       };
 
       # The store is the host's, read-only here; nixpkgs sets NIX_REMOTE for shells only.

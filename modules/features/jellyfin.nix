@@ -30,11 +30,11 @@ _: {
       libraries = {
         Movies = {
           type = "movies";
-          path = "/tank/media/movies";
+          path = "/storage/data/media/movies";
         };
         Shows = {
           type = "tvshows";
-          path = "/tank/media/tv";
+          path = "/storage/data/media/tv";
         };
       };
 
@@ -80,41 +80,7 @@ _: {
       '';
     in
     {
-      services = {
-        jellyfin = {
-          enable = true;
-
-          hardwareAcceleration = {
-            enable = true;
-            type = "vaapi";
-            # The RX 9070 XT by PCI path: renderD numbers can swap with the iGPU's.
-            device = "/dev/dri/by-path/pci-0000:03:00.0-render";
-          };
-
-          transcoding = {
-            enableHardwareEncoding = true;
-            hardwareEncodingCodecs.hevc = true;
-            # The card's VLD profiles in vainfo.
-            hardwareDecodingCodecs = {
-              h264 = true;
-              hevc = true;
-              hevc10bit = true;
-              vp9 = true;
-              av1 = true;
-            };
-          };
-
-          forceEncodingConfig = true;
-        };
-
-        # Jellyfin's own login is the gate; 8096 itself is opened nowhere.
-        caddy.virtualHosts."watch.etiennerobert.com".extraConfig = /* caddy */ ''
-          reverse_proxy localhost:8096
-        '';
-      };
-
-      # Jellyfin tone-maps HDR on AMD through OpenCL, which needs ROCm's runtime.
-      hardware.amdgpu.opencl.enable = true;
+      services.jellyfin.enable = true;
 
       preservation.preserveAt."/persist".directories = [
         {
@@ -126,11 +92,8 @@ _: {
       ];
 
       systemd.services.jellyfin = {
-        # Libraries live under /tank/media; a scan before the mount marks them missing.
-        unitConfig.RequiresMountsFor = [ "/tank/media" ];
-
-        # ROCm's OpenCL opens /dev/kfd next to the render node the module allows.
-        serviceConfig.DeviceAllow = [ "/dev/kfd rw" ];
+        # A scan before the mount marks the libraries missing.
+        unitConfig.RequiresMountsFor = [ "/storage/data" ];
 
         # preStart, not tmpfiles: Jellyfin caches options.xml, so a change must restart it.
         # mkBefore: the module's own preStart exits early when encoding.xml is unchanged.
