@@ -71,7 +71,7 @@ def main [
 
     (ensure remotepathmapping host {
         host: 127.0.0.1
-        remotePath: /storage/downloads/
+        remotePath: /storage/data/torrents/
         localPath: /mnt/downloads/
     })
 
