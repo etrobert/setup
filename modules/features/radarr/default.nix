@@ -55,7 +55,7 @@
 
           # No login on the tailnet, so a UI click must not reach the rest of what soft owns.
           serviceConfig = {
-            # The kernel only lets it hardlink files it can write: the torrents are their group's.
+            # To hardlink the torrents, it must be able to write them.
             SupplementaryGroups = [ "transmission" ];
             ProtectSystem = "strict";
             ReadWritePaths = [
