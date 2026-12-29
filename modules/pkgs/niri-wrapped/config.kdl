@@ -425,6 +425,12 @@ window-rule {
     open-on-workspace "4"
 }
 
+// Links opened from other apps focus the browser instead of marking it urgent.
+window-rule {
+    match app-id=r#"^chromium-browser$"#
+    on-xdg-activate "focus"
+}
+
 // Float the pavucontrol volume control (verified app-id: org.pulseaudio.pavucontrol).
 window-rule {
     match app-id=r#"^org\.pulseaudio\.pavucontrol$"#

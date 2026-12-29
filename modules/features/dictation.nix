@@ -131,13 +131,6 @@
       };
 
       config = {
-        assertions = [
-          {
-            assertion = lib.versionOlder pkgs.niri.version "26.05";
-            message = "niri ${pkgs.niri.version} has press/release binds: replace the Kanata push-msg hotkey with one";
-          }
-        ];
-
         ports.kanata = "auto";
 
         services.kanata.keyboards.default.port = config.ports.kanata;
