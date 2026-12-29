@@ -38,6 +38,11 @@
         tsnsrv.services.sonarr.toURL = "http://127.0.0.1:${toString port}";
       };
 
+      age.secrets.c411-api-key = {
+        file = ../../../secrets/c411-api-key.age;
+        owner = "soft";
+      };
+
       users.groups.transmission.gid = config.ids.gids.transmission;
 
       preservation.preserveAt."/persist".directories = [

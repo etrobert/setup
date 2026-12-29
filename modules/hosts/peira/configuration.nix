@@ -24,11 +24,6 @@ _: {
         ];
       };
 
-      age.secrets.c411-api-key = {
-        file = ../../../secrets/c411-api-key.age;
-        owner = "soft";
-      };
-
       # The store is the host's, read-only here; nixpkgs sets NIX_REMOTE for shells only.
       nix.settings.store = "daemon";
 
