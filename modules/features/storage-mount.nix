@@ -23,7 +23,6 @@ _: {
           "_netdev"
           # Jellyfin runs as its own user.
           "allow_other"
-          # Only the storage host changes its files.
           "ro"
           "reconnect"
           "ServerAliveInterval=15"

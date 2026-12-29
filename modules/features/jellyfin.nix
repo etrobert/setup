@@ -30,27 +30,13 @@ _: {
       libraries = {
         Movies = {
           type = "movies";
-          paths = [
-            "/storage/data/media/movies"
-            "/tank/media/movies"
-          ];
+          path = "/storage/data/media/movies";
         };
         Shows = {
           type = "tvshows";
-          paths = [
-            "/storage/data/media/tv"
-            "/tank/media/tv"
-          ];
+          path = "/storage/data/media/tv";
         };
       };
-
-      # Unset options keep Jellyfin's defaults, which fetch metadata and posters from TMDb.
-      options = builtins.toFile "options.xml" /* xml */ ''
-        <?xml version="1.0" encoding="utf-8"?>
-        <LibraryOptions>
-          <EnableRealtimeMonitor>true</EnableRealtimeMonitor>
-        </LibraryOptions>
-      '';
 
       root = "${config.services.jellyfin.dataDir}/root/default";
 
@@ -67,16 +53,14 @@ _: {
       # Jellyfin registers a new library only at its next library scan.
       writeLibrary =
         name:
-        { type, paths }:
+        { type, path }:
         let
           dir = "${root}/${name}";
         in
         /* bash */ ''
           mkdir --parents '${dir}'
           touch '${dir}/${type}.collection'
-          rm --force '${dir}'/*.mblink
-          ${lib.concatImapStrings (i: path: "printf '%s' '${path}' > '${dir}/${toString i}.mblink'\n") paths}
-          cp --no-preserve=mode '${options}' '${dir}/options.xml'
+          printf '%s' '${path}' > '${dir}/${baseNameOf path}.mblink'
         '';
 
       # File watching sees nothing on a network mount, so new files wait for a scan.
@@ -141,11 +125,8 @@ _: {
       ];
 
       systemd.services.jellyfin = {
-        # A scan before the mounts marks the libraries missing.
-        unitConfig.RequiresMountsFor = [
-          "/storage/data"
-          "/tank/media"
-        ];
+        # A scan before the mount marks the libraries missing.
+        unitConfig.RequiresMountsFor = [ "/storage/data" ];
 
         # ROCm's OpenCL opens /dev/kfd next to the render node the module allows.
         serviceConfig.DeviceAllow = [ "/dev/kfd rw" ];

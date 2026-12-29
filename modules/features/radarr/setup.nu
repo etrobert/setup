@@ -64,7 +64,7 @@ def main [
         removeCompletedDownloads: false
         fields: [
             {name: host, value: torrents}
-            {name: port, value: 9091}
+            {name: port, value: 80}
         ]
     }
 
