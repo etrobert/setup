@@ -468,13 +468,6 @@ binds {
     Mod+G hotkey-overlay-title="Pin Window to All Workspaces: nirius" { spawn "nirius" "toggle-follow-mode" "--policy" "if-invisible"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: noctalia" { spawn "noctalia" "msg" "session" "lock"; }
 
-    // Hold to dictate into the focused window, or tap to toggle. The dictation
-    // service reads the pipe; 1<> opens it without blocking when the service is down.
-    Mod+D hotkey-overlay-title="Dictate" {
-        press { spawn-sh "echo start 1<>\"$XDG_RUNTIME_DIR/dictation\""; }
-        release { spawn-sh "echo stop 1<>\"$XDG_RUNTIME_DIR/dictation\""; }
-    }
-
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
     // For example, this is a standard bind to toggle the screen reader (orca).
