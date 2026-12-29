@@ -38,11 +38,9 @@
       self.nixosModules.taskgraph
       self.nixosModules.miniflux
       self.nixosModules.postgresql-read-access
-      self.nixosModules.downloads-mount
+      self.nixosModules.storage-mount
       self.nixosModules.wall-display-server
       self.nixosModules.transmission-tunnel
-      self.nixosModules.radarr
-      self.nixosModules.sonarr
       self.nixosModules.seerr
       self.nixosModules.jellyfin
       self.nixosModules.reboot-on-hang

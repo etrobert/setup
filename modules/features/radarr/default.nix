@@ -38,6 +38,13 @@
         tsnsrv.services.radarr.toURL = "http://127.0.0.1:${toString port}";
       };
 
+      age.secrets.c411-api-key = {
+        file = ../../../secrets/c411-api-key.age;
+        owner = "soft";
+      };
+
+      users.groups.transmission.gid = config.ids.gids.transmission;
+
       preservation.preserveAt."/persist".directories = [
         {
           directory = config.services.radarr.dataDir; # The monitored movies.
@@ -49,14 +56,16 @@
       systemd.services = {
         radarr = {
           # The library watcher is created once at start and never retried; before the mount it dies.
-          unitConfig.RequiresMountsFor = [ "/tank/media" ];
+          unitConfig.RequiresMountsFor = [ "/storage/data" ];
 
           # No login on the tailnet, so a UI click must not reach the rest of what soft owns.
           serviceConfig = {
+            # To hardlink the torrents, it must be able to write them.
+            SupplementaryGroups = [ "transmission" ];
             ProtectSystem = "strict";
             ReadWritePaths = [
               config.services.radarr.dataDir
-              "/tank/media"
+              "/storage/data"
             ];
             InaccessiblePaths = [ "/run/agenix.d" ];
           };
@@ -88,7 +97,6 @@
               config.age.secrets.c411-api-key.path
               self.lib.ntfyUrl
               config.age.secrets.ntfy-password.path
-              (toString config.ports.transmission)
               ./recyclarr.yml
             ];
             # soft owns the secrets.

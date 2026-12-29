@@ -30,21 +30,19 @@ _: {
       libraries = {
         Movies = {
           type = "movies";
-          path = "/tank/media/movies";
+          paths = [
+            "/storage/data/media/movies"
+            "/tank/media/movies"
+          ];
         };
         Shows = {
           type = "tvshows";
-          path = "/tank/media/tv";
+          paths = [
+            "/storage/data/media/tv"
+            "/tank/media/tv"
+          ];
         };
       };
-
-      # Unset options keep Jellyfin's defaults, which fetch metadata and posters from TMDb.
-      options = builtins.toFile "options.xml" /* xml */ ''
-        <?xml version="1.0" encoding="utf-8"?>
-        <LibraryOptions>
-          <EnableRealtimeMonitor>true</EnableRealtimeMonitor>
-        </LibraryOptions>
-      '';
 
       root = "${config.services.jellyfin.dataDir}/root/default";
 
@@ -61,16 +59,24 @@ _: {
       # Jellyfin registers a new library only at its next library scan.
       writeLibrary =
         name:
-        { type, path }:
+        { type, paths }:
         let
           dir = "${root}/${name}";
         in
         /* bash */ ''
           mkdir --parents '${dir}'
           touch '${dir}/${type}.collection'
-          printf '%s' '${path}' > '${dir}/${baseNameOf path}.mblink'
-          cp --no-preserve=mode '${options}' '${dir}/options.xml'
+          rm --force '${dir}'/*.mblink
+          ${lib.concatImapStrings (i: path: "printf '%s' '${path}' > '${dir}/${toString i}.mblink'\n") paths}
         '';
+
+      # File watching sees nothing on a network mount, so new files wait for a scan.
+      # The file is named after Jellyfin's id for its library scan.
+      scanOften = /* bash */ ''
+        mkdir --parents '${config.services.jellyfin.configDir}/ScheduledTasks'
+        echo '[{"Type":"IntervalTrigger","IntervalTicks":${toString (15 * 60 * 10000000)}}]' \
+          > '${config.services.jellyfin.configDir}/ScheduledTasks/7738148f-fcd0-7979-c7ce-b148e06b3aed.js'
+      '';
 
       # The transcode logs are the only record of the quality people watch in.
       keepLogs = /* bash */ ''
@@ -126,8 +132,11 @@ _: {
       ];
 
       systemd.services.jellyfin = {
-        # Libraries live under /tank/media; a scan before the mount marks them missing.
-        unitConfig.RequiresMountsFor = [ "/tank/media" ];
+        # A scan before the mounts marks the libraries missing.
+        unitConfig.RequiresMountsFor = [
+          "/storage/data"
+          "/tank/media"
+        ];
 
         # ROCm's OpenCL opens /dev/kfd next to the render node the module allows.
         serviceConfig.DeviceAllow = [ "/dev/kfd rw" ];
@@ -140,6 +149,7 @@ _: {
               removeUndeclared
               writeEnhanced
               keepLogs
+              scanOften
             ]
             ++ lib.mapAttrsToList writeLibrary libraries
           )
