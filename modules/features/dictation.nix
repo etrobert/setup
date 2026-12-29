@@ -1,4 +1,4 @@
-# Hold Super+D to dictate into the focused window, or tap it to toggle.
+# Hold Mod+D, bound in niri, to dictate into the focused window, or tap it to toggle.
 { self, ... }:
 {
   flake.nixosModules.dictation =
@@ -22,7 +22,6 @@
           gnused
           libnotify
           pipewire
-          socat
           sox
           wireplumber
           self.packages.${system}.dictation-lock
@@ -79,10 +78,17 @@
           latched=false
           recorder=""
 
-          while read -r message; do
+          # niri's Mod+D bind writes start and stop here. Opened read-write, so
+          # reading never hits end of file between two writers.
+          control="$XDG_RUNTIME_DIR/dictation"
+          rm --force "$control"
+          mkfifo "$control"
+          exec {commands}<>"$control"
+
+          while read -r -u "$commands" message; do
             case "$message" in
-              *dictate-start*)
-                "$latched" && continue
+              start)
+                [ -n "$recorder" ] && continue
                 # Without a default source pw-record exits at once, leaving an empty recording.
                 if ! wpctl inspect @DEFAULT_AUDIO_SOURCE@ >/dev/null; then
                   notify-send Dictation "No microphone"
@@ -96,7 +102,7 @@
                 preview >&"$typing" &
                 previewer=$!
                 ;;
-              *dictate-stop*)
+              stop)
                 [ -n "$recorder" ] || continue
                 if ! "$latched" && ((''${EPOCHREALTIME/./} - pressed < 300000)); then
                   latched=true
@@ -119,7 +125,7 @@
                 recorder=""
                 ;;
             esac
-          done < <(socat -u TCP:127.0.0.1:${toString config.ports.kanata} -)
+          done
         '';
       };
     in
@@ -131,30 +137,6 @@
       };
 
       config = {
-        assertions = [
-          {
-            assertion = lib.versionOlder pkgs.niri.version "26.05";
-            message = "niri ${pkgs.niri.version} has press/release binds: replace the Kanata push-msg hotkey with one";
-          }
-        ];
-
-        ports.kanata = "auto";
-
-        services.kanata.keyboards.default.port = config.ports.kanata;
-
-        kanata = {
-          keys.d = "@dictate";
-          extraConfig = /* scheme */ ''
-            (defvirtualkeys dictate-stop (push-msg "dictate-stop"))
-
-            (defalias dictate
-              (fork
-                d
-                (multi (push-msg "dictate-start") (on-release tap-vkey dictate-stop))
-                (lmet rmet)))
-          '';
-        };
-
         systemd.user.services.dictation = {
           wantedBy = [ "graphical-session.target" ];
           partOf = [ "graphical-session.target" ];

@@ -118,7 +118,6 @@ _: {
             birthdays
             lock-suspend
             helium
-            open-url
             travel
           ];
 
@@ -149,9 +148,9 @@ _: {
       defaultApps = [ pkgs.loupe ];
 
       xdg.mime.defaultApplications = {
-        "text/html" = "open-url.desktop";
-        "x-scheme-handler/http" = "open-url.desktop";
-        "x-scheme-handler/https" = "open-url.desktop";
+        "text/html" = "chromium-browser.desktop";
+        "x-scheme-handler/http" = "chromium-browser.desktop";
+        "x-scheme-handler/https" = "chromium-browser.desktop";
         "x-scheme-handler/about" = "chromium-browser.desktop";
         "x-scheme-handler/unknown" = "chromium-browser.desktop";
         "application/pdf" = "chromium-browser.desktop";
