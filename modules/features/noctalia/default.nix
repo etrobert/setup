@@ -35,20 +35,10 @@ let
 
       # The directory of each id that config.toml enables from that source.
       official-plugins = pluginSource "noctalia-official-plugins" [ "bitwarden" ];
-      community-plugins = pkgs.applyPatches {
-        name = "noctalia-community-plugins";
-        src = pluginSource "noctalia-community-plugins" [
-          "claude-sessions"
-          "github-prs"
-        ];
-        # Every pull request bumps the version in plugin.toml, so two to the same plugin conflict there.
-        patches = map (
-          patch:
-          pkgs.runCommand (baseNameOf patch) { nativeBuildInputs = [ pkgs.patchutils ]; } ''
-            filterdiff --exclude='*/plugin.toml' ${patch} > $out
-          ''
-        ) (lib.filesystem.listFilesRecursive ../../../patches/noctalia-dev/community-plugins);
-      };
+      community-plugins = pluginSource "noctalia-community-plugins" [
+        "claude-sessions"
+        "github-prs"
+      ];
 
       wallpaper = ./saint-levant.jpg;
 
