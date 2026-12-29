@@ -30,11 +30,17 @@ _: {
       libraries = {
         Movies = {
           type = "movies";
-          path = "/storage/data/media/movies";
+          paths = [
+            "/storage/data/media/movies"
+            "/tank/media/movies"
+          ];
         };
         Shows = {
           type = "tvshows";
-          path = "/storage/data/media/tv";
+          paths = [
+            "/storage/data/media/tv"
+            "/tank/media/tv"
+          ];
         };
       };
 
@@ -61,16 +67,25 @@ _: {
       # Jellyfin registers a new library only at its next library scan.
       writeLibrary =
         name:
-        { type, path }:
+        { type, paths }:
         let
           dir = "${root}/${name}";
         in
         /* bash */ ''
           mkdir --parents '${dir}'
           touch '${dir}/${type}.collection'
-          printf '%s' '${path}' > '${dir}/${baseNameOf path}.mblink'
+          rm --force '${dir}'/*.mblink
+          ${lib.concatImapStrings (i: path: "printf '%s' '${path}' > '${dir}/${toString i}.mblink'\n") paths}
           cp --no-preserve=mode '${options}' '${dir}/options.xml'
         '';
+
+      # File watching sees nothing on a network mount, so new files wait for a scan.
+      # The file is named after Jellyfin's id for its library scan.
+      scanOften = /* bash */ ''
+        mkdir --parents '${config.services.jellyfin.configDir}/ScheduledTasks'
+        echo '[{"Type":"IntervalTrigger","IntervalTicks":${toString (15 * 60 * 10000000)}}]' \
+          > '${config.services.jellyfin.configDir}/ScheduledTasks/7738148f-fcd0-7979-c7ce-b148e06b3aed.js'
+      '';
 
       # The transcode logs are the only record of the quality people watch in.
       keepLogs = /* bash */ ''
@@ -80,7 +95,41 @@ _: {
       '';
     in
     {
-      services.jellyfin.enable = true;
+      services = {
+        jellyfin = {
+          enable = true;
+
+          hardwareAcceleration = {
+            enable = true;
+            type = "vaapi";
+            # The RX 9070 XT by PCI path: renderD numbers can swap with the iGPU's.
+            device = "/dev/dri/by-path/pci-0000:03:00.0-render";
+          };
+
+          transcoding = {
+            enableHardwareEncoding = true;
+            hardwareEncodingCodecs.hevc = true;
+            # The card's VLD profiles in vainfo.
+            hardwareDecodingCodecs = {
+              h264 = true;
+              hevc = true;
+              hevc10bit = true;
+              vp9 = true;
+              av1 = true;
+            };
+          };
+
+          forceEncodingConfig = true;
+        };
+
+        # Jellyfin's own login is the gate; 8096 itself is opened nowhere.
+        caddy.virtualHosts."watch.etiennerobert.com".extraConfig = /* caddy */ ''
+          reverse_proxy localhost:8096
+        '';
+      };
+
+      # Jellyfin tone-maps HDR on AMD through OpenCL, which needs ROCm's runtime.
+      hardware.amdgpu.opencl.enable = true;
 
       preservation.preserveAt."/persist".directories = [
         {
@@ -92,8 +141,14 @@ _: {
       ];
 
       systemd.services.jellyfin = {
-        # A scan before the mount marks the libraries missing.
-        unitConfig.RequiresMountsFor = [ "/storage/data" ];
+        # A scan before the mounts marks the libraries missing.
+        unitConfig.RequiresMountsFor = [
+          "/storage/data"
+          "/tank/media"
+        ];
+
+        # ROCm's OpenCL opens /dev/kfd next to the render node the module allows.
+        serviceConfig.DeviceAllow = [ "/dev/kfd rw" ];
 
         # preStart, not tmpfiles: Jellyfin caches options.xml, so a change must restart it.
         # mkBefore: the module's own preStart exits early when encoding.xml is unchanged.
@@ -103,6 +158,7 @@ _: {
               removeUndeclared
               writeEnhanced
               keepLogs
+              scanOften
             ]
             ++ lib.mapAttrsToList writeLibrary libraries
           )

@@ -15,8 +15,8 @@ Navidrome serves; the beets catalogue (`.beets/`) sits beside them. `beet`
 Every import sets its origin, which picks the top-level directory:
 
 ```sh
-beet import --set source=torrents /mnt/downloads/<dir>
+beet import --set source=torrents /storage/data/torrents/<dir>
 ```
 
-Finished torrents appear under `/mnt/downloads/`, a read-only mount of
+Finished torrents appear under `/storage/data/torrents/`, a read-only mount of
 transmission's download directory. Beets copies them in.

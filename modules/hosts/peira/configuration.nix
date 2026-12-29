@@ -23,8 +23,6 @@ _: {
           config.ports.radicale
           config.ports.diablerie
           config.ports.ntfy
-          config.ports.seerr
-          8096 # Jellyfin
         ];
       };
 

@@ -1,33 +1,33 @@
 _: {
-  flake.nixosModules.downloads-mount =
+  flake.nixosModules.storage-mount =
     { config, pkgs, ... }:
     {
-      systemd.services.downloads-read-ahead = {
-        description = "Raise the read-ahead of /mnt/downloads";
-        wantedBy = [ "mnt-downloads.mount" ];
-        after = [ "mnt-downloads.mount" ];
+      systemd.services.storage-read-ahead = {
+        description = "Raise the read-ahead of /storage/data";
+        wantedBy = [ "storage-data.mount" ];
+        after = [ "storage-data.mount" ];
         path = [ pkgs.util-linux ];
         serviceConfig.Type = "oneshot";
         # The kernel's 128 KB waits one round trip per request, a fifth of what the link carries.
         script = /* bash */ ''
-          echo 1024 > "/sys/class/bdi/$(mountpoint --fs-devno /mnt/downloads)/read_ahead_kb"
+          echo 1024 > "/sys/class/bdi/$(mountpoint --fs-devno /storage/data)/read_ahead_kb"
         '';
       };
 
-      fileSystems."/mnt/downloads" = {
-        device = "soft@51.91.29.38:/storage/data/torrents";
+      fileSystems."/storage/data" = {
+        device = "soft@51.91.29.38:/storage/data";
         fsType = "sshfs";
         options = [
           # Mounted on first access, so a boot never waits on the link.
           "x-systemd.automount"
           "_netdev"
-          # Radarr and beets run as their own users.
+          # Jellyfin runs as its own user.
           "allow_other"
-          # Imports copy out; nothing here deletes the download host's files.
+          # Only the storage host changes its files.
           "ro"
           "reconnect"
           "ServerAliveInterval=15"
-          # soft: the key the download host accepts.
+          # soft: the key the storage host accepts.
           "IdentityFile=${config.age.secrets.ssh-key.path}"
         ];
       };
