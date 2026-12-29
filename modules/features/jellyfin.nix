@@ -30,11 +30,17 @@ _: {
       libraries = {
         Movies = {
           type = "movies";
-          path = "/storage/data/media/movies";
+          paths = [
+            "/storage/data/media/movies"
+            "/tank/media/movies"
+          ];
         };
         Shows = {
           type = "tvshows";
-          path = "/storage/data/media/tv";
+          paths = [
+            "/storage/data/media/tv"
+            "/tank/media/tv"
+          ];
         };
       };
 
@@ -53,14 +59,15 @@ _: {
       # Jellyfin registers a new library only at its next library scan.
       writeLibrary =
         name:
-        { type, path }:
+        { type, paths }:
         let
           dir = "${root}/${name}";
         in
         /* bash */ ''
           mkdir --parents '${dir}'
           touch '${dir}/${type}.collection'
-          printf '%s' '${path}' > '${dir}/${baseNameOf path}.mblink'
+          rm --force '${dir}'/*.mblink
+          ${lib.concatImapStrings (i: path: "printf '%s' '${path}' > '${dir}/${toString i}.mblink'\n") paths}
         '';
 
       # File watching sees nothing on a network mount, so new files wait for a scan.
@@ -125,8 +132,11 @@ _: {
       ];
 
       systemd.services.jellyfin = {
-        # A scan before the mount marks the libraries missing.
-        unitConfig.RequiresMountsFor = [ "/storage/data" ];
+        # A scan before the mounts marks the libraries missing.
+        unitConfig.RequiresMountsFor = [
+          "/storage/data"
+          "/tank/media"
+        ];
 
         # ROCm's OpenCL opens /dev/kfd next to the render node the module allows.
         serviceConfig.DeviceAllow = [ "/dev/kfd rw" ];
