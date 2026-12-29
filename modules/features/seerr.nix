@@ -26,6 +26,9 @@
       preservation.preserveAt."/persist".directories = [
         {
           directory = state;
+          # systemd stores DynamicUser state as nobody; root-owned, Seerr can't save its settings.
+          user = "nobody";
+          group = "nogroup";
           # Hides DynamicUser state from recycled uids; systemd won't fix it.
           configureParent = true;
           parent.mode = "0700";
