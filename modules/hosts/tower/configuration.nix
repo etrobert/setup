@@ -86,6 +86,13 @@
             # Otherwise DNS only arrives with the IPv6 router advertisement, after boot services start.
             dns = "192.168.0.1";
           };
+
+          ipv6 = {
+            method = "auto";
+
+            # The router's IPv6 host exposure opens a temporary address instead of the one in DNS.
+            ip6-privacy = 0;
+          };
         };
       };
 
