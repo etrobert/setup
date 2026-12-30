@@ -351,11 +351,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798574901,
-        "narHash": "sha256-YPpby2Iq8ysfZzvpXsLknVgTlCXvKNXWhn9zn1+eQH0=",
+        "lastModified": 1798639708,
+        "narHash": "sha256-o7GS0VJCk3ycOYfeFxHtLFPp1mbJ15/JpTD6q/gcjhQ=",
         "owner": "etrobert",
         "repo": "nixpkgs",
-        "rev": "15036eba32af909305a49ee10e14ed24b62bfd46",
+        "rev": "0ccfeb758916bda49ad0251fa2882c1fe7e24da0",
         "type": "github"
       },
       "original": {
