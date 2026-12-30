@@ -84,6 +84,14 @@ _: {
         # sed succeeds without a match.
         grep --quiet '<LogFileRetentionDays>90<' '${config.services.jellyfin.configDir}/system.xml'
       '';
+
+      # The activity log is the only dated record of every play.
+      # Jellyfin's cleanup task refuses to run on a negative value.
+      keepActivity = /* bash */ ''
+        sed --in-place 's|<ActivityLogRetentionDays>.*<|<ActivityLogRetentionDays>-1<|' '${config.services.jellyfin.configDir}/system.xml'
+        # sed succeeds without a match.
+        grep --quiet '<ActivityLogRetentionDays>-1<' '${config.services.jellyfin.configDir}/system.xml'
+      '';
     in
     {
       services = {
@@ -149,6 +157,7 @@ _: {
               removeUndeclared
               writeEnhanced
               keepLogs
+              keepActivity
               scanOften
             ]
             ++ lib.mapAttrsToList writeLibrary libraries
