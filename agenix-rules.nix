@@ -47,6 +47,10 @@ in
     tower
     peira
   ];
+  "secrets/jellyfin-api-key.age".publicKeys = [
+    tower
+    peira
+  ];
   "secrets/a1-access-code.age".publicKeys = [ tower ];
   "secrets/atuin-key.age".publicKeys = allMachines;
   "secrets/atuin-password.age".publicKeys = allMachines;
