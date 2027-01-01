@@ -47,6 +47,7 @@ def main [
     c411_key: path
     ntfy_url: string
     ntfy_password: path
+    jellyfin_key: path
     recyclarr_config: path
 ] {
     $env.RADARR_URL = $url
@@ -131,6 +132,25 @@ def main [
             {
                 name: tags
                 value: []
+            }
+        ]
+    }
+
+    # Jellyfin sees no file changes on its network mount, so an import has to announce itself.
+    # Untested: Jellyfin being down must not fail the setup.
+    provider --no-test notification {
+        name: jellyfin
+        implementation: MediaBrowser
+        configContract: MediaBrowserSettings
+        onDownload: true
+        onUpgrade: true
+        fields: [
+            {name: host, value: watch.etiennerobert.com}
+            {name: port, value: 443}
+            {name: useSsl, value: true}
+            {
+                name: apiKey
+                value: (open --raw $jellyfin_key)
             }
         ]
     }

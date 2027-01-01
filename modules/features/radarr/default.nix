@@ -38,9 +38,15 @@
         tsnsrv.services.radarr.toURL = "http://127.0.0.1:${toString port}";
       };
 
-      age.secrets.c411-api-key = {
-        file = ../../../secrets/c411-api-key.age;
-        owner = "soft";
+      age.secrets = {
+        c411-api-key = {
+          file = ../../../secrets/c411-api-key.age;
+          owner = "soft";
+        };
+        jellyfin-api-key = {
+          file = ../../../secrets/jellyfin-api-key.age;
+          owner = "soft";
+        };
       };
 
       users.groups.transmission.gid = config.ids.gids.transmission;
@@ -97,6 +103,7 @@
               config.age.secrets.c411-api-key.path
               self.lib.ntfyUrl
               config.age.secrets.ntfy-password.path
+              config.age.secrets.jellyfin-api-key.path
               ./recyclarr.yml
             ];
             # soft owns the secrets.
